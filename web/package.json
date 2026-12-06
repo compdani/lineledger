@@ -1,0 +1,34 @@
+{
+  "name": "juniper-tally-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run copy-docs && vite",
+    "copy-docs": "node scripts/copy-docs.mjs",
+    "prebuild": "npm run copy-docs",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "5.3.0",
+    "@heroicons/vue": "2.2.0",
+    "chart.js": "4.6.1",
+    "pdf-lib": "1.17.1",
+    "pocketbase": "0.29.0",
+    "vue": "3.5.46",
+    "vue-i18n": "11.4.24",
+    "vue-router": "5.5.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vue/test-utils": "2.4.6",
+    "happy-dom": "20.14.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.3.14"
+  }
+}

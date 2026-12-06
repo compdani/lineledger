@@ -1,0 +1,2 @@
+asset_no,name,category_name,asset_account_code,accum_depreciation_account_code,depreciation_expense_account_code,acquired_date,in_service_date,cost,salvage_value,useful_life_months,accumulated_depreciation_to_date,serial_number,location,description
+FA-001,"Delivery Truck",Vehicles,1500,1510,6900,2024-01-15,2024-01-15,45000.00,5000.00,60,18000.00,VIN1234567890,"Main yard","2024 Ford F-150"

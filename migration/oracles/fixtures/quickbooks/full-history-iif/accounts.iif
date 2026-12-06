@@ -1,0 +1,9 @@
+!ACCNT	NAME	ACCNTTYPE
+ACCNT	Coastal Bank	BANK
+ACCNT	Trade Receivables	AR
+ACCNT	GST/HST Payable	OCLIAB
+ACCNT	Opening Balance Equity	EQUITY
+ACCNT	Consulting Revenue	INC
+ACCNT	Equipment Rental	EXP
+ACCNT	Office Supplies	EXP
+ACCNT	Payroll Expense	EXP

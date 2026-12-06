@@ -1,0 +1,2997 @@
+{
+    "description": "Representative three-year ledger built through the existing Save/Post pipeline and validated by the existing ProofValidator, with cash-basis and aging evidence.",
+    "evidence": {
+        "accounts": [
+            {
+                "code": "1000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 102000,
+                "ledger_debit_cents": 10317500,
+                "ledger_net_cents": 10215500,
+                "name": "Chequing",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 10215500,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1010",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Savings",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1100",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 317500,
+                "ledger_debit_cents": 645000,
+                "ledger_net_cents": 327500,
+                "name": "Accounts Receivable",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 327500,
+                "subtype": "accounts_receivable",
+                "type": "asset"
+            },
+            {
+                "code": "1200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Undeposited Funds",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "undeposited_funds",
+                "type": "asset"
+            },
+            {
+                "code": "1300",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Prepaid Expenses",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1400",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Inventory Asset",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "inventory",
+                "type": "asset"
+            },
+            {
+                "code": "1500",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Office Equipment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1510",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Accumulated Depreciation",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "2000",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 160500,
+                "ledger_debit_cents": 79500,
+                "ledger_net_cents": -81000,
+                "name": "Accounts Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 81000,
+                "subtype": "accounts_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Credit Card",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "credit_card",
+                "type": "liability"
+            },
+            {
+                "code": "2200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "GST/HST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "tax_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2210",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "PST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "tax_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2300",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employee Reimbursements Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2400",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CPP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2410",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "EI Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2420",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Income Tax Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2421",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Quebec Income Tax Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2422",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QPP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2423",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QPIP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2424",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QHSF Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2425",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CNESST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2426",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Workers' Compensation Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2430",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Vacation Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2435",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Banked Time Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2440",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Net Pay Clearing",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2450",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "RRSP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2460",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Garnishments Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2470",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employee Benefits Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2700",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Bank Loan",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "long_term_liability",
+                "type": "liability"
+            },
+            {
+                "code": "3000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Opening Balance Equity",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 10000000,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -10000000,
+                "name": "Owner Contributions",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 10000000,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3200",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Owner Draws",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3900",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Retained Earnings",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "retained_earnings",
+                "type": "equity"
+            },
+            {
+                "code": "4000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 645000,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -645000,
+                "name": "Sales",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 645000,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Services",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4900",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Other Income",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "other_income",
+                "type": "income"
+            },
+            {
+                "code": "5000",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Cost of Goods Sold",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "cost_of_goods_sold",
+                "type": "expense"
+            },
+            {
+                "code": "6000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 183000,
+                "ledger_net_cents": 183000,
+                "name": "Advertising",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 183000,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6010",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Bank Charges",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6020",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Insurance",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6030",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Meals & Entertainment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6040",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Office Supplies",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6050",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Professional Fees",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6060",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Rent",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6070",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Software & Subscriptions",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6080",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Telephone & Internet",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6090",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Travel",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Utilities",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Wages & Salaries Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6210",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer CPP/QPP Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6220",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer EI Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6221",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer QPIP Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6230",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Vacation Pay Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6240",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QHSF Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6250",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CNESST Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6260",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer Benefit Contributions Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6270",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer RPP Contributions Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6280",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Workers' Compensation Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6900",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Miscellaneous Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "other_expense",
+                "type": "expense"
+            }
+        ],
+        "aging": {
+            "as_of": "2025-12-31",
+            "payable": {
+                "rows": [
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 26000,
+                        "current_cents": 0,
+                        "name": "Vendor 2",
+                        "total_cents": 26000
+                    },
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 55000,
+                        "current_cents": 0,
+                        "name": "Vendor 3",
+                        "total_cents": 55000
+                    }
+                ],
+                "totals": {
+                    "b1_30": 0,
+                    "b31_60": 0,
+                    "b61_90": 0,
+                    "b90_plus": 81000,
+                    "current": 0,
+                    "total": 81000
+                }
+            },
+            "receivable": {
+                "rows": [
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 50000,
+                        "current_cents": 0,
+                        "name": "Customer 1",
+                        "total_cents": 50000
+                    },
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 52500,
+                        "current_cents": 0,
+                        "name": "Customer 2",
+                        "total_cents": 52500
+                    },
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 110000,
+                        "current_cents": 0,
+                        "name": "Customer 3",
+                        "total_cents": 110000
+                    },
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 115000,
+                        "current_cents": 0,
+                        "name": "Customer 4",
+                        "total_cents": 115000
+                    }
+                ],
+                "totals": {
+                    "b1_30": 0,
+                    "b31_60": 0,
+                    "b61_90": 0,
+                    "b90_plus": 327500,
+                    "current": 0,
+                    "total": 327500
+                }
+            }
+        },
+        "applications": {
+            "bill_payment_applications": [
+                {
+                    "amount_cents": 26000,
+                    "bill_no": "BILL-000001",
+                    "payment_no": "PAY-000001"
+                },
+                {
+                    "amount_cents": 27500,
+                    "bill_no": "BILL-000002",
+                    "payment_no": "PAY-000002"
+                },
+                {
+                    "amount_cents": 26000,
+                    "bill_no": "BILL-000003",
+                    "payment_no": "PAY-000003"
+                }
+            ],
+            "receipt_applications": [
+                {
+                    "amount_cents": 50000,
+                    "invoice_no": "INV-000001",
+                    "receipt_no": "REC-000001"
+                },
+                {
+                    "amount_cents": 52500,
+                    "invoice_no": "INV-000002",
+                    "receipt_no": "REC-000002"
+                },
+                {
+                    "amount_cents": 55000,
+                    "invoice_no": "INV-000003",
+                    "receipt_no": "REC-000003"
+                },
+                {
+                    "amount_cents": 57500,
+                    "invoice_no": "INV-000004",
+                    "receipt_no": "REC-000004"
+                },
+                {
+                    "amount_cents": 50000,
+                    "invoice_no": "INV-000005",
+                    "receipt_no": "REC-000005"
+                },
+                {
+                    "amount_cents": 52500,
+                    "invoice_no": "INV-000006",
+                    "receipt_no": "REC-000006"
+                }
+            ]
+        },
+        "assets": [],
+        "cash_basis": {
+            "2023": {
+                "period_end": "2023-12-31",
+                "period_start": "2023-01-01",
+                "rows": [
+                    {
+                        "account_code": "4000",
+                        "account_name": "Sales",
+                        "amount_cents": 102500,
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "6000",
+                        "account_name": "Advertising",
+                        "amount_cents": 33500,
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "expense_cents": 33500,
+                    "income_cents": 102500,
+                    "net_income_cents": 69000
+                }
+            },
+            "2024": {
+                "period_end": "2024-12-31",
+                "period_start": "2024-01-01",
+                "rows": [
+                    {
+                        "account_code": "4000",
+                        "account_name": "Sales",
+                        "amount_cents": 112500,
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "6000",
+                        "account_name": "Advertising",
+                        "amount_cents": 35000,
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "expense_cents": 35000,
+                    "income_cents": 112500,
+                    "net_income_cents": 77500
+                }
+            },
+            "2025": {
+                "period_end": "2025-12-31",
+                "period_start": "2025-01-01",
+                "rows": [
+                    {
+                        "account_code": "4000",
+                        "account_name": "Sales",
+                        "amount_cents": 102500,
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "6000",
+                        "account_name": "Advertising",
+                        "amount_cents": 33500,
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "expense_cents": 33500,
+                    "income_cents": 102500,
+                    "net_income_cents": 69000
+                }
+            }
+        },
+        "company": {
+            "address_country": "CA",
+            "currency_code": "CAD",
+            "fiscal_year_start_month": 1,
+            "locale": "en",
+            "lock_date": null,
+            "name": "Proof Test Co.",
+            "organization_type": null
+        },
+        "contacts": [
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 50000,
+                "display_name": "Customer 1",
+                "is_active": true,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": false
+            },
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 52500,
+                "display_name": "Customer 2",
+                "is_active": true,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": false
+            },
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 110000,
+                "display_name": "Customer 3",
+                "is_active": true,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": false
+            },
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 115000,
+                "display_name": "Customer 4",
+                "is_active": true,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": false
+            },
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 0,
+                "display_name": "Vendor 1",
+                "is_active": true,
+                "is_customer": false,
+                "is_employee": false,
+                "is_vendor": true
+            },
+            {
+                "ap_balance_cents": 26000,
+                "ar_balance_cents": 0,
+                "display_name": "Vendor 2",
+                "is_active": true,
+                "is_customer": false,
+                "is_employee": false,
+                "is_vendor": true
+            },
+            {
+                "ap_balance_cents": 55000,
+                "ar_balance_cents": 0,
+                "display_name": "Vendor 3",
+                "is_active": true,
+                "is_customer": false,
+                "is_employee": false,
+                "is_vendor": true
+            }
+        ],
+        "documents": {
+            "bill_payments": [
+                {
+                    "amount_cents": 26000,
+                    "contact": "Vendor 2",
+                    "memo": null,
+                    "paid_from_account": "1000",
+                    "payment_date": "2023-02-27",
+                    "payment_method": null,
+                    "payment_no": "PAY-000001",
+                    "reference": null,
+                    "status": "posted"
+                },
+                {
+                    "amount_cents": 27500,
+                    "contact": "Vendor 3",
+                    "memo": null,
+                    "paid_from_account": "1000",
+                    "payment_date": "2024-02-27",
+                    "payment_method": null,
+                    "payment_no": "PAY-000002",
+                    "reference": null,
+                    "status": "posted"
+                },
+                {
+                    "amount_cents": 26000,
+                    "contact": "Vendor 2",
+                    "memo": null,
+                    "paid_from_account": "1000",
+                    "payment_date": "2025-02-27",
+                    "payment_method": null,
+                    "payment_no": "PAY-000003",
+                    "reference": null,
+                    "status": "posted"
+                }
+            ],
+            "bills": [
+                {
+                    "amount_paid_cents": 26000,
+                    "bill_date": "2023-01-30",
+                    "bill_no": "BILL-000001",
+                    "contact": "Vendor 2",
+                    "currency_code": null,
+                    "due_date": "2023-01-30",
+                    "fx_rate": null,
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "description": "Operating supplies",
+                            "line_order": 0,
+                            "line_subtotal_cents": 26000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 26000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 26000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 26000,
+                    "tax_cents": 0,
+                    "total_cents": 26000,
+                    "vendor_reference": null
+                },
+                {
+                    "amount_paid_cents": 27500,
+                    "bill_date": "2023-02-06",
+                    "bill_no": "BILL-000002",
+                    "contact": "Vendor 3",
+                    "currency_code": null,
+                    "due_date": "2023-02-06",
+                    "fx_rate": null,
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "description": "Operating supplies",
+                            "line_order": 0,
+                            "line_subtotal_cents": 27500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 27500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 27500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 27500,
+                    "tax_cents": 0,
+                    "total_cents": 27500,
+                    "vendor_reference": null
+                },
+                {
+                    "amount_paid_cents": 26000,
+                    "bill_date": "2024-01-30",
+                    "bill_no": "BILL-000003",
+                    "contact": "Vendor 2",
+                    "currency_code": null,
+                    "due_date": "2024-01-30",
+                    "fx_rate": null,
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "description": "Operating supplies",
+                            "line_order": 0,
+                            "line_subtotal_cents": 26000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 26000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 26000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 26000,
+                    "tax_cents": 0,
+                    "total_cents": 26000,
+                    "vendor_reference": null
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "bill_date": "2024-02-06",
+                    "bill_no": "BILL-000004",
+                    "contact": "Vendor 3",
+                    "currency_code": null,
+                    "due_date": "2024-02-06",
+                    "fx_rate": null,
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "description": "Operating supplies",
+                            "line_order": 0,
+                            "line_subtotal_cents": 27500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 27500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 27500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 27500,
+                    "tax_cents": 0,
+                    "total_cents": 27500,
+                    "vendor_reference": null
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "bill_date": "2025-01-30",
+                    "bill_no": "BILL-000005",
+                    "contact": "Vendor 2",
+                    "currency_code": null,
+                    "due_date": "2025-01-30",
+                    "fx_rate": null,
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "description": "Operating supplies",
+                            "line_order": 0,
+                            "line_subtotal_cents": 26000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 26000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 26000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 26000,
+                    "tax_cents": 0,
+                    "total_cents": 26000,
+                    "vendor_reference": null
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "bill_date": "2025-02-06",
+                    "bill_no": "BILL-000006",
+                    "contact": "Vendor 3",
+                    "currency_code": null,
+                    "due_date": "2025-02-06",
+                    "fx_rate": null,
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "description": "Operating supplies",
+                            "line_order": 0,
+                            "line_subtotal_cents": 27500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 27500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 27500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 27500,
+                    "tax_cents": 0,
+                    "total_cents": 27500,
+                    "vendor_reference": null
+                }
+            ],
+            "customer_receipts": [
+                {
+                    "amount_cents": 50000,
+                    "contact": "Customer 1",
+                    "deposit_to_account": "1000",
+                    "memo": null,
+                    "payment_method": null,
+                    "receipt_date": "2023-02-13",
+                    "receipt_no": "REC-000001",
+                    "reference": null,
+                    "status": "posted"
+                },
+                {
+                    "amount_cents": 52500,
+                    "contact": "Customer 2",
+                    "deposit_to_account": "1000",
+                    "memo": null,
+                    "payment_method": null,
+                    "receipt_date": "2023-02-20",
+                    "receipt_no": "REC-000002",
+                    "reference": null,
+                    "status": "posted"
+                },
+                {
+                    "amount_cents": 55000,
+                    "contact": "Customer 3",
+                    "deposit_to_account": "1000",
+                    "memo": null,
+                    "payment_method": null,
+                    "receipt_date": "2024-02-13",
+                    "receipt_no": "REC-000003",
+                    "reference": null,
+                    "status": "posted"
+                },
+                {
+                    "amount_cents": 57500,
+                    "contact": "Customer 4",
+                    "deposit_to_account": "1000",
+                    "memo": null,
+                    "payment_method": null,
+                    "receipt_date": "2024-02-20",
+                    "receipt_no": "REC-000004",
+                    "reference": null,
+                    "status": "posted"
+                },
+                {
+                    "amount_cents": 50000,
+                    "contact": "Customer 1",
+                    "deposit_to_account": "1000",
+                    "memo": null,
+                    "payment_method": null,
+                    "receipt_date": "2025-02-13",
+                    "receipt_no": "REC-000005",
+                    "reference": null,
+                    "status": "posted"
+                },
+                {
+                    "amount_cents": 52500,
+                    "contact": "Customer 2",
+                    "deposit_to_account": "1000",
+                    "memo": null,
+                    "payment_method": null,
+                    "receipt_date": "2025-02-20",
+                    "receipt_no": "REC-000006",
+                    "reference": null,
+                    "status": "posted"
+                }
+            ],
+            "invoices": [
+                {
+                    "amount_paid_cents": 50000,
+                    "contact": "Customer 1",
+                    "currency_code": null,
+                    "due_date": "2023-01-02",
+                    "fx_rate": null,
+                    "invoice_date": "2023-01-02",
+                    "invoice_no": "INV-000001",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 50000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 50000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 50000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 50000,
+                    "tax_cents": 0,
+                    "total_cents": 50000
+                },
+                {
+                    "amount_paid_cents": 52500,
+                    "contact": "Customer 2",
+                    "currency_code": null,
+                    "due_date": "2023-01-09",
+                    "fx_rate": null,
+                    "invoice_date": "2023-01-09",
+                    "invoice_no": "INV-000002",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 52500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 52500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 52500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 52500,
+                    "tax_cents": 0,
+                    "total_cents": 52500
+                },
+                {
+                    "amount_paid_cents": 55000,
+                    "contact": "Customer 3",
+                    "currency_code": null,
+                    "due_date": "2023-01-16",
+                    "fx_rate": null,
+                    "invoice_date": "2023-01-16",
+                    "invoice_no": "INV-000003",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 55000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 55000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 55000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 55000,
+                    "tax_cents": 0,
+                    "total_cents": 55000
+                },
+                {
+                    "amount_paid_cents": 57500,
+                    "contact": "Customer 4",
+                    "currency_code": null,
+                    "due_date": "2023-01-23",
+                    "fx_rate": null,
+                    "invoice_date": "2023-01-23",
+                    "invoice_no": "INV-000004",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 57500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 57500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 57500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 57500,
+                    "tax_cents": 0,
+                    "total_cents": 57500
+                },
+                {
+                    "amount_paid_cents": 50000,
+                    "contact": "Customer 1",
+                    "currency_code": null,
+                    "due_date": "2024-01-02",
+                    "fx_rate": null,
+                    "invoice_date": "2024-01-02",
+                    "invoice_no": "INV-000005",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 50000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 50000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 50000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 50000,
+                    "tax_cents": 0,
+                    "total_cents": 50000
+                },
+                {
+                    "amount_paid_cents": 52500,
+                    "contact": "Customer 2",
+                    "currency_code": null,
+                    "due_date": "2024-01-09",
+                    "fx_rate": null,
+                    "invoice_date": "2024-01-09",
+                    "invoice_no": "INV-000006",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 52500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 52500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 52500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "paid",
+                    "subtotal_cents": 52500,
+                    "tax_cents": 0,
+                    "total_cents": 52500
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Customer 3",
+                    "currency_code": null,
+                    "due_date": "2024-01-16",
+                    "fx_rate": null,
+                    "invoice_date": "2024-01-16",
+                    "invoice_no": "INV-000007",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 55000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 55000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 55000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 55000,
+                    "tax_cents": 0,
+                    "total_cents": 55000
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Customer 4",
+                    "currency_code": null,
+                    "due_date": "2024-01-23",
+                    "fx_rate": null,
+                    "invoice_date": "2024-01-23",
+                    "invoice_no": "INV-000008",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 57500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 57500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 57500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 57500,
+                    "tax_cents": 0,
+                    "total_cents": 57500
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Customer 1",
+                    "currency_code": null,
+                    "due_date": "2025-01-02",
+                    "fx_rate": null,
+                    "invoice_date": "2025-01-02",
+                    "invoice_no": "INV-000009",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 50000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 50000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 50000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 50000,
+                    "tax_cents": 0,
+                    "total_cents": 50000
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Customer 2",
+                    "currency_code": null,
+                    "due_date": "2025-01-09",
+                    "fx_rate": null,
+                    "invoice_date": "2025-01-09",
+                    "invoice_no": "INV-000010",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 52500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 52500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 52500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 52500,
+                    "tax_cents": 0,
+                    "total_cents": 52500
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Customer 3",
+                    "currency_code": null,
+                    "due_date": "2025-01-16",
+                    "fx_rate": null,
+                    "invoice_date": "2025-01-16",
+                    "invoice_no": "INV-000011",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 55000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 55000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 55000
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 55000,
+                    "tax_cents": 0,
+                    "total_cents": 55000
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Customer 4",
+                    "currency_code": null,
+                    "due_date": "2025-01-23",
+                    "fx_rate": null,
+                    "invoice_date": "2025-01-23",
+                    "invoice_no": "INV-000012",
+                    "is_opening_balance": false,
+                    "lines": [
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "description": "Services rendered",
+                            "line_order": 0,
+                            "line_subtotal_cents": 57500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 57500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 57500
+                        }
+                    ],
+                    "memo": null,
+                    "status": "posted",
+                    "subtotal_cents": 57500,
+                    "tax_cents": 0,
+                    "total_cents": 57500
+                }
+            ]
+        },
+        "generator": "App\\Services\\Proof\\ScenarioBuilder::buildThreeYearScenario",
+        "generator_arguments": {
+            "perYear": 10,
+            "years": [
+                2023,
+                2024,
+                2025
+            ]
+        },
+        "inventory": {
+            "items": [],
+            "stock_adjustments": [],
+            "stock_layers": [],
+            "stock_movements": []
+        },
+        "journal": {
+            "entries": [
+                {
+                    "entry_date": "2023-01-01",
+                    "entry_no": "JE-000001",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 10000000,
+                            "line_order": 0,
+                            "memo": null
+                        },
+                        {
+                            "account_code": "3100",
+                            "account_name": "Owner Contributions",
+                            "contact": null,
+                            "credit_cents": 10000000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Opening owner capital",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": null
+                },
+                {
+                    "entry_date": "2023-01-02",
+                    "entry_no": "JE-000002",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 1",
+                            "credit_cents": 0,
+                            "debit_cents": 50000,
+                            "line_order": 0,
+                            "memo": "AR — Customer 1"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 50000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000001 — Customer 1",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2023-01-09",
+                    "entry_no": "JE-000003",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 2",
+                            "credit_cents": 0,
+                            "debit_cents": 52500,
+                            "line_order": 0,
+                            "memo": "AR — Customer 2"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 52500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000002 — Customer 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2023-01-16",
+                    "entry_no": "JE-000004",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 3",
+                            "credit_cents": 0,
+                            "debit_cents": 55000,
+                            "line_order": 0,
+                            "memo": "AR — Customer 3"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 55000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000003 — Customer 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2023-01-23",
+                    "entry_no": "JE-000005",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 4",
+                            "credit_cents": 0,
+                            "debit_cents": 57500,
+                            "line_order": 0,
+                            "memo": "AR — Customer 4"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 57500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000004 — Customer 4",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2023-01-30",
+                    "entry_no": "JE-000006",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 26000,
+                            "line_order": 0,
+                            "memo": "Operating supplies"
+                        },
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 2",
+                            "credit_cents": 26000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Vendor 2"
+                        }
+                    ],
+                    "memo": "Bill BILL-000001 — Vendor 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2023-02-06",
+                    "entry_no": "JE-000007",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 27500,
+                            "line_order": 0,
+                            "memo": "Operating supplies"
+                        },
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 3",
+                            "credit_cents": 27500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Vendor 3"
+                        }
+                    ],
+                    "memo": "Bill BILL-000002 — Vendor 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2023-02-13",
+                    "entry_no": "JE-000008",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 50000,
+                            "line_order": 0,
+                            "memo": "Deposit"
+                        },
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 1",
+                            "credit_cents": 50000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "AR — Customer 1"
+                        }
+                    ],
+                    "memo": "Receipt REC-000001 — Customer 1",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\CustomerReceipt"
+                },
+                {
+                    "entry_date": "2023-02-20",
+                    "entry_no": "JE-000009",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 52500,
+                            "line_order": 0,
+                            "memo": "Deposit"
+                        },
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 2",
+                            "credit_cents": 52500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "AR — Customer 2"
+                        }
+                    ],
+                    "memo": "Receipt REC-000002 — Customer 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\CustomerReceipt"
+                },
+                {
+                    "entry_date": "2023-02-27",
+                    "entry_no": "JE-000010",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 2",
+                            "credit_cents": 0,
+                            "debit_cents": 26000,
+                            "line_order": 0,
+                            "memo": "Bill — Vendor 2"
+                        },
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 26000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Payment"
+                        }
+                    ],
+                    "memo": "Payment PAY-000001 — Vendor 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\BillPayment"
+                },
+                {
+                    "entry_date": "2023-03-06",
+                    "entry_no": "JE-000011",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 7500,
+                            "line_order": 0,
+                            "memo": null
+                        },
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 7500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Monthly depreciation",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": null
+                },
+                {
+                    "entry_date": "2024-01-02",
+                    "entry_no": "JE-000012",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 1",
+                            "credit_cents": 0,
+                            "debit_cents": 50000,
+                            "line_order": 0,
+                            "memo": "AR — Customer 1"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 50000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000005 — Customer 1",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2024-01-09",
+                    "entry_no": "JE-000013",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 2",
+                            "credit_cents": 0,
+                            "debit_cents": 52500,
+                            "line_order": 0,
+                            "memo": "AR — Customer 2"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 52500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000006 — Customer 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2024-01-16",
+                    "entry_no": "JE-000014",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 3",
+                            "credit_cents": 0,
+                            "debit_cents": 55000,
+                            "line_order": 0,
+                            "memo": "AR — Customer 3"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 55000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000007 — Customer 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2024-01-23",
+                    "entry_no": "JE-000015",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 4",
+                            "credit_cents": 0,
+                            "debit_cents": 57500,
+                            "line_order": 0,
+                            "memo": "AR — Customer 4"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 57500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000008 — Customer 4",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2024-01-30",
+                    "entry_no": "JE-000016",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 26000,
+                            "line_order": 0,
+                            "memo": "Operating supplies"
+                        },
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 2",
+                            "credit_cents": 26000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Vendor 2"
+                        }
+                    ],
+                    "memo": "Bill BILL-000003 — Vendor 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2024-02-06",
+                    "entry_no": "JE-000017",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 27500,
+                            "line_order": 0,
+                            "memo": "Operating supplies"
+                        },
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 3",
+                            "credit_cents": 27500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Vendor 3"
+                        }
+                    ],
+                    "memo": "Bill BILL-000004 — Vendor 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2024-02-13",
+                    "entry_no": "JE-000018",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 55000,
+                            "line_order": 0,
+                            "memo": "Deposit"
+                        },
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 3",
+                            "credit_cents": 55000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "AR — Customer 3"
+                        }
+                    ],
+                    "memo": "Receipt REC-000003 — Customer 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\CustomerReceipt"
+                },
+                {
+                    "entry_date": "2024-02-20",
+                    "entry_no": "JE-000019",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 57500,
+                            "line_order": 0,
+                            "memo": "Deposit"
+                        },
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 4",
+                            "credit_cents": 57500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "AR — Customer 4"
+                        }
+                    ],
+                    "memo": "Receipt REC-000004 — Customer 4",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\CustomerReceipt"
+                },
+                {
+                    "entry_date": "2024-02-27",
+                    "entry_no": "JE-000020",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 3",
+                            "credit_cents": 0,
+                            "debit_cents": 27500,
+                            "line_order": 0,
+                            "memo": "Bill — Vendor 3"
+                        },
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 27500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Payment"
+                        }
+                    ],
+                    "memo": "Payment PAY-000002 — Vendor 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\BillPayment"
+                },
+                {
+                    "entry_date": "2024-03-05",
+                    "entry_no": "JE-000021",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 7500,
+                            "line_order": 0,
+                            "memo": null
+                        },
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 7500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Monthly depreciation",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": null
+                },
+                {
+                    "entry_date": "2025-01-02",
+                    "entry_no": "JE-000022",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 1",
+                            "credit_cents": 0,
+                            "debit_cents": 50000,
+                            "line_order": 0,
+                            "memo": "AR — Customer 1"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 50000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000009 — Customer 1",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2025-01-09",
+                    "entry_no": "JE-000023",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 2",
+                            "credit_cents": 0,
+                            "debit_cents": 52500,
+                            "line_order": 0,
+                            "memo": "AR — Customer 2"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 52500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000010 — Customer 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2025-01-16",
+                    "entry_no": "JE-000024",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 3",
+                            "credit_cents": 0,
+                            "debit_cents": 55000,
+                            "line_order": 0,
+                            "memo": "AR — Customer 3"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 55000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000011 — Customer 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2025-01-23",
+                    "entry_no": "JE-000025",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 4",
+                            "credit_cents": 0,
+                            "debit_cents": 57500,
+                            "line_order": 0,
+                            "memo": "AR — Customer 4"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 57500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-000012 — Customer 4",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2025-01-30",
+                    "entry_no": "JE-000026",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 26000,
+                            "line_order": 0,
+                            "memo": "Operating supplies"
+                        },
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 2",
+                            "credit_cents": 26000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Vendor 2"
+                        }
+                    ],
+                    "memo": "Bill BILL-000005 — Vendor 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2025-02-06",
+                    "entry_no": "JE-000027",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 27500,
+                            "line_order": 0,
+                            "memo": "Operating supplies"
+                        },
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 3",
+                            "credit_cents": 27500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Vendor 3"
+                        }
+                    ],
+                    "memo": "Bill BILL-000006 — Vendor 3",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2025-02-13",
+                    "entry_no": "JE-000028",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 50000,
+                            "line_order": 0,
+                            "memo": "Deposit"
+                        },
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 1",
+                            "credit_cents": 50000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "AR — Customer 1"
+                        }
+                    ],
+                    "memo": "Receipt REC-000005 — Customer 1",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\CustomerReceipt"
+                },
+                {
+                    "entry_date": "2025-02-20",
+                    "entry_no": "JE-000029",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 52500,
+                            "line_order": 0,
+                            "memo": "Deposit"
+                        },
+                        {
+                            "account_code": "1100",
+                            "account_name": "Accounts Receivable",
+                            "contact": "Customer 2",
+                            "credit_cents": 52500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "AR — Customer 2"
+                        }
+                    ],
+                    "memo": "Receipt REC-000006 — Customer 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\CustomerReceipt"
+                },
+                {
+                    "entry_date": "2025-02-27",
+                    "entry_no": "JE-000030",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "2000",
+                            "account_name": "Accounts Payable",
+                            "contact": "Vendor 2",
+                            "credit_cents": 0,
+                            "debit_cents": 26000,
+                            "line_order": 0,
+                            "memo": "Bill — Vendor 2"
+                        },
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 26000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Payment"
+                        }
+                    ],
+                    "memo": "Payment PAY-000003 — Vendor 2",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\BillPayment"
+                },
+                {
+                    "entry_date": "2025-03-06",
+                    "entry_no": "JE-000031",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "6000",
+                            "account_name": "Advertising",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 7500,
+                            "line_order": 0,
+                            "memo": null
+                        },
+                        {
+                            "account_code": "1000",
+                            "account_name": "Chequing",
+                            "contact": null,
+                            "credit_cents": 7500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Monthly depreciation",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": null
+                }
+            ],
+            "totals": {
+                "balanced": true,
+                "credit_cents": 11225000,
+                "debit_cents": 11225000,
+                "entries": 31,
+                "lines": 62
+            }
+        },
+        "proof": {
+            "audit": {
+                "detail": "Hash chain intact across 181 immutable audit rows",
+                "passed": true,
+                "rows": 181
+            },
+            "checkpoints": [
+                {
+                    "as_of": "2023-12-31",
+                    "checks": [
+                        {
+                            "detail": "Debits 102,425.00 = Credits 102,425.00",
+                            "name": "Trial balance is balanced (debits = credits)",
+                            "passed": true
+                        },
+                        {
+                            "detail": "101,815.00 = 275.00 + 100,000.00 + 1,540.00",
+                            "name": "Balance sheet balances (Assets = Liabilities + Equity + Net income)",
+                            "passed": true
+                        },
+                        {
+                            "detail": "Trial balance net income 1,540.00 = income statement net income 1,540.00",
+                            "name": "Income statement net income ties to the trial balance",
+                            "passed": true
+                        }
+                    ],
+                    "label": "Fiscal year ending 2023-12-31",
+                    "totals": {
+                        "assets": 10181500,
+                        "credit": 10242500,
+                        "debit": 10242500,
+                        "equity": 10000000,
+                        "expense": 61000,
+                        "income": 215000,
+                        "liabilities": 27500,
+                        "net_income": 154000
+                    }
+                },
+                {
+                    "as_of": "2024-12-31",
+                    "checks": [
+                        {
+                            "detail": "Debits 104,225.00 = Credits 104,225.00",
+                            "name": "Trial balance is balanced (debits = credits)",
+                            "passed": true
+                        },
+                        {
+                            "detail": "103,615.00 = 535.00 + 101,540.00 + 1,540.00",
+                            "name": "Balance sheet balances (Assets = Liabilities + Equity + Net income)",
+                            "passed": true
+                        },
+                        {
+                            "detail": "Trial balance net income 1,540.00 = income statement net income 1,540.00",
+                            "name": "Income statement net income ties to the trial balance",
+                            "passed": true
+                        }
+                    ],
+                    "label": "Fiscal year ending 2024-12-31",
+                    "totals": {
+                        "assets": 10361500,
+                        "credit": 10422500,
+                        "debit": 10422500,
+                        "equity": 10154000,
+                        "expense": 61000,
+                        "income": 215000,
+                        "liabilities": 53500,
+                        "net_income": 154000
+                    }
+                },
+                {
+                    "as_of": "2025-12-31",
+                    "checks": [
+                        {
+                            "detail": "Debits 106,040.00 = Credits 106,040.00",
+                            "name": "Trial balance is balanced (debits = credits)",
+                            "passed": true
+                        },
+                        {
+                            "detail": "105,430.00 = 810.00 + 103,080.00 + 1,540.00",
+                            "name": "Balance sheet balances (Assets = Liabilities + Equity + Net income)",
+                            "passed": true
+                        },
+                        {
+                            "detail": "Trial balance net income 1,540.00 = income statement net income 1,540.00",
+                            "name": "Income statement net income ties to the trial balance",
+                            "passed": true
+                        }
+                    ],
+                    "label": "Fiscal year ending 2025-12-31",
+                    "totals": {
+                        "assets": 10543000,
+                        "credit": 10604000,
+                        "debit": 10604000,
+                        "equity": 10308000,
+                        "expense": 61000,
+                        "income": 215000,
+                        "liabilities": 81000,
+                        "net_income": 154000
+                    }
+                }
+            ],
+            "key": "test-1",
+            "passed": true,
+            "title": "3-Year Closing Trial Balance"
+        },
+        "row_counts": {
+            "accounts": 59,
+            "assets": 0,
+            "bill_lines": 6,
+            "bill_payments": 3,
+            "bills": 6,
+            "contacts": 7,
+            "customer_receipts": 6,
+            "data_migration_runs": 0,
+            "invoice_lines": 12,
+            "invoices": 12,
+            "items": 0,
+            "journal_entries": 31,
+            "journal_lines": 62,
+            "stock_adjustments": 0,
+            "stock_layers": 0,
+            "stock_movements": 0
+        },
+        "trial_balance": {
+            "2023-12-31": {
+                "as_of": "2023-12-31",
+                "rows": [
+                    {
+                        "account_code": "1000",
+                        "account_name": "Chequing",
+                        "balance_cents": 10069000,
+                        "normal_balance": "debit",
+                        "subtype": "bank",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "1100",
+                        "account_name": "Accounts Receivable",
+                        "balance_cents": 112500,
+                        "normal_balance": "debit",
+                        "subtype": "accounts_receivable",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "2000",
+                        "account_name": "Accounts Payable",
+                        "balance_cents": 27500,
+                        "normal_balance": "credit",
+                        "subtype": "accounts_payable",
+                        "type": "liability"
+                    },
+                    {
+                        "account_code": "3100",
+                        "account_name": "Owner Contributions",
+                        "balance_cents": 10000000,
+                        "normal_balance": "credit",
+                        "subtype": "equity",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "4000",
+                        "account_name": "Sales",
+                        "balance_cents": 215000,
+                        "normal_balance": "credit",
+                        "subtype": "income",
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "6000",
+                        "account_name": "Advertising",
+                        "balance_cents": 61000,
+                        "normal_balance": "debit",
+                        "subtype": "expense",
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "balanced": true,
+                    "by_type_cents": {
+                        "asset": 10181500,
+                        "equity": 10000000,
+                        "expense": 61000,
+                        "income": 215000,
+                        "liability": 27500
+                    },
+                    "net_income_cents": 154000,
+                    "raw_credit_cents": 10404500,
+                    "raw_debit_cents": 10404500
+                }
+            },
+            "2024-12-31": {
+                "as_of": "2024-12-31",
+                "rows": [
+                    {
+                        "account_code": "1000",
+                        "account_name": "Chequing",
+                        "balance_cents": 10146500,
+                        "normal_balance": "debit",
+                        "subtype": "bank",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "1100",
+                        "account_name": "Accounts Receivable",
+                        "balance_cents": 215000,
+                        "normal_balance": "debit",
+                        "subtype": "accounts_receivable",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "2000",
+                        "account_name": "Accounts Payable",
+                        "balance_cents": 53500,
+                        "normal_balance": "credit",
+                        "subtype": "accounts_payable",
+                        "type": "liability"
+                    },
+                    {
+                        "account_code": "3100",
+                        "account_name": "Owner Contributions",
+                        "balance_cents": 10000000,
+                        "normal_balance": "credit",
+                        "subtype": "equity",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "3900",
+                        "account_name": "Retained Earnings",
+                        "balance_cents": 154000,
+                        "normal_balance": "credit",
+                        "subtype": "retained_earnings",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "4000",
+                        "account_name": "Sales",
+                        "balance_cents": 215000,
+                        "normal_balance": "credit",
+                        "subtype": "income",
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "6000",
+                        "account_name": "Advertising",
+                        "balance_cents": 61000,
+                        "normal_balance": "debit",
+                        "subtype": "expense",
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "balanced": true,
+                    "by_type_cents": {
+                        "asset": 10361500,
+                        "equity": 10154000,
+                        "expense": 61000,
+                        "income": 215000,
+                        "liability": 53500
+                    },
+                    "net_income_cents": 154000,
+                    "raw_credit_cents": 10820500,
+                    "raw_debit_cents": 10820500
+                }
+            },
+            "2025-12-31": {
+                "as_of": "2025-12-31",
+                "rows": [
+                    {
+                        "account_code": "1000",
+                        "account_name": "Chequing",
+                        "balance_cents": 10215500,
+                        "normal_balance": "debit",
+                        "subtype": "bank",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "1100",
+                        "account_name": "Accounts Receivable",
+                        "balance_cents": 327500,
+                        "normal_balance": "debit",
+                        "subtype": "accounts_receivable",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "2000",
+                        "account_name": "Accounts Payable",
+                        "balance_cents": 81000,
+                        "normal_balance": "credit",
+                        "subtype": "accounts_payable",
+                        "type": "liability"
+                    },
+                    {
+                        "account_code": "3100",
+                        "account_name": "Owner Contributions",
+                        "balance_cents": 10000000,
+                        "normal_balance": "credit",
+                        "subtype": "equity",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "3900",
+                        "account_name": "Retained Earnings",
+                        "balance_cents": 308000,
+                        "normal_balance": "credit",
+                        "subtype": "retained_earnings",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "4000",
+                        "account_name": "Sales",
+                        "balance_cents": 215000,
+                        "normal_balance": "credit",
+                        "subtype": "income",
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "6000",
+                        "account_name": "Advertising",
+                        "balance_cents": 61000,
+                        "normal_balance": "debit",
+                        "subtype": "expense",
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "balanced": true,
+                    "by_type_cents": {
+                        "asset": 10543000,
+                        "equity": 10308000,
+                        "expense": 61000,
+                        "income": 215000,
+                        "liability": 81000
+                    },
+                    "net_income_cents": 154000,
+                    "raw_credit_cents": 11225000,
+                    "raw_debit_cents": 11225000
+                }
+            }
+        }
+    },
+    "fixtures": [],
+    "format_version": 1,
+    "oracle": "representative-ledger"
+}

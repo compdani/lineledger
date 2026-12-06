@@ -1,0 +1,33 @@
+!TRNS	TRNSID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!SPL	SPLID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!ENDTRNS
+TRNS	5001	Invoice	2025-01-10	7003 · Trade Receivables	Harbourline Consulting	1200.00	INV-2501	January retainer
+SPL	5001			7010 · Consulting Revenue	Harbourline Consulting	-1200.00		January retainer
+ENDTRNS
+TRNS	5002	Payment	2025-01-20	7001 · Operating Bank	Harbourline Consulting	500.00	PMT-8803	Retainer receipt
+SPL	5002			7003 · Trade Receivables	Harbourline Consulting	-500.00		Retainer receipt
+ENDTRNS
+TRNS	5003	Journal	2025-02-01	7021 · Office Expense		45.00	JE-5001	Bank charges
+SPL	5003			7001 · Operating Bank		-45.00		Bank charges
+ENDTRNS
+TRNS	5004	Sales Receipt	2025-02-15	7001 · Operating Bank	Northwind Retail	250.00	SR-1	Counter sale
+SPL	5004			7011 · Product Revenue	Northwind Retail	-250.00		Counter sale
+ENDTRNS
+TRNS	5005	Transfer	2025-03-01	7090 · QB Opening Balance Equity		300.00	TR-1	Owner draw
+SPL	5005			7001 · Operating Bank		-300.00		Owner draw
+ENDTRNS
+TRNS	5006	Invoice	2025-04-01	7003 · Trade Receivables	Lantern Bay Co-op	400.00	INV-2502	April consulting
+SPL	5006			7010 · Consulting Revenue	Lantern Bay Co-op	-400.00		April consulting
+ENDTRNS
+TRNS	5007	Bill Pmt -Check	2025-05-01	7004 · Trade Payables	Summit Paper Co.	100.00	4403	Final payment
+SPL	5007			7001 · Operating Bank	Summit Paper Co.	-100.00		Final payment
+ENDTRNS
+TRNS	5008	Cheque	2025-06-01	7020 · Subcontract Expense	Cedar Ridge Studio	75.00	9002	Service refund
+SPL	5008			7001 · Operating Bank	Cedar Ridge Studio	-75.00		Service refund
+ENDTRNS
+TRNS	5009	Deposit	2025-07-01	7001 · Operating Bank		1500.00	DEP-2501	Counter sales deposit
+SPL	5009			7011 · Product Revenue		-1500.00		Counter sales deposit
+ENDTRNS
+TRNS	5010	Invoice	2025-08-01	7003 · Trade Receivables		150.00	INV-2503	Unnamed cash sale
+SPL	5010			7010 · Consulting Revenue		-150.00		Unnamed cash sale
+ENDTRNS

@@ -1,0 +1,1951 @@
+{
+    "description": "QuickBooks Opening Balance: native Account/Customer/Vendor/Open Invoice exports, template items/bills/inventory/assets/trial balance, control remapping and final lock.",
+    "evidence": {
+        "accounts": [
+            {
+                "code": "1000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Chequing",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1010",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Savings",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Accounts Receivable",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "accounts_receivable",
+                "type": "asset"
+            },
+            {
+                "code": "1200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Undeposited Funds",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "undeposited_funds",
+                "type": "asset"
+            },
+            {
+                "code": "1300",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 90000,
+                "ledger_net_cents": 90000,
+                "name": "Prepaid Expenses",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 90000,
+                "subtype": "current_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1400",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 31250,
+                "ledger_net_cents": 31250,
+                "name": "Inventory Asset",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 31250,
+                "subtype": "inventory",
+                "type": "asset"
+            },
+            {
+                "code": "1500",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 2800000,
+                "ledger_net_cents": 2800000,
+                "name": "Office Equipment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 2800000,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1510",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 700000,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -700000,
+                "name": "Accumulated Depreciation",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": -700000,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "2000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Accounts Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "accounts_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 120000,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -120000,
+                "name": "Credit Card",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 120000,
+                "subtype": "credit_card",
+                "type": "liability"
+            },
+            {
+                "code": "2200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "GST/HST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "tax_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2210",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "PST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "tax_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2300",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employee Reimbursements Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2400",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CPP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2410",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "EI Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2420",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Income Tax Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2421",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Quebec Income Tax Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2422",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QPP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2423",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QPIP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2424",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QHSF Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2425",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CNESST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2426",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Workers' Compensation Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2430",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Vacation Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2435",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Banked Time Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2440",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Net Pay Clearing",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2450",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "RRSP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2460",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Garnishments Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2470",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employee Benefits Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2700",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Bank Loan",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "long_term_liability",
+                "type": "liability"
+            },
+            {
+                "code": "3000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 2626250,
+                "ledger_debit_cents": 132500,
+                "ledger_net_cents": -2493750,
+                "name": "Opening Balance Equity",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 2493750,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Owner Contributions",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3200",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Owner Draws",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3900",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Retained Earnings",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "retained_earnings",
+                "type": "equity"
+            },
+            {
+                "code": "4000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 1000000,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -1000000,
+                "name": "Sales",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 1000000,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Services",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4900",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Other Income",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "other_income",
+                "type": "income"
+            },
+            {
+                "code": "5000",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Cost of Goods Sold",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "cost_of_goods_sold",
+                "type": "expense"
+            },
+            {
+                "code": "6000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Advertising",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6010",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Bank Charges",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6020",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Insurance",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6030",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Meals & Entertainment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6040",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 100000,
+                "ledger_net_cents": 100000,
+                "name": "Office Supplies",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 100000,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6050",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Professional Fees",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6060",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Rent",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6070",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Software & Subscriptions",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6080",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Telephone & Internet",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6090",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Travel",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Utilities",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Wages & Salaries Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6210",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer CPP/QPP Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6220",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer EI Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6221",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer QPIP Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6230",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Vacation Pay Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6240",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QHSF Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6250",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CNESST Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6260",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer Benefit Contributions Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6270",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer RPP Contributions Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6280",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Workers' Compensation Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6900",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Miscellaneous Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "other_expense",
+                "type": "expense"
+            },
+            {
+                "code": "8801",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 1200000,
+                "ledger_net_cents": 1200000,
+                "name": "Operating Account",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 1200000,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "8802",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 195000,
+                "ledger_net_cents": 195000,
+                "name": "Trade Receivables",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 195000,
+                "subtype": "accounts_receivable",
+                "type": "asset"
+            },
+            {
+                "code": "8803",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 132500,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -132500,
+                "name": "Trade Payables",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 132500,
+                "subtype": "accounts_payable",
+                "type": "liability"
+            },
+            {
+                "code": "8804",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Undeposited Funds",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "undeposited_funds",
+                "type": "asset"
+            },
+            {
+                "code": "8805",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "HST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "8810",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 30000,
+                "ledger_net_cents": 30000,
+                "name": "Merchant Fees",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 30000,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "8811",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Processing Fees",
+                "normal_balance": "debit",
+                "parent_code": "8810",
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "Reconciliation Discr",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Reconciliation Discrepancies",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            }
+        ],
+        "aging": {
+            "as_of": "2026-07-31",
+            "payable": {
+                "rows": [
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 90000,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 0,
+                        "current_cents": 0,
+                        "name": "Atlas Equipment Rental",
+                        "total_cents": 90000
+                    },
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 42500,
+                        "b90_plus_cents": 0,
+                        "current_cents": 0,
+                        "name": "Prairie Paper Supply",
+                        "total_cents": 42500
+                    }
+                ],
+                "totals": {
+                    "b1_30": 0,
+                    "b31_60": 90000,
+                    "b61_90": 42500,
+                    "b90_plus": 0,
+                    "current": 0,
+                    "total": 132500
+                }
+            },
+            "receivable": {
+                "rows": [
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 105000,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 0,
+                        "current_cents": 0,
+                        "name": "Maple Ridge Bakery",
+                        "total_cents": 105000
+                    },
+                    {
+                        "b1_30_cents": 90000,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 0,
+                        "current_cents": 0,
+                        "name": "Nordic Fixtures Inc.",
+                        "total_cents": 90000
+                    }
+                ],
+                "totals": {
+                    "b1_30": 90000,
+                    "b31_60": 105000,
+                    "b61_90": 0,
+                    "b90_plus": 0,
+                    "current": 0,
+                    "total": 195000
+                }
+            }
+        },
+        "applications": {
+            "bill_payment_applications": [],
+            "receipt_applications": []
+        },
+        "assets": [
+            {
+                "accumulated_depreciation_account": "1510",
+                "acquired_date": "2024-04-01",
+                "asset_account": "1500",
+                "asset_no": "FA-100",
+                "category": "Vehicles",
+                "cost_cents": 2800000,
+                "depreciation_expense_account": "6900",
+                "description": "Synthetic delivery van",
+                "in_service_date": "2024-04-01",
+                "location": "Main yard",
+                "name": "Delivery Van",
+                "salvage_value_cents": 400000,
+                "serial_number": "VIN-ORACLE-100",
+                "status": "in-service",
+                "useful_life_months": 60
+            }
+        ],
+        "cash_basis": {
+            "period_end": "2026-07-31",
+            "period_start": "2026-01-01",
+            "rows": [
+                {
+                    "account_code": "4000",
+                    "account_name": "Sales",
+                    "amount_cents": 1000000,
+                    "type": "income"
+                },
+                {
+                    "account_code": "6040",
+                    "account_name": "Office Supplies",
+                    "amount_cents": 100000,
+                    "type": "expense"
+                },
+                {
+                    "account_code": "8810",
+                    "account_name": "Merchant Fees",
+                    "amount_cents": 30000,
+                    "type": "expense"
+                }
+            ],
+            "totals": {
+                "expense_cents": 130000,
+                "income_cents": 1000000,
+                "net_income_cents": 870000
+            }
+        },
+        "company": {
+            "address_country": "CA",
+            "currency_code": "CAD",
+            "fiscal_year_start_month": 1,
+            "locale": "en",
+            "lock_date": "2026-07-31",
+            "name": "Oracle Opening Balance Co.",
+            "organization_type": null
+        },
+        "contacts": [
+            {
+                "ap_balance_cents": 90000,
+                "ar_balance_cents": 0,
+                "billing_city": null,
+                "billing_country": "CA",
+                "billing_line1": "75 King Edward Street",
+                "billing_line2": "Winnipeg MB",
+                "billing_postal_code": null,
+                "billing_region": null,
+                "company_name": "Atlas Equipment Rental",
+                "display_name": "Atlas Equipment Rental",
+                "email": null,
+                "first_name": null,
+                "is_active": true,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": true,
+                "last_name": null,
+                "phone": "204-555-0199",
+                "tax_number": "BN-1003"
+            },
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 0,
+                "billing_city": null,
+                "billing_country": "CA",
+                "billing_line1": "2 Retired Road",
+                "billing_line2": "Halifax NS",
+                "billing_postal_code": null,
+                "billing_region": null,
+                "company_name": "Legacy Hardware",
+                "display_name": "Legacy Hardware",
+                "email": null,
+                "first_name": null,
+                "is_active": false,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": false,
+                "last_name": null,
+                "phone": "902-555-0110",
+                "tax_number": "BN-1004"
+            },
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 105000,
+                "billing_city": null,
+                "billing_country": "CA",
+                "billing_line1": "88 Cedar Street",
+                "billing_line2": "Vancouver BC",
+                "billing_postal_code": null,
+                "billing_region": null,
+                "company_name": "Maple Ridge Bakery",
+                "display_name": "Maple Ridge Bakery",
+                "email": "orders@mapleridge.example",
+                "first_name": null,
+                "is_active": true,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": false,
+                "last_name": null,
+                "phone": "403-555-0100",
+                "tax_number": "BN-1001"
+            },
+            {
+                "ap_balance_cents": 0,
+                "ar_balance_cents": 90000,
+                "billing_city": null,
+                "billing_country": "CA",
+                "billing_line1": "14 Granite Way",
+                "billing_line2": "Calgary AB",
+                "billing_postal_code": null,
+                "billing_region": null,
+                "company_name": "Nordic Fixtures Inc.",
+                "display_name": "Nordic Fixtures Inc.",
+                "email": "accounts@nordic.example",
+                "first_name": null,
+                "is_active": true,
+                "is_customer": true,
+                "is_employee": false,
+                "is_vendor": false,
+                "last_name": null,
+                "phone": "204-555-0102",
+                "tax_number": "BN-1002"
+            },
+            {
+                "ap_balance_cents": 42500,
+                "ar_balance_cents": 0,
+                "billing_city": null,
+                "billing_country": null,
+                "billing_line1": "Prairie Paper Supply",
+                "billing_line2": "220 Industrial Avenue, Calgary AB T2E 2P2",
+                "billing_postal_code": null,
+                "billing_region": null,
+                "company_name": "Prairie Paper Supply",
+                "display_name": "Prairie Paper Supply",
+                "email": null,
+                "first_name": null,
+                "is_active": true,
+                "is_customer": false,
+                "is_employee": false,
+                "is_vendor": true,
+                "last_name": null,
+                "phone": "403-555-0101",
+                "tax_number": null
+            }
+        ],
+        "documents": {
+            "bill_payments": [],
+            "bills": [
+                {
+                    "amount_paid_cents": 0,
+                    "bill_date": "2026-04-05",
+                    "bill_no": "BILL-300",
+                    "contact": "Prairie Paper Supply",
+                    "currency_code": null,
+                    "due_date": "2026-05-05",
+                    "fx_rate": null,
+                    "is_opening_balance": true,
+                    "lines": [
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "description": "Opening balance — QB bill BILL-300",
+                            "line_order": 0,
+                            "line_subtotal_cents": 42500,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 42500,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 42500
+                        }
+                    ],
+                    "memo": "Synthetic opening bill",
+                    "status": "posted",
+                    "subtotal_cents": 42500,
+                    "tax_cents": 0,
+                    "total_cents": 42500,
+                    "vendor_reference": "PO-77"
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "bill_date": "2026-06-01",
+                    "bill_no": "BILL-301",
+                    "contact": "Atlas Equipment Rental",
+                    "currency_code": null,
+                    "due_date": "2026-07-01",
+                    "fx_rate": null,
+                    "is_opening_balance": true,
+                    "lines": [
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "description": "Opening balance — QB bill BILL-301",
+                            "line_order": 0,
+                            "line_subtotal_cents": 90000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 90000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 90000
+                        }
+                    ],
+                    "memo": "Synthetic opening bill",
+                    "status": "posted",
+                    "subtotal_cents": 90000,
+                    "tax_cents": 0,
+                    "total_cents": 90000,
+                    "vendor_reference": "RENT-19"
+                }
+            ],
+            "customer_receipts": [],
+            "invoices": [
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Maple Ridge Bakery",
+                    "currency_code": null,
+                    "due_date": "2026-06-10",
+                    "fx_rate": null,
+                    "invoice_date": "2026-05-10",
+                    "invoice_no": "INV-100",
+                    "is_opening_balance": true,
+                    "lines": [
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "description": "Opening balance — QB invoice INV-100",
+                            "line_order": 0,
+                            "line_subtotal_cents": 105000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 105000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 105000
+                        }
+                    ],
+                    "memo": "Opening balance — carried over from QuickBooks",
+                    "status": "posted",
+                    "subtotal_cents": 105000,
+                    "tax_cents": 0,
+                    "total_cents": 105000
+                },
+                {
+                    "amount_paid_cents": 0,
+                    "contact": "Nordic Fixtures Inc.",
+                    "currency_code": null,
+                    "due_date": "2026-07-20",
+                    "fx_rate": null,
+                    "invoice_date": "2026-06-20",
+                    "invoice_no": "INV-200",
+                    "is_opening_balance": true,
+                    "lines": [
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "description": "Opening balance — QB invoice INV-200",
+                            "line_order": 0,
+                            "line_subtotal_cents": 90000,
+                            "line_tax_cents": 0,
+                            "line_total_cents": 90000,
+                            "quantity": "1.0000",
+                            "unit_price_cents": 90000
+                        }
+                    ],
+                    "memo": "Opening balance — carried over from QuickBooks",
+                    "status": "posted",
+                    "subtotal_cents": 90000,
+                    "tax_cents": 0,
+                    "total_cents": 90000
+                }
+            ]
+        },
+        "imports": [
+            {
+                "result": {
+                    "created_records": 8,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 8,
+                    "summary": {
+                        "created": 8,
+                        "rows": 8,
+                        "skipped_existing": 0
+                    }
+                },
+                "step": "chart_of_accounts"
+            },
+            {
+                "result": {
+                    "created_records": 4,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 4,
+                    "summary": {
+                        "created": 4,
+                        "merged": 0,
+                        "rows": 4
+                    }
+                },
+                "step": "customers"
+            },
+            {
+                "result": {
+                    "created_records": 2,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 2,
+                    "summary": {
+                        "created": 1,
+                        "merged": 1,
+                        "rows": 2
+                    }
+                },
+                "step": "vendors"
+            },
+            {
+                "result": {
+                    "created_records": 2,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 2,
+                    "summary": {
+                        "created": 2,
+                        "rows": 2,
+                        "skipped_existing": 0
+                    }
+                },
+                "step": "items"
+            },
+            {
+                "result": {
+                    "created_records": 2,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 2,
+                    "summary": {
+                        "created": 2,
+                        "rows": 2,
+                        "total_ar_cents": 195000
+                    }
+                },
+                "step": "open_invoices"
+            },
+            {
+                "result": {
+                    "created_records": 2,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 2,
+                    "summary": {
+                        "created": 2,
+                        "rows": 2,
+                        "total_ap_cents": 132500
+                    }
+                },
+                "step": "open_bills"
+            },
+            {
+                "result": {
+                    "created_records": 1,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 1,
+                    "summary": {
+                        "accepted": 1,
+                        "rows": 1,
+                        "total_value_cents": 31250
+                    }
+                },
+                "step": "inventory_opening_balance"
+            },
+            {
+                "result": {
+                    "created_records": 1,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 1,
+                    "summary": {
+                        "accepted": 1,
+                        "rows": 1,
+                        "total_accumulated_depreciation_cents": 700000,
+                        "total_cost_cents": 2800000
+                    }
+                },
+                "step": "fixed_assets"
+            },
+            {
+                "result": {
+                    "created_records": 1,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 6,
+                    "summary": {
+                        "accepted": 6,
+                        "plug_cents": 300000,
+                        "rows": 7,
+                        "total_credit_cents": 1120000,
+                        "total_debit_cents": 1420000
+                    }
+                },
+                "step": "trial_balance"
+            }
+        ],
+        "inventory": {
+            "items": [
+                {
+                    "cogs_account": "5000",
+                    "default_price_cents": 1250,
+                    "income_account": "4000",
+                    "inventory_asset_account": "1400",
+                    "name": "Shipping Boxes",
+                    "qty_on_hand": "25.0000",
+                    "sku": "BOX-100",
+                    "track_inventory": true,
+                    "unit_cost_cents": 1250
+                },
+                {
+                    "cogs_account": null,
+                    "default_price_cents": 15000,
+                    "income_account": "4100",
+                    "inventory_asset_account": null,
+                    "name": "Setup Service",
+                    "qty_on_hand": "0.0000",
+                    "sku": "SVC-100",
+                    "track_inventory": false,
+                    "unit_cost_cents": 0
+                }
+            ],
+            "stock_adjustments": [
+                {
+                    "adjustment_date": "2026-07-31",
+                    "adjustment_no": "ADJ-000001",
+                    "lines": [
+                        {
+                            "line_order": 0,
+                            "qty_change": "25.0000",
+                            "sku": "BOX-100",
+                            "unit_cost_cents": 1250
+                        }
+                    ],
+                    "notes": "Opening inventory balance — carried over from QuickBooks",
+                    "reason": "opening_balance"
+                }
+            ],
+            "stock_layers": [],
+            "stock_movements": [
+                {
+                    "movement_date": "2026-07-31",
+                    "notes": "Opening inventory balance — carried over from QuickBooks",
+                    "qty_change": "25.0000",
+                    "sku": "BOX-100",
+                    "source_type": "StockAdjustment",
+                    "total_cost_cents": 31250,
+                    "unit_cost_cents": 1250
+                }
+            ]
+        },
+        "journal": {
+            "entries": [
+                {
+                    "entry_date": "2026-04-05",
+                    "entry_no": "JE-000003",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 42500,
+                            "line_order": 0,
+                            "memo": "Opening balance — QB bill BILL-300"
+                        },
+                        {
+                            "account_code": "8803",
+                            "account_name": "Trade Payables",
+                            "contact": "Prairie Paper Supply",
+                            "credit_cents": 42500,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Prairie Paper Supply"
+                        }
+                    ],
+                    "memo": "Bill BILL-300 — Prairie Paper Supply",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2026-05-10",
+                    "entry_no": "JE-000001",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "8802",
+                            "account_name": "Trade Receivables",
+                            "contact": "Maple Ridge Bakery",
+                            "credit_cents": 0,
+                            "debit_cents": 105000,
+                            "line_order": 0,
+                            "memo": "AR — Maple Ridge Bakery"
+                        },
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "contact": null,
+                            "credit_cents": 105000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-100 — Maple Ridge Bakery",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2026-06-01",
+                    "entry_no": "JE-000004",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 90000,
+                            "line_order": 0,
+                            "memo": "Opening balance — QB bill BILL-301"
+                        },
+                        {
+                            "account_code": "8803",
+                            "account_name": "Trade Payables",
+                            "contact": "Atlas Equipment Rental",
+                            "credit_cents": 90000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Bill — Atlas Equipment Rental"
+                        }
+                    ],
+                    "memo": "Bill BILL-301 — Atlas Equipment Rental",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Bill"
+                },
+                {
+                    "entry_date": "2026-06-20",
+                    "entry_no": "JE-000002",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "8802",
+                            "account_name": "Trade Receivables",
+                            "contact": "Nordic Fixtures Inc.",
+                            "credit_cents": 0,
+                            "debit_cents": 90000,
+                            "line_order": 0,
+                            "memo": "AR — Nordic Fixtures Inc."
+                        },
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "contact": null,
+                            "credit_cents": 90000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Invoice INV-200 — Nordic Fixtures Inc.",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\Invoice"
+                },
+                {
+                    "entry_date": "2026-07-31",
+                    "entry_no": "JE-000005",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1400",
+                            "account_name": "Inventory Asset",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 31250,
+                            "line_order": 0,
+                            "memo": null
+                        },
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "contact": null,
+                            "credit_cents": 31250,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": null
+                        }
+                    ],
+                    "memo": "Stock adjustment ADJ-000001 — Opening balance",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": "App\\Models\\StockAdjustment"
+                },
+                {
+                    "entry_date": "2026-07-31",
+                    "entry_no": "JE-000006",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "1500",
+                            "account_name": "Office Equipment",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 2800000,
+                            "line_order": 0,
+                            "memo": "FA-100 — Delivery Van cost"
+                        },
+                        {
+                            "account_code": "1510",
+                            "account_name": "Accumulated Depreciation",
+                            "contact": null,
+                            "credit_cents": 700000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Accumulated depreciation — opening balance"
+                        },
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "contact": null,
+                            "credit_cents": 2100000,
+                            "debit_cents": 0,
+                            "line_order": 2,
+                            "memo": "Opening balance equity — fixed assets"
+                        }
+                    ],
+                    "memo": "Opening fixed asset register — carried over from QuickBooks",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": null
+                },
+                {
+                    "entry_date": "2026-07-31",
+                    "entry_no": "JE-000007",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "8801",
+                            "account_name": "Operating Account",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 1200000,
+                            "line_order": 0,
+                            "memo": "TB: 8801 — Operating Account"
+                        },
+                        {
+                            "account_code": "1300",
+                            "account_name": "Prepaid Expenses",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 90000,
+                            "line_order": 1,
+                            "memo": "TB: 1300 — Prepaid Expenses"
+                        },
+                        {
+                            "account_code": "8810",
+                            "account_name": "Merchant Fees",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 30000,
+                            "line_order": 2,
+                            "memo": "TB: 8810 — Merchant Fees"
+                        },
+                        {
+                            "account_code": "6040",
+                            "account_name": "Office Supplies",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 100000,
+                            "line_order": 3,
+                            "memo": "TB: 6040 — Office Supplies"
+                        },
+                        {
+                            "account_code": "2100",
+                            "account_name": "Credit Card",
+                            "contact": null,
+                            "credit_cents": 120000,
+                            "debit_cents": 0,
+                            "line_order": 4,
+                            "memo": "TB: 2100 — Credit Card"
+                        },
+                        {
+                            "account_code": "4000",
+                            "account_name": "Sales",
+                            "contact": null,
+                            "credit_cents": 1000000,
+                            "debit_cents": 0,
+                            "line_order": 5,
+                            "memo": "TB: 4000 — Sales"
+                        },
+                        {
+                            "account_code": "3000",
+                            "account_name": "Opening Balance Equity",
+                            "contact": null,
+                            "credit_cents": 300000,
+                            "debit_cents": 0,
+                            "line_order": 6,
+                            "memo": "Opening Balance Equity (plug to balance TB)"
+                        }
+                    ],
+                    "memo": "Opening trial balance — carried over from QuickBooks",
+                    "source_external_id_length": null,
+                    "source_external_id_present": false,
+                    "source_type": null
+                }
+            ],
+            "totals": {
+                "balanced": true,
+                "credit_cents": 4578750,
+                "debit_cents": 4578750,
+                "entries": 7,
+                "lines": 20
+            }
+        },
+        "migration_run": {
+            "auto_create_accounts": false,
+            "conversion_date": "2026-07-31",
+            "current_step": 12,
+            "history_start_date": null,
+            "link_contact_names": true,
+            "mode": "opening_balance",
+            "reconstruct_documents": false,
+            "status": "completed"
+        },
+        "row_counts": {
+            "accounts": 67,
+            "assets": 1,
+            "bill_lines": 2,
+            "bill_payments": 0,
+            "bills": 2,
+            "contacts": 5,
+            "customer_receipts": 0,
+            "data_migration_runs": 1,
+            "invoice_lines": 2,
+            "invoices": 2,
+            "items": 2,
+            "journal_entries": 7,
+            "journal_lines": 20,
+            "stock_adjustments": 1,
+            "stock_layers": 0,
+            "stock_movements": 1
+        },
+        "trial_balance": {
+            "as_of": "2026-07-31",
+            "rows": [
+                {
+                    "account_code": "1300",
+                    "account_name": "Prepaid Expenses",
+                    "balance_cents": 90000,
+                    "normal_balance": "debit",
+                    "subtype": "current_asset",
+                    "type": "asset"
+                },
+                {
+                    "account_code": "1400",
+                    "account_name": "Inventory Asset",
+                    "balance_cents": 31250,
+                    "normal_balance": "debit",
+                    "subtype": "inventory",
+                    "type": "asset"
+                },
+                {
+                    "account_code": "1500",
+                    "account_name": "Office Equipment",
+                    "balance_cents": 2800000,
+                    "normal_balance": "debit",
+                    "subtype": "fixed_asset",
+                    "type": "asset"
+                },
+                {
+                    "account_code": "1510",
+                    "account_name": "Accumulated Depreciation",
+                    "balance_cents": -700000,
+                    "normal_balance": "debit",
+                    "subtype": "fixed_asset",
+                    "type": "asset"
+                },
+                {
+                    "account_code": "2100",
+                    "account_name": "Credit Card",
+                    "balance_cents": 120000,
+                    "normal_balance": "credit",
+                    "subtype": "credit_card",
+                    "type": "liability"
+                },
+                {
+                    "account_code": "3000",
+                    "account_name": "Opening Balance Equity",
+                    "balance_cents": 2493750,
+                    "normal_balance": "credit",
+                    "subtype": "equity",
+                    "type": "equity"
+                },
+                {
+                    "account_code": "4000",
+                    "account_name": "Sales",
+                    "balance_cents": 1000000,
+                    "normal_balance": "credit",
+                    "subtype": "income",
+                    "type": "income"
+                },
+                {
+                    "account_code": "6040",
+                    "account_name": "Office Supplies",
+                    "balance_cents": 100000,
+                    "normal_balance": "debit",
+                    "subtype": "expense",
+                    "type": "expense"
+                },
+                {
+                    "account_code": "8801",
+                    "account_name": "Operating Account",
+                    "balance_cents": 1200000,
+                    "normal_balance": "debit",
+                    "subtype": "bank",
+                    "type": "asset"
+                },
+                {
+                    "account_code": "8802",
+                    "account_name": "Trade Receivables",
+                    "balance_cents": 195000,
+                    "normal_balance": "debit",
+                    "subtype": "accounts_receivable",
+                    "type": "asset"
+                },
+                {
+                    "account_code": "8803",
+                    "account_name": "Trade Payables",
+                    "balance_cents": 132500,
+                    "normal_balance": "credit",
+                    "subtype": "accounts_payable",
+                    "type": "liability"
+                },
+                {
+                    "account_code": "8810",
+                    "account_name": "Merchant Fees",
+                    "balance_cents": 30000,
+                    "normal_balance": "debit",
+                    "subtype": "expense",
+                    "type": "expense"
+                }
+            ],
+            "totals": {
+                "balanced": true,
+                "by_type_cents": {
+                    "asset": 3616250,
+                    "equity": 2493750,
+                    "expense": 130000,
+                    "income": 1000000,
+                    "liability": 252500
+                },
+                "net_income_cents": 870000,
+                "raw_credit_cents": 4578750,
+                "raw_debit_cents": 4578750
+            }
+        }
+    },
+    "fixtures": [
+        {
+            "bytes": 856,
+            "path": "quickbooks/opening-balance/accounts.csv",
+            "sha256": "df9749aa02d8c38c6541b68e0a8705dbf7aa69391f131d84ef6f08f14cb5b769"
+        },
+        {
+            "bytes": 625,
+            "path": "quickbooks/opening-balance/customers.csv",
+            "sha256": "6982d7f6a9053deb3ad05d040fee6751d62c4acfe7933e3ad040a751f80a61e2"
+        },
+        {
+            "bytes": 391,
+            "path": "quickbooks/opening-balance/fixed-assets.csv",
+            "sha256": "ed9d69d6fd2eaa0a5d1282b7c2535554d53758ad87f3eecb83b8bd899a36de52"
+        },
+        {
+            "bytes": 43,
+            "path": "quickbooks/opening-balance/inventory-opening.csv",
+            "sha256": "fdcf47c3fd1bfa4db5a28dcf58c0530cfd1b0dc32994e850e973185b85838be2"
+        },
+        {
+            "bytes": 190,
+            "path": "quickbooks/opening-balance/items.csv",
+            "sha256": "be71796dd263a38f16529570f86cc26a1d2e7b60e087c61524bc82873f55f7ae"
+        },
+        {
+            "bytes": 267,
+            "path": "quickbooks/opening-balance/open-bills.csv",
+            "sha256": "31591d4f83c67bc6eb69a1b026b6798cb71e12cb5255630b08c4c5afb864b3ab"
+        },
+        {
+            "bytes": 518,
+            "path": "quickbooks/opening-balance/open-invoices.csv",
+            "sha256": "2bd39c0e455bd72827e5f88a22acf9689b89b88ab84b68a1f11cc2d36a95e31c"
+        },
+        {
+            "bytes": 125,
+            "path": "quickbooks/opening-balance/trial-balance.csv",
+            "sha256": "0388a9431b59c5c6420246317f8641e92075e71dfc1667a266f77fad186bb02c"
+        },
+        {
+            "bytes": 334,
+            "path": "quickbooks/opening-balance/vendors.csv",
+            "sha256": "3e2a1fb6eddf081b9f09cef3b129a2434993418e545a9e299a75729c288207c3"
+        }
+    ],
+    "format_version": 1,
+    "oracle": "quickbooks-opening-balance"
+}

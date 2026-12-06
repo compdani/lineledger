@@ -1,0 +1,130 @@
+export const bankReconciliationMessages = {
+  en: {
+    reconcileTitle: 'Reconcile',
+    reconcileBackToBanking: 'Back to banking',
+    reconcileBackToList: 'Back to reconciliations',
+    reconcileAccountLabel: 'Account',
+    reconcileAccountTypeBank: 'Bank',
+    reconcileAccountTypeCreditCard: 'Credit card',
+    reconcileNoAccounts: 'No active bank or credit-card accounts are available to reconcile.',
+    reconcileLastReconciled: 'Last reconciled on {date}',
+    reconcileNoneCompleted: 'No completed reconciliations on this account yet.',
+    reconcileForeignCurrencyNotice:
+      'Amounts are in {currency}, the currency of this account and its statements.',
+    reconcileMissingAmountNoticeSingle:
+      '{count} transaction below has no {currency} amount recorded, so it counts as 0.00 here.',
+    reconcileMissingAmountNoticePlural:
+      '{count} transactions below have no {currency} amount recorded, so they count as 0.00 here.',
+    reconcileMissingAmountTooltip:
+      'No {currency} amount was recorded for this transaction, so it counts as 0.00 here. Its home value is {amount} {homeCurrency}.',
+    reconcileLoading: 'Loading reconciliation…',
+    reconcileNetworkError: 'Juniper Tally could not be reached. Try again.',
+    reconcileUnexpectedError: 'Something went wrong. Try again.',
+
+    reconcileActionBegin: 'Reconcile',
+    reconcileActionUndoLast: 'Undo last reconciliation',
+    reconcileActionUndoThis: 'Undo reconciliation',
+    reconcileActionEditDetails: 'Edit details',
+    reconcileActionLeave: 'Leave',
+    reconcileActionCancelSession: 'Cancel reconciliation',
+    reconcileActionNow: 'Reconcile now',
+    reconcileActionContinue: 'Continue',
+    reconcileActionSaveChanges: 'Save changes',
+    reconcileActionClose: 'Cancel',
+    reconcileActionMarkAll: 'Mark all',
+    reconcileActionUnmarkAll: 'Unmark all',
+    reconcileActionViewDetail: 'View',
+
+    reconcileBeginHeading: 'Begin reconciliation',
+    reconcileStatementDrop: 'Drop your statement to auto-fill',
+    reconcileStatementDropHint:
+      'PDF or OFX/QFX — reads the ending balance and date. Both stay editable.',
+    reconcileStatementReading: 'Reading statement…',
+    reconcileStatementFilled: 'Filled from your statement — please verify the values.',
+    reconcileStatementUnreadable:
+      "Couldn't read the balance automatically — enter it manually.",
+    reconcileStatementUnsupported: 'Drop a PDF or OFX/QFX statement to auto-fill.',
+    reconcileBeginIntro:
+      'Enter the ending balance from your bank statement, plus any service charges or interest earned.',
+    reconcileEditHeading: 'Edit reconciliation details',
+    reconcileEditIntro:
+      'Adjust the statement figures, service charge, or interest. Lines you have already marked are kept.',
+
+    reconcileStatementDate: 'Statement date',
+    reconcileBeginningBalance: 'Beginning balance',
+    reconcileEndingBalance: 'Ending balance',
+    reconcileClearedBalance: 'Cleared balance',
+    reconcileDifference: 'Difference',
+    reconcileServiceCharge: 'Service charge',
+    reconcileInterestEarned: 'Interest earned',
+    reconcileServiceChargeShort: 'Service charge',
+    reconcileInterestShort: 'Interest',
+    reconcileAmount: 'Amount',
+    reconcileDate: 'Date',
+    reconcileAccount: 'Account',
+    reconcileAccountNone: '—',
+
+    reconcileHistoryHeading: 'Reconciliation history',
+    reconcileHistoryEmpty: 'No reconciliations yet for this account.',
+    reconcileColStatementDate: 'Statement date',
+    reconcileColBeginning: 'Beginning',
+    reconcileColEnding: 'Ending',
+    reconcileColServiceCharge: 'Service charge',
+    reconcileColInterest: 'Interest',
+    reconcileColCompleted: 'Completed',
+    reconcileColActions: 'Actions',
+
+    reconcileSessionStatement: 'Statement {date}',
+    reconcileSessionEnding: 'Ending {amount}',
+    reconcilePanePayments: 'Checks and Payments',
+    reconcilePaneDeposits: 'Deposits and Other Credits',
+    reconcileColMark: 'Mark',
+    reconcileColDate: 'Date',
+    reconcileColEntry: 'Entry',
+    reconcileColMemo: 'Memo',
+    reconcileColPaymentMethod: 'Payment method',
+    reconcileColAmount: 'Amount',
+    reconcilePaymentMethodCheque: 'Check',
+    reconcileMarkedTitle: 'Marked',
+    reconcileClickToMark: 'Click to mark',
+    reconcilePaneEmpty: 'Nothing to reconcile on this side.',
+    reconcileDetailPaneEmpty: 'Nothing cleared on this side.',
+    reconcileSubtotal: 'Subtotal',
+
+    reconcilePaymentsMarked: 'Payments marked',
+    reconcileDepositsMarked: 'Deposits marked',
+    reconcileServiceAndInterest: 'Service charge / Interest',
+
+    reconcileDetailHeading: 'Reconciliation #{id}',
+    reconcileStatusCompleted: 'Completed',
+    reconcileStatusInProgress: 'In progress',
+    reconcileCompletedLabel: 'Completed',
+    reconcileItemsCleared: 'Items cleared',
+    reconcileItemsClearedSummary: '{deposits} deposits · {payments} payments',
+
+    reconcileConfirmCancel:
+      'Cancel this in-progress reconciliation? Any pre-posted service-charge or interest entries will be reversed.',
+    reconcileConfirmUndo:
+      'Undo the last completed reconciliation? This will un-clear its lines and reverse any service charge or interest entries.',
+    reconcileConfirmYesCancel: 'Yes, cancel reconciliation',
+    reconcileConfirmYesUndo: 'Yes, undo reconciliation',
+
+    reconcileStartedToast: 'Reconciliation started.',
+    reconcileDetailsUpdatedToast: 'Reconciliation details updated.',
+    reconcileCompletedToast: 'Reconciliation complete.',
+    reconcileCancelledToast: 'Reconciliation cancelled.',
+    reconcileUndoneToast: 'Last reconciliation undone.',
+
+    reconcileErrRequiredDate: 'Enter a valid statement date (YYYY-MM-DD).',
+    reconcileErrInvalidEndingBalance: 'Enter a valid ending balance.',
+    reconcileErrInvalidBeginningBalance: 'Enter a valid beginning balance.',
+    reconcileErrInvalidServiceCharge: 'Enter a valid positive service charge amount.',
+    reconcileErrServiceChargeAccount: 'Pick an account for the service charge.',
+    reconcileErrServiceChargeDate: 'Enter a valid service charge date.',
+    reconcileErrInvalidInterest: 'Enter a valid positive interest earned amount.',
+    reconcileErrInterestAccount: 'Pick an account for interest earned.',
+    reconcileErrInterestDate: 'Enter a valid interest earned date.',
+  },
+} as const
+
+export type BankReconciliationMessageKey = keyof typeof bankReconciliationMessages.en

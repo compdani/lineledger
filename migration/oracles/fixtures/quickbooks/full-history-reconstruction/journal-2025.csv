@@ -1,0 +1,25 @@
+QuickBooks Desktop
+Journal
+January 1-December 31, 2025
+Accrual Basis
+Trans #,Type,Date,Num,Name,Memo,Account,Debit,Credit
+5001,Invoice,2025-01-10,INV-2501,Harbourline Consulting,January retainer,7003 · Trade Receivables,1200.00,
+,,,,Harbourline Consulting,January retainer,7010 · Consulting Revenue,,1200.00
+5002,Payment,2025-01-20,PMT-8803,Harbourline Consulting,Retainer receipt,7001 · Operating Bank,500.00,
+,,,,Harbourline Consulting,Retainer receipt,7003 · Trade Receivables,,500.00
+5003,Journal,2025-02-01,JE-5001,,Bank charges,7021 · Office Expense,45.00,
+,,,,,Bank charges,7001 · Operating Bank,,45.00
+5004,Sales Receipt,2025-02-15,SR-1,Northwind Retail,Counter sale,7001 · Operating Bank,250.00,
+,,,,Northwind Retail,Counter sale,7011 · Product Revenue,,250.00
+5005,Transfer,2025-03-01,TR-1,,Owner draw,7090 · QB Opening Balance Equity,300.00,
+,,,,,Owner draw,7001 · Operating Bank,,300.00
+5006,Invoice,2025-04-01,INV-2502,Lantern Bay Co-op,April consulting,7003 · Trade Receivables,400.00,
+,,,,Lantern Bay Co-op,April consulting,7010 · Consulting Revenue,,400.00
+5007,Bill Pmt -Check,2025-05-01,4403,Summit Paper Co.,Final payment,7004 · Trade Payables,100.00,
+,,,,Summit Paper Co.,Final payment,7001 · Operating Bank,,100.00
+5008,Cheque,2025-06-01,9002,Cedar Ridge Studio,Service refund,7020 · Subcontract Expense,75.00,
+,,,,Cedar Ridge Studio,Service refund,7001 · Operating Bank,,75.00
+5009,Deposit,2025-07-01,DEP-2501,,Counter sales deposit,7001 · Operating Bank,1500.00,
+,,,,,Counter sales deposit,7011 · Product Revenue,,1500.00
+5010,Invoice,2025-08-01,INV-2503,,Unnamed cash sale,7003 · Trade Receivables,150.00,
+,,,,,Unnamed cash sale,7010 · Consulting Revenue,,150.00

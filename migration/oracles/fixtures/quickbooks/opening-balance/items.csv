@@ -1,0 +1,3 @@
+sku,name,is_inventory,income_account_code,inventory_asset_account_code,cogs_account_code,default_price
+BOX-100,Shipping Boxes,yes,4000,1400,5000,12.50
+SVC-100,Setup Service,no,4100,,,150.00

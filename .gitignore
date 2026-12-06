@@ -1,12 +1,12 @@
-/.phpunit.cache
-/node_modules
-/public/build
-/public/fonts-manifest.dev.json
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
+/old/.phpunit.cache
+/old/node_modules
+/old/public/build
+/old/public/fonts-manifest.dev.json
+/old/public/hot
+/old/public/storage
+/old/storage/*.key
+/old/storage/pail
+/old/vendor
 .env
 .env.backup
 .env.production
@@ -27,6 +27,18 @@ yarn-error.log
 .gstack/
 CLAUDE.md
 
-# Passport OAuth signing keys — never commit; generate per-environment with `php artisan passport:keys`
-/storage/oauth-private.key
-/storage/oauth-public.key
+# Passport OAuth signing keys — never commit; generate per-environment with `php artisan passport:keys` (run in old/)
+/old/storage/oauth-private.key
+/old/storage/oauth-public.key
+
+# PocketBase runtime data (SQLite, uploads, backups, logs)
+/pb_data/
+
+# Vue SPA (Vite). The Go binary serves web/dist via --webDir; do not commit the build.
+/web/node_modules/
+/web/public/docs/
+/web/dist/
+
+# Go build output and Python caches
+/lineledger
+__pycache__/

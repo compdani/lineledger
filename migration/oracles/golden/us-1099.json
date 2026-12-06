@@ -1,0 +1,282 @@
+{
+    "description": "US 1099 threshold boundaries, disbursement sources, card exclusions and year-end date cutoffs.",
+    "evidence": {
+        "payments": [
+            [
+                "At threshold",
+                "bill",
+                "2025-01-01",
+                60000
+            ],
+            [
+                "Below threshold",
+                "cheque",
+                "2025-12-31",
+                59999
+            ],
+            [
+                "Over threshold",
+                "expense",
+                "2025-12-31",
+                60001
+            ],
+            [
+                "At threshold",
+                "bill",
+                "2026-01-01",
+                100000,
+                "bank",
+                110000
+            ],
+            [
+                "At threshold",
+                "expense",
+                "2026-12-31",
+                49000,
+                "bank",
+                50000
+            ],
+            [
+                "At threshold",
+                "cheque",
+                "2026-12-31",
+                40000
+            ],
+            [
+                "Below threshold",
+                "bill",
+                "2026-03-01",
+                199999
+            ],
+            [
+                "Over threshold",
+                "expense",
+                "2026-04-01",
+                200001
+            ],
+            [
+                "Below threshold",
+                "bill",
+                "2026-05-01",
+                111,
+                "card"
+            ],
+            [
+                "Below threshold",
+                "bill",
+                "2026-05-01",
+                222,
+                "app"
+            ],
+            [
+                "Below threshold",
+                "expense",
+                "2026-05-01",
+                333,
+                "card"
+            ],
+            [
+                "Below threshold",
+                "expense",
+                "2026-05-01",
+                444,
+                "app"
+            ],
+            [
+                "Below threshold",
+                "cheque",
+                "2026-05-01",
+                555,
+                "bank",
+                null,
+                "void"
+            ],
+            [
+                "Below threshold",
+                "bill",
+                "2026-05-01",
+                666,
+                "bank",
+                null,
+                "draft"
+            ],
+            [
+                "Below threshold",
+                "expense",
+                "2026-05-01",
+                777,
+                "bank",
+                null,
+                "deleted"
+            ],
+            [
+                "Unflagged",
+                "cheque",
+                "2026-05-01",
+                999999
+            ],
+            [
+                "Non-vendor",
+                "cheque",
+                "2026-05-01",
+                999999
+            ]
+        ],
+        "reports": {
+            "2025": {
+                "fileable": [
+                    {
+                        "meets_threshold": true,
+                        "name": "At threshold",
+                        "tax_number": "00-0000001",
+                        "total_cents": 60000
+                    },
+                    {
+                        "meets_threshold": true,
+                        "name": "Over threshold",
+                        "tax_number": "00-0000002",
+                        "total_cents": 60001
+                    }
+                ],
+                "rows": [
+                    {
+                        "meets_threshold": true,
+                        "name": "At threshold",
+                        "tax_number": "00-0000001",
+                        "total_cents": 60000
+                    },
+                    {
+                        "meets_threshold": false,
+                        "name": "Below threshold",
+                        "tax_number": null,
+                        "total_cents": 59999
+                    },
+                    {
+                        "meets_threshold": true,
+                        "name": "Over threshold",
+                        "tax_number": "00-0000002",
+                        "total_cents": 60001
+                    },
+                    {
+                        "meets_threshold": false,
+                        "name": "Zero payments",
+                        "tax_number": null,
+                        "total_cents": 0
+                    }
+                ],
+                "threshold_cents": 60000,
+                "threshold_published": true
+            },
+            "2026": {
+                "fileable": [
+                    {
+                        "meets_threshold": true,
+                        "name": "At threshold",
+                        "tax_number": "00-0000001",
+                        "total_cents": 200000
+                    },
+                    {
+                        "meets_threshold": true,
+                        "name": "Over threshold",
+                        "tax_number": "00-0000002",
+                        "total_cents": 200001
+                    }
+                ],
+                "rows": [
+                    {
+                        "meets_threshold": true,
+                        "name": "At threshold",
+                        "tax_number": "00-0000001",
+                        "total_cents": 200000
+                    },
+                    {
+                        "meets_threshold": false,
+                        "name": "Below threshold",
+                        "tax_number": null,
+                        "total_cents": 199999
+                    },
+                    {
+                        "meets_threshold": true,
+                        "name": "Over threshold",
+                        "tax_number": "00-0000002",
+                        "total_cents": 200001
+                    },
+                    {
+                        "meets_threshold": false,
+                        "name": "Zero payments",
+                        "tax_number": null,
+                        "total_cents": 0
+                    }
+                ],
+                "threshold_cents": 200000,
+                "threshold_published": true
+            },
+            "2027": {
+                "fileable": [],
+                "rows": [
+                    {
+                        "meets_threshold": false,
+                        "name": "At threshold",
+                        "tax_number": "00-0000001",
+                        "total_cents": 0
+                    },
+                    {
+                        "meets_threshold": false,
+                        "name": "Below threshold",
+                        "tax_number": null,
+                        "total_cents": 0
+                    },
+                    {
+                        "meets_threshold": false,
+                        "name": "Over threshold",
+                        "tax_number": "00-0000002",
+                        "total_cents": 0
+                    },
+                    {
+                        "meets_threshold": false,
+                        "name": "Zero payments",
+                        "tax_number": null,
+                        "total_cents": 0
+                    }
+                ],
+                "threshold_cents": 200000,
+                "threshold_published": false
+            }
+        },
+        "vendors": {
+            "At threshold": [
+                true,
+                true,
+                "00-0000001"
+            ],
+            "Below threshold": [
+                true,
+                true,
+                null
+            ],
+            "Non-vendor": [
+                false,
+                true,
+                null
+            ],
+            "Over threshold": [
+                true,
+                true,
+                "00-0000002"
+            ],
+            "Unflagged": [
+                true,
+                false,
+                null
+            ],
+            "Zero payments": [
+                true,
+                true,
+                null
+            ]
+        }
+    },
+    "fixtures": [],
+    "format_version": 1,
+    "oracle": "us-1099"
+}

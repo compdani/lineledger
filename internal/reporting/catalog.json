@@ -1,0 +1,468 @@
+[
+    {
+        "label": "Company & Financial",
+        "reports": [
+            {
+                "key": "reports.balance-sheet",
+                "label": "Balance Sheet",
+                "description": "Your financial position: assets, liabilities, and equity as of a date.",
+                "icon": "scale",
+                "route": "reports.balance-sheet",
+                "companyScoped": true,
+                "path": "/reports/balance-sheet"
+            },
+            {
+                "key": "reports.income-statement",
+                "label": "Income Statement",
+                "description": "Income, expenses, and net profit or loss over a period.",
+                "icon": "chart-bar",
+                "route": "reports.income-statement",
+                "companyScoped": true,
+                "path": "/reports/income-statement"
+            },
+            {
+                "key": "reports.profit-insights",
+                "label": "Profit Insights",
+                "description": "What moved your profit versus the prior period — top customers, vendors, and expense categories.",
+                "icon": "sparkles",
+                "route": "reports.profit-insights",
+                "companyScoped": true,
+                "path": "/reports/profit-insights"
+            },
+            {
+                "key": "reports.cash-flow",
+                "label": "Cash Flow",
+                "description": "Net change in cash from operating, investing, and financing activity.",
+                "icon": "banknotes",
+                "route": "reports.cash-flow",
+                "companyScoped": true,
+                "path": "/reports/cash-flow"
+            },
+            {
+                "key": "reports.cash-flow-forecast",
+                "label": "Cash Flow Forecast",
+                "description": "Where your cash is headed over the next quarter, from open invoices, bills, and your recent run-rate — with a low-cash alert.",
+                "icon": "arrow-trending-up",
+                "route": "reports.cash-flow-forecast",
+                "companyScoped": true,
+                "path": "/reports/cash-flow-forecast"
+            },
+            {
+                "key": "reports.cash-on-hand",
+                "label": "Cash on Hand",
+                "description": "Every bank and undeposited-funds account that makes up your cash balance.",
+                "icon": "banknotes",
+                "route": "reports.cash-on-hand",
+                "companyScoped": true,
+                "path": "/reports/cash-on-hand"
+            },
+            {
+                "key": "reports.budget-vs-actual",
+                "label": "Budget vs. Actual",
+                "description": "Actual results against your budget targets, with variances by account.",
+                "icon": "calculator",
+                "route": "reports.budget-vs-actual",
+                "companyScoped": true,
+                "path": "/reports/budget-vs-actual"
+            },
+            {
+                "key": "reports.budget-overview",
+                "label": "Budget Overview",
+                "description": "The monthly target amounts entered for a budget.",
+                "icon": "table-cells",
+                "route": "reports.budget-overview",
+                "companyScoped": true,
+                "path": "/reports/budget-overview"
+            },
+            {
+                "key": "reports.budget-vs-actual-by-month",
+                "label": "Budget vs. Actual by Month",
+                "description": "Month-by-month actual, budget, or variance across the fiscal year.",
+                "icon": "calendar-days",
+                "route": "reports.budget-vs-actual-by-month",
+                "companyScoped": true,
+                "path": "/reports/budget-vs-actual-by-month"
+            },
+            {
+                "key": "reports.management",
+                "label": "Management Reports",
+                "description": "Build a bundled, professional PDF package of reports with a cover page and table of contents.",
+                "icon": "document-duplicate",
+                "route": "reports.management",
+                "companyScoped": true,
+                "path": "/reports/management"
+            }
+        ]
+    },
+    {
+        "label": "Non-profit",
+        "reports": [
+            {
+                "key": "reports.statement-of-financial-position",
+                "label": "Statement of Financial Position",
+                "description": "ASNPO balance sheet presenting assets, liabilities, and net assets by class.",
+                "icon": "scale",
+                "route": "reports.statement-of-financial-position",
+                "companyScoped": true,
+                "path": "/reports/statement-of-financial-position"
+            },
+            {
+                "key": "reports.statement-of-operations",
+                "label": "Statement of Operations",
+                "description": "Revenue and expenses with the excess (deficiency) of revenue over expenses.",
+                "icon": "chart-bar",
+                "route": "reports.statement-of-operations",
+                "companyScoped": true,
+                "path": "/reports/statement-of-operations"
+            },
+            {
+                "key": "reports.statement-of-changes-in-net-assets",
+                "label": "Statement of Changes in Net Assets",
+                "description": "Opening to closing net assets by class, with the period excess and transfers.",
+                "icon": "arrows-right-left",
+                "route": "reports.statement-of-changes-in-net-assets",
+                "companyScoped": true,
+                "path": "/reports/statement-of-changes-in-net-assets"
+            }
+        ]
+    },
+    {
+        "label": "Customers & Receivables",
+        "reports": [
+            {
+                "key": "reports.ar-aging",
+                "label": "AR Aging",
+                "description": "Outstanding customer balances bucketed by how overdue they are.",
+                "icon": "clock",
+                "route": "reports.ar-aging",
+                "companyScoped": true,
+                "path": "/reports/ar-aging"
+            },
+            {
+                "key": "reports.open-invoices",
+                "label": "Open Invoices",
+                "description": "Every unpaid customer invoice and its outstanding balance.",
+                "icon": "document-text",
+                "route": "reports.open-invoices",
+                "companyScoped": true,
+                "path": "/reports/open-invoices"
+            },
+            {
+                "key": "reports.unattributed-ar",
+                "label": "Unattributed AR",
+                "description": "Receivable movement not linked to an invoice (orphaned charges).",
+                "icon": "question-mark-circle",
+                "route": "reports.unattributed-ar",
+                "companyScoped": true,
+                "path": "/reports/unattributed-ar"
+            }
+        ]
+    },
+    {
+        "label": "Vendors & Payables",
+        "reports": [
+            {
+                "key": "reports.ap-aging",
+                "label": "AP Aging",
+                "description": "Outstanding vendor balances bucketed by how overdue they are.",
+                "icon": "clock",
+                "route": "reports.ap-aging",
+                "companyScoped": true,
+                "path": "/reports/ap-aging"
+            },
+            {
+                "key": "reports.open-bills",
+                "label": "Open Bills",
+                "description": "Every unpaid vendor bill and its outstanding balance.",
+                "icon": "document-text",
+                "route": "reports.open-bills",
+                "companyScoped": true,
+                "path": "/reports/open-bills"
+            },
+            {
+                "key": "reports.vendor-activity",
+                "label": "Vendor Activity",
+                "description": "Every transaction with a vendor — bills, payments, cheques, and expenses — including payments that never went through Accounts Payable.",
+                "icon": "list-bullet",
+                "route": "reports.vendor-activity",
+                "companyScoped": true,
+                "path": "/reports/vendor-activity"
+            },
+            {
+                "key": "reports.form-1099",
+                "label": "1099 Summary",
+                "description": "Yearly payments to vendors flagged for 1099-NEC reporting.",
+                "icon": "identification",
+                "route": "reports.form-1099",
+                "companyScoped": true,
+                "path": "/reports/1099-summary"
+            }
+        ]
+    },
+    {
+        "label": "Sales",
+        "reports": [
+            {
+                "key": "reports.sales-by-customer",
+                "label": "Sales by Customer",
+                "description": "Revenue per customer over a period, net of credit memos.",
+                "icon": "currency-dollar",
+                "route": "reports.sales-by-customer",
+                "companyScoped": true,
+                "path": "/reports/sales-by-customer"
+            },
+            {
+                "key": "reports.sales-by-customer-detail",
+                "label": "Sales by Customer (Detail)",
+                "description": "Every sales document per customer over a period — invoices and sales receipts, net of credit memos.",
+                "icon": "currency-dollar",
+                "route": "reports.sales-by-customer-detail",
+                "companyScoped": true,
+                "path": "/reports/sales-by-customer-detail"
+            },
+            {
+                "key": "reports.sales-by-item",
+                "label": "Sales by Item",
+                "description": "Revenue and quantity sold per item over a period.",
+                "icon": "currency-dollar",
+                "route": "reports.sales-by-item",
+                "companyScoped": true,
+                "path": "/reports/sales-by-item"
+            },
+            {
+                "key": "reports.sales-by-rep",
+                "label": "Sales by Rep",
+                "description": "Revenue per sales rep over a period.",
+                "icon": "currency-dollar",
+                "route": "reports.sales-by-rep",
+                "companyScoped": true,
+                "path": "/reports/sales-by-rep"
+            }
+        ]
+    },
+    {
+        "label": "Purchases",
+        "reports": [
+            {
+                "key": "reports.purchases-by-vendor",
+                "label": "Purchases by Vendor",
+                "description": "Spend per vendor over a period, net of vendor credits.",
+                "icon": "shopping-cart",
+                "route": "reports.purchases-by-vendor",
+                "companyScoped": true,
+                "path": "/reports/purchases-by-vendor"
+            },
+            {
+                "key": "reports.purchases-by-item",
+                "label": "Purchases by Item",
+                "description": "Spend and quantity purchased per item over a period.",
+                "icon": "shopping-cart",
+                "route": "reports.purchases-by-item",
+                "companyScoped": true,
+                "path": "/reports/purchases-by-item"
+            },
+            {
+                "key": "reports.open-purchase-orders",
+                "label": "Open Purchase Orders",
+                "description": "Purchase orders not yet fully received.",
+                "icon": "clipboard-document-list",
+                "route": "reports.open-purchase-orders",
+                "companyScoped": true,
+                "path": "/reports/open-purchase-orders"
+            }
+        ]
+    },
+    {
+        "label": "Inventory",
+        "reports": [
+            {
+                "key": "reports.inventory-stock-status",
+                "label": "Stock Status",
+                "description": "On-hand quantities and reorder flags for inventory items.",
+                "icon": "archive-box",
+                "route": "reports.inventory-stock-status",
+                "companyScoped": true,
+                "path": "/reports/inventory-stock-status"
+            },
+            {
+                "key": "reports.inventory-valuation",
+                "label": "Inventory Valuation",
+                "description": "Current inventory value from remaining FIFO cost layers.",
+                "icon": "cube",
+                "route": "reports.inventory-valuation",
+                "companyScoped": true,
+                "path": "/reports/inventory-valuation"
+            }
+        ]
+    },
+    {
+        "label": "Employees & Payroll",
+        "reports": [
+            {
+                "key": "payroll.reports.register",
+                "label": "Payroll Register",
+                "description": "Gross-to-net detail per employee for posted pay runs over a period.",
+                "icon": "table-cells",
+                "route": "payroll.reports.register",
+                "companyScoped": true,
+                "path": "/payroll/reports/register"
+            }
+        ]
+    },
+    {
+        "label": "Sales Tax",
+        "reports": [
+            {
+                "key": "reports.sales-tax",
+                "label": "Sales Tax",
+                "description": "Tax collected and paid, summarized for your sales tax return.",
+                "icon": "receipt-percent",
+                "route": "reports.sales-tax",
+                "companyScoped": true,
+                "path": "/reports/sales-tax"
+            },
+            {
+                "key": "tax-returns.index",
+                "label": "Tax Returns",
+                "description": "Filed and draft sales tax returns and their payments.",
+                "icon": "document-check",
+                "route": "tax-returns.index",
+                "companyScoped": true,
+                "path": "/tax-returns"
+            }
+        ]
+    },
+    {
+        "label": "Accountant & Taxes",
+        "reports": [
+            {
+                "key": "reports.trial-balance",
+                "label": "Trial Balance",
+                "description": "Debit and credit balance of every account on a date.",
+                "icon": "scale",
+                "route": "reports.trial-balance",
+                "companyScoped": true,
+                "path": "/reports/trial-balance"
+            },
+            {
+                "key": "reports.general-ledger",
+                "label": "General Ledger",
+                "description": "Every posted transaction, account by account, with running balances.",
+                "icon": "book-open",
+                "route": "reports.general-ledger",
+                "companyScoped": true,
+                "path": "/reports/general-ledger"
+            },
+            {
+                "key": "reports.audit-log",
+                "label": "Audit Logs",
+                "description": "A tamper-evident trail of accounting and security activity.",
+                "icon": "shield-check",
+                "route": "reports.audit-log",
+                "companyScoped": true,
+                "path": "/reports/audit-log"
+            }
+        ]
+    },
+    {
+        "label": "Membership",
+        "reports": [
+            {
+                "key": "reports.membership-roster",
+                "label": "Membership Roster",
+                "description": "Every member with their level, status, and term dates.",
+                "icon": "identification",
+                "route": "reports.membership-roster",
+                "companyScoped": true,
+                "path": "/reports/membership-roster"
+            },
+            {
+                "key": "reports.membership-revenue-by-level",
+                "label": "Dues Revenue by Level",
+                "description": "Posted dues revenue grouped by membership level over a period.",
+                "icon": "currency-dollar",
+                "route": "reports.membership-revenue-by-level",
+                "companyScoped": true,
+                "path": "/reports/membership-revenue-by-level"
+            }
+        ]
+    },
+    {
+        "label": "Fundraising",
+        "reports": [
+            {
+                "key": "reports.donations-by-donor",
+                "label": "Donations by Donor",
+                "description": "Posted donation revenue per donor over a period.",
+                "icon": "gift",
+                "route": "reports.donations-by-donor",
+                "companyScoped": true,
+                "path": "/reports/donations-by-donor"
+            },
+            {
+                "key": "reports.donations-by-fund",
+                "label": "Donations by Fund",
+                "description": "Posted donation revenue grouped by restricted fund over a period.",
+                "icon": "rectangle-stack",
+                "route": "reports.donations-by-fund",
+                "companyScoped": true,
+                "path": "/reports/donations-by-fund"
+            },
+            {
+                "key": "reports.grants-summary",
+                "label": "Grants Summary",
+                "description": "Each grant with award, recognized-to-date, and deferred balance.",
+                "icon": "banknotes",
+                "route": "reports.grants-summary",
+                "companyScoped": true,
+                "path": "/reports/grants-summary"
+            }
+        ]
+    },
+    {
+        "label": "Lists",
+        "reports": [
+            {
+                "key": "reports.account-list",
+                "label": "Account List",
+                "description": "Every account in the chart with its type, currency, and balance.",
+                "icon": "book-open-text",
+                "route": "reports.account-list",
+                "companyScoped": true,
+                "path": "/reports/account-list"
+            },
+            {
+                "key": "reports.customer-contact-list",
+                "label": "Customer Contact List",
+                "description": "Customer names, contact details, terms, and open balances.",
+                "icon": "users",
+                "route": "reports.customer-contact-list",
+                "companyScoped": true,
+                "path": "/reports/customer-contact-list"
+            },
+            {
+                "key": "reports.vendor-contact-list",
+                "label": "Vendor Contact List",
+                "description": "Vendor names, contact details, terms, and open balances.",
+                "icon": "building-storefront",
+                "route": "reports.vendor-contact-list",
+                "companyScoped": true,
+                "path": "/reports/vendor-contact-list"
+            }
+        ]
+    },
+    {
+        "label": "Combined / Multi-company",
+        "reports": [
+            {
+                "key": "report-groups.index",
+                "label": "Report Groups",
+                "description": "Consolidated statements across multiple companies you manage.",
+                "icon": "building-office-2",
+                "route": "report-groups.index",
+                "companyScoped": false,
+                "path": "/settings/report-groups"
+            }
+        ]
+    }
+]

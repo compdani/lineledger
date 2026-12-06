@@ -1,0 +1,2 @@
+vendor_display_name,bill_no,vendor_reference,bill_date,due_date,balance_remaining,memo
+"Office Supply Co.",BILL-507,PO-1042,2026-06-15,2026-07-15,425.00,"Carried over from QuickBooks"

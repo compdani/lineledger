@@ -1,0 +1,11 @@
+QuickBooks Desktop
+Journal
+May 1-May 31, 2025
+Accrual Basis
+Trans #,Type,Date,Num,Name,Memo,Account,Debit,Credit
+9001,Journal,2025-05-01,JE-DIAG-1,,Valid diagnostic entry,102 · Bank of Montreal,50.00,
+,,,,,Valid diagnostic entry,703 · Funeral Services Revenue,,50.00
+9002,Journal,2025-05-02,JE-DIAG-2,,Unknown account diagnostic,102 · Bank of Montreal,75.00,
+,,,,,Unknown account diagnostic,999 · Ghost Account,,75.00
+9003,Journal,2025-05-03,JE-DIAG-3,,Large imbalance diagnostic,102 · Bank of Montreal,100.00,
+,,,,,Large imbalance diagnostic,703 · Funeral Services Revenue,,40.00

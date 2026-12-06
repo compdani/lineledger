@@ -7,9 +7,34 @@ drive documents through the general ledger.
 > **Two documents, one API.** This guide is the narrative — auth, conventions,
 > lifecycle, and worked examples. The complete per-endpoint reference is the
 > machine-readable OpenAPI 3.1 spec (version `1.4.4`), served **unauthenticated** at
-> **`GET /api/v1/openapi.json`** (source: `resources/api/openapi.yaml`). It covers
+> **`GET /api/v1/openapi.json`** (source: [`api/openapi.yaml`](../api/openapi.yaml)). It covers
 > every resource in [§3](#3-the-resource-map). Point your client generator at that;
 > read this to understand how the API behaves.
+
+## PocketBase candidate
+
+Use the OpenAPI document served by the instance at `/api/v1/openapi.json`
+as the endpoint contract. The Go port serves the same company-scoped v1 URL
+family and authorizes each call from the key's current company and abilities.
+
+An eligible company owner or admin manages keys through the staff API, using
+their staff bearer token and recent password confirmation where required:
+
+| Operation | Staff endpoint |
+| --- | --- |
+| List metadata | `GET /api/lineledger/companies/{slug}/api-keys` |
+| Issue a key | `POST /api/lineledger/companies/{slug}/api-keys` |
+| Revoke a key | `DELETE /api/lineledger/companies/{slug}/api-keys/{id}` |
+
+An issue request takes `label`, `abilities`, and optional `expires_at`.
+Save the plaintext returned at creation in a secret manager. For rotation,
+issue a replacement, update the consumer, then revoke the old key. Recreate
+credentials for a fresh PocketBase installation. The candidate has no
+API-key management panel in Vue.
+
+The sections below are the Laravel 1.4.4 compatibility reference. Its UI
+instructions and version notes apply to that release. See the [parity fixes](../migration/lane-notes/parity-fixes-7.md)
+and [MCP setup](pocketbase-mcp.md) for PocketBase-specific behavior.
 
 ## What's new in 1.2.0 for integrators
 

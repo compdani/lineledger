@@ -1,0 +1,15 @@
+QuickBooks Desktop
+Open Invoices
+As of Jul 31, 2026
+,Type,Date,Num,P. O. #,Terms,Due Date,Aging,Open Balance
+Maple Ridge Bakery,,,,,,,,
+,Invoice,2026-05-10,INV-100,,,2026-06-10,,"1,200.00"
+,Payment,2026-06-15,,,,,,-150.00
+Total Maple Ridge Bakery,,,,,,,,
+Nordic Fixtures Inc.,,,,,,,,
+,Invoice,2026-06-20,INV-200,,,2026-07-20,,900.00
+Total Nordic Fixtures Inc.,,,,,,,,
+Atlas Equipment Rental,,,,,,,,
+,Invoice,2026-04-01,INV-050,,,2026-05-01,,500.00
+,Payment,2026-04-20,,,,,,-500.00
+Total Atlas Equipment Rental,,,,,,,,

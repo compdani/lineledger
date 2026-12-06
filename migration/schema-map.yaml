@@ -1,0 +1,390 @@
+# Schema design contract. Apply the status and field decisions when implementing each slice.
+version: 1
+baseline: cac5fce077f8c0001ad62010844f95acdd2cbe89
+
+source_tables:
+  accounting_audit_logs: {disposition: phase1, target: ll_audit_rows, models: [AccountingAuditLog], note: "Phase 2 hash chain, version-compatible request attribution, and journal lookup indexes (1795702200)."}
+  accounts: {disposition: collection, target: accounts, models: [Account]}
+  asset_categories: {disposition: collection, target: asset_categories, models: [AssetCategory]}
+  asset_depreciation_entries: {disposition: collection, target: asset_depreciation_entries, models: [AssetDepreciationEntry]}
+  assets: {disposition: collection, target: assets, models: [Asset], note: "Source type and public ID identify the originating bill, cheque, or journal entry."}
+  attachments: {disposition: collection, target: attachments, models: [Attachment]}
+  audit_chain_checkpoints: {disposition: collection, target: audit_chain_checkpoints, models: [AuditChainCheckpoint]}
+  bank_import_profiles: {disposition: collection, target: bank_import_profiles, models: [BankImportProfile]}
+  bank_reconciliations: {disposition: collection, target: bank_reconciliations, models: [BankReconciliation]}
+  bank_rules: {disposition: collection, target: bank_rules, models: [BankRule]}
+  bank_statement_imports: {disposition: collection, target: bank_statement_imports, models: [BankStatementImport]}
+  bank_statement_lines: {disposition: collection, target: bank_statement_lines, models: [BankStatementLine]}
+  bill_lines: {disposition: collection, target: bill_lines, models: [BillLine]}
+  bill_payment_applications: {disposition: collection, target: bill_payment_applications, models: [BillPaymentApplication]}
+  bill_payments: {disposition: collection, target: bill_payments, models: [BillPayment]}
+  bills: {disposition: collection, target: bills, models: [Bill]}
+  budget_lines: {disposition: collection, target: budget_lines, models: [BudgetLine]}
+  budgets: {disposition: collection, target: budgets, models: [Budget]}
+  cache: {disposition: replacement, target: ll_staff_auth_limits, note: "Staff authentication rate limits use expiring installation-local buckets. Derive business caches in their owning collections."}
+  cache_locks: {disposition: retire, target: null, note: "Retire Laravel cache locks. Use transactions and use-case-specific leases."}
+  cca_pools: {disposition: retire, target: null, note: "Owner decision 2026-11-27: US-only scope; preserved on branch pocketbase-ca-uk", models: [CcaPool]}
+  cheque_lines: {disposition: collection, target: cheque_lines, models: [ChequeLine]}
+  cheques: {disposition: collection, target: cheques, models: [Cheque], note: "1795700900 adds the opening-balance flag."}
+  classifications: {disposition: collection, target: classifications, models: [Classification]}
+  companies: {disposition: phase1, target: companies, models: [Company], note: "Phase 1 tenant root. 1795700005 adds optional lock_date and warn_date as canonical ISO date text; 1795700208 adds the settings JSON document (invoice settings live under invoice_settings); 1795700700 adds the Stripe Connect account and timestamps; 1795700750 adds Laravel's module feature switches and backfills existing companies on; 1795700840 adds the wizard's industry; 1795700850 adds the weekly overtime threshold; 1795700950 adds the generic payroll contact, work location and employee-portal team-calendar settings. The users collection gains the current company pointer and the appearance preferences in the same migration."}
+  company_api_keys: {disposition: collection, target: company_api_keys, models: [CompanyApiKey]}
+  company_backups: {disposition: collection, target: ll_backup_operations, models: [CompanyBackup], note: "Export operations survive staff deletion with no requester."}
+  company_currencies: {disposition: collection, target: company_currencies, models: [CompanyCurrency]}
+  company_invitations: {disposition: phase1, target: company_invitations, models: [CompanyInvitation], note: "Use hashed single-use invitation tokens."}
+  company_members: {disposition: phase1, target: company_members, models: [Membership], note: "Use native staff relations and live roles."}
+  company_restores: {disposition: collection, target: ll_backup_operations, models: [CompanyRestore], note: "Restore operations restrict requester deletion."}
+  contacts: {disposition: collection, target: contacts, models: [Contact]}
+  credit_memo_lines: {disposition: collection, target: credit_memo_lines, models: [CreditMemoLine]}
+  credit_memos: {disposition: collection, target: credit_memos, models: [CreditMemo], note: "1795700900 adds the opening-balance flag."}
+  currency_revaluations: {disposition: collection, target: currency_revaluations, models: [CurrencyRevaluation]}
+  customer_receipts: {disposition: collection, target: customer_receipts, models: [CustomerReceipt], note: "1795700700 adds Stripe intent idempotency and the reported fee in cents."}
+  daily_insights: {disposition: collection, target: daily_insights, models: [DailyInsight]}
+  data_migration_runs: {disposition: collection, target: data_migration_runs, models: [DataMigrationRun]}
+  deposit_lines: {disposition: collection, target: deposit_lines, models: [DepositLine]}
+  deposits: {disposition: collection, target: deposits, models: [Deposit], note: "1795700900 adds the opening-balance flag."}
+  document_folders: {disposition: collection, target: document_folders, models: [DocumentFolder]}
+  donation_receipts: {disposition: retire, target: null, note: "Owner decision 2026-11-27: US-only scope; preserved on branch pocketbase-ca-uk", models: [DonationReceipt]}
+  donations: {disposition: collection, target: donations, models: [Donation]}
+  edit_locks: {disposition: collection, target: edit_locks, models: [EditLock]}
+  employee_accrual_balances: {disposition: collection, target: employee_accrual_balances, models: [EmployeeAccrualBalance]}
+  employee_payroll_profiles: {disposition: collection, target: employee_payroll_profiles, models: [EmployeePayrollProfile], note: "1795700950 adds the designated time-off approver relation (approver_user_id in Laravel)."}
+  employee_recurring_items: {disposition: collection, target: employee_recurring_items, models: [EmployeeRecurringItem]}
+  employee_time_off_policies: {disposition: collection, target: employee_time_off_policies, models: [EmployeeTimeOffPolicy]}
+  estimate_lines: {disposition: collection, target: estimate_lines, models: [EstimateLine]}
+  estimates: {disposition: collection, target: estimates, models: [Estimate]}
+  exchange_rates: {disposition: collection, target: exchange_rates, models: [ExchangeRate]}
+  expense_lines: {disposition: collection, target: expense_lines, models: [ExpenseLine]}
+  expenses: {disposition: collection, target: expenses, models: [Expense]}
+  failed_jobs: {disposition: replacement, target: ll_job_runs, note: "Record failed durable job attempts."}
+  form_styles: {disposition: collection, target: form_styles, models: [FormStyle]}
+  funds: {disposition: collection, target: funds, models: [Fund]}
+  grant_recognitions: {disposition: collection, target: grant_recognitions, models: [GrantRecognition]}
+  grants: {disposition: collection, target: grants, models: [Grant]}
+  grid_preferences: {disposition: replacement, target: user_preferences, models: [GridPreference], note: "Store self-owned grid settings under resource keys."}
+  inbox_items: {disposition: collection, target: inbox_items, models: [InboxItem]}
+  invoice_lines: {disposition: collection, target: invoice_lines, models: [InvoiceLine]}
+  invoice_payment_requests: {disposition: collection, target: invoice_payment_requests, models: [InvoicePaymentRequest]}
+  invoice_reminder_logs: {disposition: collection, target: invoice_reminder_logs, models: [InvoiceReminderLog]}
+  invoice_settings: {disposition: collection, target: invoice_settings, models: [InvoiceSetting]}
+  invoice_template_lines: {disposition: collection, target: invoice_template_lines, models: [InvoiceTemplateLine]}
+  invoice_templates: {disposition: collection, target: invoice_templates, models: [InvoiceTemplate]}
+  invoices: {disposition: collection, target: invoices, models: [Invoice]}
+  item_categories: {disposition: collection, target: item_categories, models: [ItemCategory]}
+  item_components: {disposition: collection, target: item_components, models: [ItemComponent]}
+  items: {disposition: collection, target: items, models: [Item]}
+  job_batches: {disposition: replacement, target: ll_jobs, note: "Store durable run coordination with the job lifecycle."}
+  jobs: {disposition: replacement, target: ll_jobs, note: "Use leased durable jobs."}
+  journal_entries: {disposition: collection, target: journal_entries, models: [JournalEntry], note: "1795700900 links manual opening journals to their workspace state."}
+  journal_entry_template_lines: {disposition: collection, target: journal_entry_template_lines, models: [JournalEntryTemplateLine]}
+  journal_entry_templates: {disposition: collection, target: journal_entry_templates, models: [JournalEntryTemplate]}
+  journal_lines: {disposition: collection, target: journal_lines, models: [JournalLine]}
+  legal_acceptances: {disposition: phase1, target: legal_acceptances, models: [LegalAcceptance], note: "Enforce unique document versions per staff account."}
+  locations: {disposition: collection, target: locations, models: [Location]}
+  login_devices: {disposition: retire, target: null, models: [LoginDevice], note: "Use native auth sessions and security events."}
+  mcp_write_proposals: {disposition: collection, target: mcp_write_proposals, models: [McpWriteProposal]}
+  members: {disposition: collection, target: members, models: [Member]}
+  membership_levels: {disposition: collection, target: membership_levels, models: [MembershipLevel]}
+  memorized_report_groups: {disposition: collection, target: memorized_report_groups, models: [MemorizedReportGroup]}
+  memorized_reports: {disposition: collection, target: memorized_reports, models: [MemorizedReport]}
+  migrations: {disposition: native, target: _migrations, note: "Use native PocketBase migration history."}
+  nav_preferences: {disposition: replacement, target: user_preferences, models: [NavPreference], note: "Store self-owned navigation settings."}
+  oauth_access_tokens: {disposition: replacement, target: ll_oauth_access_tokens, note: "Issue opaque MCP credentials through Fosite."}
+  oauth_auth_codes: {disposition: replacement, target: ll_oauth_auth_codes, note: "Use Fosite one-use S256 PKCE authorization codes."}
+  oauth_clients: {disposition: replacement, target: ll_oauth_clients, note: "Implement compatible MCP client registration."}
+  oauth_device_codes: {disposition: retire, target: null, note: "Retire Passport device flow. Retain the MCP OAuth replacement."}
+  oauth_refresh_tokens: {disposition: replacement, target: ll_oauth_refresh_tokens, note: "Use rotating Fosite refresh tokens."}
+  opening_balance_rows: {disposition: collection, target: opening_balance_rows, models: [OpeningBalanceRow], note: "1795700900 creates the server-controlled trial balance targets, unique per state and account."}
+  opening_balance_states: {disposition: collection, target: opening_balance_states, models: [OpeningBalanceState], note: "1795700900 creates the locked workspace state, unique per company, with its maintained journal relation."}
+  partners: {disposition: collection, target: partners, models: [Partner]}
+  passkeys: {disposition: retire, target: null, note: "Retire this credential path under the native PocketBase auth decision."}
+  password_reset_tokens: {disposition: native, target: users, note: "Use native PocketBase reset and token-key rotation."}
+  pay_run_line_accruals: {disposition: collection, target: pay_run_line_accruals, models: [PayRunLineAccrual]}
+  pay_run_line_contributions: {disposition: collection, target: pay_run_line_contributions, models: [PayRunLineContribution]}
+  pay_run_line_deductions: {disposition: collection, target: pay_run_line_deductions, models: [PayRunLineDeduction]}
+  pay_run_line_earnings: {disposition: collection, target: pay_run_line_earnings, models: [PayRunLineEarning]}
+  pay_run_line_manual_earnings: {disposition: collection, target: pay_run_line_manual_earnings, models: [PayRunLineManualEarning]}
+  pay_run_lines: {disposition: collection, target: pay_run_lines, models: [PayRunLine]}
+  pay_runs: {disposition: collection, target: pay_runs, models: [PayRun]}
+  payment_methods: {disposition: collection, target: payment_methods, models: [PaymentMethod]}
+  payment_terms: {disposition: collection, target: payment_terms, models: [PaymentTerm]}
+  payroll_cheques: {disposition: collection, target: payroll_cheques, models: [PayrollCheque]}
+  payroll_remittances: {disposition: retire, target: null, note: "Owner decision 2026-11-27: US-only scope; preserved on branch pocketbase-ca-uk", models: [PayrollRemittance]}
+  payroll_schedules: {disposition: collection, target: payroll_schedules, models: [PayrollSchedule]}
+  payroll_slip_filing_lines: {disposition: retire, target: null, note: "Owner decision 2026-11-27: US-only scope; preserved on branch pocketbase-ca-uk", models: [PayrollSlipFilingLine]}
+  payroll_slip_filings: {disposition: retire, target: null, note: "Owner decision 2026-11-27: US-only scope; preserved on branch pocketbase-ca-uk", models: [PayrollSlipFiling]}
+  portal_login_links: {disposition: replacement, target: [portal_contact_links, customer_portal_accounts, employee_portal_accounts], models: [PortalLoginLink], note: "Use native OTP with live contact eligibility."}
+  purchase_order_lines: {disposition: collection, target: purchase_order_lines, models: [PurchaseOrderLine]}
+  purchase_orders: {disposition: collection, target: purchase_orders, models: [PurchaseOrder]}
+  receipt_applications: {disposition: collection, target: receipt_applications, models: [ReceiptApplication]}
+  recurring_document_lines: {disposition: collection, target: recurring_document_lines, models: [RecurringDocumentLine]}
+  recurring_documents: {disposition: collection, target: recurring_documents, models: [RecurringDocument]}
+  recurring_journal_entries: {disposition: collection, target: recurring_journal_entries, models: [RecurringJournalEntry]}
+  recurring_journal_entry_lines: {disposition: collection, target: recurring_journal_entry_lines, models: [RecurringJournalEntryLine]}
+  reminder_tiers: {disposition: collection, target: reminder_tiers, models: [ReminderTier]}
+  report_email_schedules: {disposition: collection, target: report_email_schedules, models: [ReportEmailSchedule]}
+  report_favorites: {disposition: collection, target: report_favorites, models: [ReportFavorite]}
+  report_group_account_maps: {disposition: collection, target: report_group_account_maps, models: [ReportGroupAccountMap]}
+  report_group_companies: {disposition: collection, target: report_group_companies, models: [ReportGroupCompany]}
+  report_group_lines: {disposition: collection, target: report_group_lines, models: [ReportGroupLine]}
+  report_group_sections: {disposition: collection, target: report_group_sections, models: [ReportGroupSection], note: "Combined group settings discard section memberships that no longer match retyped lines."}
+  report_groups: {disposition: collection, target: report_groups, models: [ReportGroup], note: "Balance-sheet section anchors migrated to line subtype or type (1795702201)."}
+  report_package_items: {disposition: collection, target: report_package_items, models: [ReportPackageItem]}
+  report_packages: {disposition: collection, target: report_packages, models: [ReportPackage]}
+  report_sections: {disposition: collection, target: report_sections, models: [ReportSection], note: "Section settings discard incompatible accounts in the same transaction as reclassification."}
+  sales_order_lines: {disposition: collection, target: sales_order_lines, models: [SalesOrderLine]}
+  sales_orders: {disposition: collection, target: sales_orders, models: [SalesOrder]}
+  sales_receipt_lines: {disposition: collection, target: sales_receipt_lines, models: [SalesReceiptLine]}
+  sales_receipts: {disposition: collection, target: sales_receipts, models: [SalesReceipt]}
+  security_logs: {disposition: phase1, target: security_events, models: [SecurityLog], note: "Use new PocketBase identity events."}
+  sessions: {disposition: native, target: users, note: "Use bounded native collection tokens. Portal sessions use their own collections."}
+  site_settings: {disposition: phase1, target: site_settings, models: [SiteSetting], note: "Use the native key and value collection."}
+  stock_adjustment_lines: {disposition: collection, target: stock_adjustment_lines, models: [StockAdjustmentLine]}
+  stock_adjustments: {disposition: collection, target: stock_adjustments, models: [StockAdjustment]}
+  stock_layers: {disposition: collection, target: stock_layers, models: [StockLayer]}
+  stock_movements: {disposition: collection, target: stock_movements, models: [StockMovement], note: "Moves store journal and source line links and notes. FIFO layer consumption is stored in movement rows."}
+  support_ticket_messages: {disposition: collection, target: support_ticket_messages, models: [SupportTicketMessage]}
+  support_tickets: {disposition: collection, target: support_tickets, models: [SupportTicket]}
+  tax_agencies: {disposition: collection, target: tax_agencies, models: [TaxAgency]}
+  tax_codes: {disposition: collection, target: tax_codes, models: [TaxCode]}
+  tax_return_adjustments: {disposition: collection, target: tax_return_adjustments, models: [TaxReturnAdjustment]}
+  tax_return_lines: {disposition: collection, target: tax_return_lines, models: [TaxReturnLine]}
+  tax_return_payments: {disposition: collection, target: tax_return_payments, models: [TaxReturnPayment]}
+  tax_returns: {disposition: collection, target: tax_returns, models: [TaxReturn]}
+  time_entries: {disposition: collection, target: time_entries, models: [TimeEntry]}
+  time_off_policies: {disposition: collection, target: time_off_policies, models: [TimeOffPolicy]}
+  time_off_requests: {disposition: collection, target: time_off_requests, models: [TimeOffRequest]}
+  transfers: {disposition: collection, target: transfers, models: [Transfer]}
+  two_factor_remembered_devices: {disposition: retire, target: null, models: [TwoFactorRememberedDevice], note: "Require native email MFA at staff sign-in."}
+  user_preferences: {disposition: phase1, target: user_preferences, models: [UserPreference], note: "Retain own-record native preference rules."}
+  users: {disposition: phase1, target: users, models: [User], note: "Create identities through PocketBase."}
+  vendor_credit_lines: {disposition: collection, target: vendor_credit_lines, models: [VendorCreditLine]}
+  vendor_credits: {disposition: collection, target: vendor_credits, models: [VendorCredit]}
+  workers_comp_settings: {disposition: retire, target: null, note: "Owner decision 2026-11-27: US-only scope; preserved on branch pocketbase-ca-uk", models: [WorkersCompSetting]}
+
+stripe_connect:
+  native_migration: 1795700000_baseline.go
+  native_api_rules: locked
+  fields:
+    companies: [stripe_account_id, stripe_connected_at, stripe_disconnected_at]
+    customer_receipts: [stripe_payment_intent_id, stripe_fee_cents]
+  unique_nonempty:
+    companies: stripe_account_id
+    customer_receipts: stripe_payment_intent_id
+    ll_stripe_checkouts: stripe_session_id
+  collections:
+    ll_stripe_oauth_states:
+      fields: [company, user, state_hash, consumed, expires_at]
+      unique: [state_hash]
+    ll_stripe_checkouts:
+      fields: [company, contact, stripe_account_id, stripe_session_id, snapshot_hash, currency_code, amount_cents, invoice_ids, expires_at]
+      lookup: [company, contact, snapshot_hash, expires_at]
+  durable_ingress: ll_ingress_events
+  durable_processing: ll_jobs
+  mail_delivery: ll_outbox
+
+posting:
+  status: native_foundations
+  native_migration: 1795700000_baseline.go
+  native_api_rules: locked
+  common:
+    cents_max: 9007199254740991
+    numeric_public_id: Allocate once from a global per-resource sequence and resolve under the authorized company.
+    record_id: Use the native opaque PocketBase id for relations.
+    optional_relations_and_timestamps: Map PocketBase empty values to null in the domain.
+    optional_text: Normalize empty input to null only where the existing workflow treats them as equivalent.
+    long_text: Preserve the source MySQL TEXT storage limit of 65535 UTF-8 bytes at the command boundary.
+    cross_tenant_references: Reject on every write inside the transaction.
+    deletion: Do not cascade accounting references. Business commands enforce retention and scoped cleanup.
+  collections:
+    accounts:
+      fields:
+        id: {target: public_id, kind: sequence, source_nullable: false}
+        company_id: {target: company, kind: relation, collection: companies, source_nullable: false}
+        parent_id: {target: parent, kind: relation, collection: accounts, source_nullable: true}
+        code: {target: code, kind: text, max_length: 20, source_nullable: false}
+        name: {target: name, kind: text, max_length: 255, source_nullable: false}
+        type: {target: type, kind: enum, values_from: AccountType, max_length: 20, source_nullable: false}
+        subtype: {target: subtype, kind: enum, values_from: AccountSubtype, max_length: 40, source_nullable: false}
+        normal_balance: {target: normal_balance, kind: enum, values: [debit, credit], values_from: debit_or_credit, max_length: 10, source_nullable: false}
+        is_system: {target: is_system, kind: bool, source_nullable: false, default: false}
+        is_active: {target: is_active, kind: bool, source_nullable: false, default: true, pb_zero: false, note: "BoolField zero is false. Posting commands set true when creating an active account."}
+        description: {target: description, kind: text, source_nullable: true}
+        balance_cents: {target: balance_cents, kind: cents, signed: true, source_nullable: false, default: 0}
+        created_at: {target: created, kind: native_autodate, source_nullable: true}
+        updated_at: {target: updated, kind: native_autodate, source_nullable: true}
+        deleted_at: {target: deleted_at, kind: utc_timestamp, source_nullable: true}
+        report_section_id: {target: report_section, kind: relation, collection: report_sections, source_nullable: true, native: deferred, deferred_reason: "report_sections is not created in the posting foundations migration"}
+        currency_code: {target: currency_code, kind: text, max_length: 3, source_nullable: true}
+        cash_flow_activity: {target: cash_flow_activity, kind: enum, values_from: CashFlowActivity, max_length: 12, source_nullable: true}
+        default_tax_code_id: {target: default_tax_code, kind: relation, collection: tax_codes, source_nullable: true}
+        use_in_transfers: {target: use_in_transfers, kind: bool, source_nullable: false, default: false}
+        use_for_expenses: {target: use_for_expenses, kind: bool, source_nullable: false, default: false}
+        statutory_line: {target: statutory_line, kind: text, max_length: 40, source_nullable: true}
+        statutory_label: {target: statutory_label, kind: text, max_length: 120, source_nullable: true}
+      indexes:
+        unique: [[public_id], [company, code]]
+        lookup: [[company, type], [company, subtype]]
+      invariants:
+        - Parent must belong to the same company. Reject hierarchy cycles.
+        - Initialize the balance cache to zero and update it in posting transactions.
+    journal_entries:
+      fields:
+        id: {target: public_id, kind: sequence, source_nullable: false}
+        company_id: {target: company, kind: relation, collection: companies, source_nullable: false}
+        entry_no: {target: entry_no, kind: text, max_length: 40, source_nullable: false}
+        entry_date: {target: entry_date, kind: date_only, source_nullable: false}
+        memo: {target: memo, kind: text, source_nullable: true}
+        source_type: {target: source_kind, kind: enum, values_from: posting_source_kind, source_nullable: true}
+        source_id: {target: source_public_id, kind: polymorphic_id, discriminator: source_kind, presence_field: has_source_public_id, source_nullable: true, pb_number: "OnlyInt 0..9007199254740991; 0 with has_source_public_id false means absent"}
+        is_posted: {target: is_posted, kind: bool, source_nullable: false, default: false}
+        posted_at: {target: posted_at, kind: utc_timestamp, source_nullable: true}
+        posted_by_user_id: {target: posted_by_user, kind: relation, collection: users, source_nullable: true}
+        voided_at: {target: voided_at, kind: utc_timestamp, source_nullable: true}
+        voided_by_user_id: {target: voided_by_user, kind: relation, collection: users, source_nullable: true}
+        reversed_by_entry_id: {target: reversed_by_entry, kind: relation, collection: journal_entries, source_nullable: true}
+        reverses_entry_id: {target: reverses_entry, kind: relation, collection: journal_entries, source_nullable: true}
+        created_at: {target: created, kind: native_autodate, source_nullable: true}
+        updated_at: {target: updated, kind: native_autodate, source_nullable: true}
+        source_external_id: {target: source_external_id, kind: text, max_length: 255, source_nullable: true}
+        recurring_journal_entry_id: {target: recurring_journal_entry, kind: relation, collection: recurring_journal_entries, source_nullable: true}
+      derived_fields:
+        revision: {kind: integer, only_int: true, min: 1, max: 9007199254740991, required: true, note: "Positive optimistic-concurrency token. Not a Laravel column. NumberField Required rejects 0."}
+        has_source_public_id: {kind: bool, required: false, note: "Presence flag for nullable source_public_id."}
+      indexes:
+        unique: [[public_id], [company, entry_no]]
+        unique_when_set: [[company, source_external_id]]
+        lookup: [[company, public_id], [company, entry_date], [company, source_kind, source_public_id]]
+      invariants:
+        - Generate entry numbers separately from public IDs.
+        - Preserve QuickBooks source fingerprints separately from document references.
+        - Check posting and reversal references under the same company.
+    journal_lines:
+      fields:
+        id: {target: public_id, kind: sequence, source_nullable: false}
+        journal_entry_id: {target: journal_entry, kind: relation, collection: journal_entries, source_nullable: false}
+        account_id: {target: account, kind: relation, collection: accounts, source_nullable: false}
+        debit_cents: {target: debit_cents, kind: cents, signed: false, source_nullable: false, default: 0}
+        credit_cents: {target: credit_cents, kind: cents, signed: false, source_nullable: false, default: 0}
+        memo: {target: memo, kind: text, source_nullable: true}
+        contact_id: {target: contact, kind: relation, collection: contacts, source_nullable: true, native: deferred, deferred_reason: "contacts is not created in the posting foundations migration"}
+        tax_code_id: {target: tax_code, kind: relation, collection: tax_codes, source_nullable: true}
+        line_order: {target: line_order, kind: integer, min: 0, max: 65535, source_nullable: false, default: 0}
+        created_at: {target: created, kind: native_autodate, source_nullable: true}
+        updated_at: {target: updated, kind: native_autodate, source_nullable: true}
+        cleared_at: {target: cleared_at, kind: utc_timestamp, source_nullable: true}
+        bank_reconciliation_id: {target: bank_reconciliation, kind: relation, collection: bank_reconciliations, source_nullable: true}
+        is_posted: {target: is_posted, kind: bool, source_nullable: false, default: false}
+        entry_date: {target: entry_date, kind: date_only, source_nullable: true}
+        currency_code: {target: currency_code, kind: text, max_length: 3, source_nullable: true}
+        fx_rate: {target: fx_rate, kind: decimal_text, precision: 18, scale: 8, source_nullable: true}
+        foreign_debit_cents: {target: foreign_debit_cents, kind: cents, signed: false, source_nullable: false, default: 0}
+        foreign_credit_cents: {target: foreign_credit_cents, kind: cents, signed: false, source_nullable: false, default: 0}
+        class_id: {target: class, kind: relation, collection: classifications, source_nullable: true}
+        location_id: {target: location, kind: relation, collection: locations, source_nullable: true}
+        fund_id: {target: fund, kind: relation, collection: funds, source_nullable: true}
+      derived_fields:
+        company: {kind: relation, collection: companies, from: journal_entry.company}
+      indexes:
+        unique: [[public_id]]
+        lookup: [[account, journal_entry], [company, journal_entry, line_order, public_id], [company, account, is_posted, entry_date]]
+      invariants:
+        - Derive date and posting state from the parent in the posting transaction.
+        - Preserve the v1 request limit of 999999999999 for debit and credit fields.
+        - Validate line splits and exact home-currency balance before posting.
+
+phase2:
+  migration: 1795700000_baseline.go
+  data_version: {value: 1, changed: false, reason: "The baseline seeds IdentityDataVersion. A future contract bump requires a migration that updates the marker and a corresponding readiness version."}
+  company_fields:
+    lock_date: {kind: iso_date_text, required: false, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", note: "Optional books-closed-through date. Laravel stores this as a date column."}
+    warn_date: {kind: iso_date_text, required: false, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", note: "Optional warning boundary. Not a Laravel column; Laravel's lock_mode switch is stored on companies and checked with lock_date."}
+  deferred_relations:
+    - accounts.report_section
+    - accounts.default_tax_code
+    - journal_lines.contact
+    - journal_lines.tax_code
+    - journal_lines.bank_reconciliation
+  posting_source_kinds: [bank_reconciliation, bank_statement_import, bill, bill_payment, cheque, credit_memo, currency_revaluation, customer_receipt, deposit, donation, expense, grant, invoice, opening_balance, pay_run, payroll_cheque, qbd_import, sales_receipt, stock_adjustment, tax_return, tax_return_payment, transfer, vendor_credit]
+  operations:
+    ll_audit_rows: {status: extended, migration: 1795700000_baseline.go}
+    ll_sequences:
+      rules: locked
+      fields:
+        scope: {kind: text, required: true, max_length: 120}
+        value: {kind: integer, only_int: true, min: 0, max: 9007199254740991, note: "Last used sequence value. 0 means none issued."}
+      indexes:
+        unique: [[scope]]
+        lookup: [[scope]]
+      native_indexes: [idx_ll_sequences_scope]
+    ll_command_results:
+      rules: locked
+      fields:
+        company: {kind: relation, collection: companies, required: true}
+        actor_id: {kind: text, required: true, max_length: 64}
+        operation: {kind: text, required: true, max_length: 80, note: "Action dimension of the idempotency key."}
+        key: {kind: text, required: true, max_length: 128}
+        request_hash: {kind: text, required: true, max_length: 128}
+        result: {kind: json, max_bytes: 1048576}
+      indexes:
+        unique: [[company, actor_id, operation, key]]
+      native_indexes: [idx_ll_command_results_scope]
+    ll_outbox:
+      rules: locked
+      fields:
+        company: {kind: relation, collection: companies, required: true}
+        kind: {kind: text, required: true, max_length: 80}
+        dedupe_key: {kind: text, required: true, max_length: 255}
+        payload: {kind: json, max_bytes: 1048576}
+        state: {kind: enum, required: false, values: [pending, leased, delivered, failed, cancelled], note: "pending plus optional worker lifecycle values. Empty is allowed."}
+      indexes:
+        unique: [[dedupe_key]]
+      native_indexes: [idx_ll_outbox_dedupe_key]
+  native_indexes:
+    accounts: [idx_accounts_public_id, idx_accounts_company_code, idx_accounts_company_type, idx_accounts_company_subtype, idx_accounts_company_default_tax_code]
+    journal_entries: [idx_journal_entries_public_id, idx_journal_entries_company_public_id, idx_journal_entries_company_entry_no, idx_journal_entries_company_source_external, idx_journal_entries_company_entry_date, idx_journal_entries_company_source]
+    journal_lines: [idx_journal_lines_public_id, idx_journal_lines_account_entry, idx_journal_lines_company_entry_order, idx_journal_lines_company_account_posted_date, idx_journal_lines_company_tax_code, idx_journal_lines_company_account_bank_reconciliation, idx_journal_lines_company_bank_reconciliation]
+  audit_chain:
+    rules: locked
+    company: {kind: relation, collection: companies, required: true, cascade_delete: false}
+    sequence: {kind: integer, min: 1, max: 9007199254740991, unique_with: company}
+    envelope_version: {kind: integer, current: 1}
+    hash_input: {kind: text, encoding: canonical_json}
+    previous_hash: {kind: text, format: sha256_hex}
+    row_hash: {kind: text, format: sha256_hex, unique_with: company}
+    append_only: true
+
+
+# Lane leftovers-i: Laravel fields the column audit found missing from the port,
+# with their native storage decision.
+leftovers_i:
+  migrations:
+    - 1795700000_baseline.go
+  collections:
+    invoice_payment_requests:
+      fields: [public_id, company, invoice, label, request_type, percent, amount_cents, due_date, status, sort_order, deleted_at, created, updated]
+      indexes:
+        unique: [[public_id]]
+        lookup: [[company, invoice, sort_order]]
+  fields:
+    companies: [auto_apply_customer_credits, require_two_factor]
+    invoices: [voided_at, voided_by_user]
+    bills: [voided_at, voided_by_user]
+    cheques: [voided_at, voided_by_user]
+    credit_memos: [voided_at, voided_by_user]
+    customer_receipts: [voided_at, voided_by_user]
+    deposits: [voided_at, voided_by_user]
+    transfers: [voided_at, voided_by_user]
+    stock_adjustments: [voided_by_user]
+    tax_returns: [voided_by_user]
+    tax_return_payments: [posted_by_user, voided_by_user]
+    pay_runs: [voided_by_user]
+    payroll_cheques: [posted_by_user, voided_by_user]
+    journal_entry_template_lines: [tax_code]
+    memorized_report_groups: [sort_order]
+    memorized_reports: [sort_order]
+    report_email_schedules: [last_sent_at]
+    employee_payroll_profiles: [class, location, payroll_schedule, wage_expense_account, termination_date]
+    pay_run_items: [class, location, wage_expense_account, pay_basis]
+    employee_time_off_policies: [effective_date]
+    users: [two_factor_enrolled_at]

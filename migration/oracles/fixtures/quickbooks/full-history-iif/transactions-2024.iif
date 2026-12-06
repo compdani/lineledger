@@ -1,0 +1,26 @@
+!TRNS	TRNSID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!SPL	SPLID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!ENDTRNS
+TRNS	IIF-1001	Deposit	2024-01-03	Coastal Bank	Harbour Design Co.	60000.00		Opening balance
+SPL	IIF-1001	Deposit	2024-01-03	Opening Balance Equity	Harbour Design Co.	-60000.00		Opening balance
+ENDTRNS
+TRNS	IIF-1002	Invoice	2024-02-10	Trade Receivables	Harbour Design Co.	12600.00	INV-5001	February retainer
+SPL	IIF-1002	Invoice	2024-02-10	Consulting Revenue	Harbour Design Co.	-12000.00	INV-5001	February retainer
+SPL	IIF-1002	Invoice	2024-02-10	GST/HST Payable	Harbour Design Co.	-600.00	INV-5001	February retainer
+ENDTRNS
+TRNS	IIF-1003	Payment	2024-03-05	Coastal Bank	Harbour Design Co.	12600.00		Receipt
+SPL	IIF-1003	Payment	2024-03-05	Trade Receivables	Harbour Design Co.	-12600.00		Receipt
+ENDTRNS
+TRNS	IIF-1004	Cheque	2024-04-15	Payroll Expense	Receiver General	4200.00	CHQ-6001	Payroll
+SPL	IIF-1004	Cheque	2024-04-15	Coastal Bank	Receiver General	-4200.00	CHQ-6001	Payroll
+ENDTRNS
+TRNS	IIF-1005	Cheque	2024-12-20	Equipment Rental	Summit Tool Rental	1200.00	CHQ-6002	Equipment and supplies
+SPL	IIF-1005	Cheque	2024-12-20	Office Supplies	Summit Tool Rental	300.00	CHQ-6002	Equipment and supplies
+SPL	IIF-1005	Cheque	2024-12-20	Coastal Bank	Summit Tool Rental	-1500.00	CHQ-6002	Equipment and supplies
+ENDTRNS
+TRNS	IIF-1006	Journal	2024-12-31	Coastal Bank		200.00	JE-7001	Rounding test
+SPL	IIF-1006	Journal	2024-12-31	Consulting Revenue		-199.99	JE-7001	Rounding test
+ENDTRNS
+TRNS	IIF-1007	Cheque	2024-12-31	Coastal Bank	Voided cheque	0.00	CHQ-VOID	Zero-dollar cheque
+SPL	IIF-1007	Cheque	2024-12-31	Coastal Bank	Voided cheque	0.00	CHQ-VOID	Zero-dollar cheque
+ENDTRNS

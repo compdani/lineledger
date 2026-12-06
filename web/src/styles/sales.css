@@ -1,0 +1,110 @@
+@media (width < 64rem) {
+  .sales-card-list {
+    border: 0;
+    overflow: visible;
+  }
+  .sales-card-list :is(table, tbody) {
+    display: block;
+  }
+  .sales-card-list thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sales-card-list tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    padding: .75rem;
+    border: 1px solid var(--border);
+    border-radius: .625rem;
+    margin-block-end: .75rem;
+  }
+  .sales-card-list td {
+    min-width: 0;
+    border: 0;
+    padding: .15rem 0;
+    overflow-wrap: anywhere;
+  }
+  .sales-card-list td[data-card="title"] {
+    grid-row: 1;
+    grid-column: 1;
+    font-weight: 600;
+  }
+  .sales-card-list td[data-card="badge"] {
+    grid-row: 1;
+    grid-column: 2;
+    text-align: right;
+  }
+  .sales-card-list td[data-card="amount"] {
+    grid-column: 2;
+    text-align: right;
+  }
+  .sales-card-list td[data-card="customer"] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .sales-card-list td[data-card="detail"] {
+    grid-column: 1;
+    color: var(--muted-foreground);
+    font-size: .8125rem;
+  }
+  .sales-card-list td[data-card="wide"] { grid-column: 1 / -1; }
+  .sales-card-list td[data-card="secondary"] { display: none; }
+}
+
+.sales-line-editor .ui-table :is(th, td) {
+  padding: .4rem .45rem;
+}
+.sales-line-editor th { white-space: nowrap; }
+.sales-line-editor .sales-col-item { width: 17%; }
+.sales-line-editor .sales-col-account { width: 17%; }
+.sales-line-editor .sales-col-quantity { width: 4rem; }
+.sales-line-editor :is(.sales-col-price, .sales-col-amount) { width: 6rem; }
+.sales-line-editor .sales-col-tax { width: 14%; }
+.sales-line-editor .sales-col-actions { width: 5.5rem; }
+.sales-line-editor .sales-line-details td {
+  padding-bottom: .65rem;
+}
+.sales-line-editor tbody + tbody .sales-line-primary td {
+  border-top: 1px solid var(--border);
+}
+.sales-totals {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-block: .5rem;
+  background: var(--background);
+}
+@media (width >= 64rem) {
+  .sales-line-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (width < 64rem) {
+  .sales-line-editor :is(table, tbody) { display: block; }
+  .sales-line-editor thead {
+    display: none;
+  }
+  .sales-line-primary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sales-line-primary td { border-bottom: 0; }
+  .sales-line-details :is(td, label) { display: block; }
+}
+
+@media (width >= 64rem) {
+  .sales-customer-table { table-layout: fixed; }
+  .sales-customer-table th:nth-child(2) { width: 23%; }
+  .sales-customer-table th:nth-child(3) { width: 15%; }
+  .sales-customer-table th:nth-child(4) { width: 9rem; }
+  .sales-customer-table th:nth-child(5) { width: 5rem; }
+}

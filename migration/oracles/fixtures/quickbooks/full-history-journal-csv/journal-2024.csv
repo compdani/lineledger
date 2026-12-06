@@ -1,0 +1,20 @@
+QuickBooks Desktop
+Journal
+January 1-December 31, 2024
+Accrual Basis
+Trans #,Type,Date,Num,Name,Memo,Account,Debit,Credit
+1001,Deposit,2024-01-02,,Riverside Café,Opening balance,102 · Bank of Montreal,50000.00,
+,,,,Riverside Café,Opening balance,680 · Opening Bal Equity,,50000.00
+1002,Invoice,2024-01-15,INV-1001,Riverside Café,January services,200 · Customer Receivables,10500.00,
+,,,,Riverside Café,January services,703 · Funeral Services Revenue,,10000.00
+,,,,Riverside Café,January services,516 · GST Collected,,500.00
+1003,Payment,2024-02-01,,Riverside Café,Receipt,102 · Bank of Montreal,10500.00,
+,,,,Riverside Café,Receipt,200 · Customer Receivables,,10500.00
+1004,Cheque,2024-03-01,CHQ-2001,Receiver General,Payroll,869 · Salary - Funeral Operations,4000.00,
+,,,,Receiver General,Payroll,102 · Bank of Montreal,,4000.00
+1005,Journal,2024-12-31,JE-3001,,Year-end repairs,841 · Repairs & Maintenance,1250.00,
+,,,,,Year-end repairs,102 · Bank of Montreal,,1250.00
+1006,Journal,2024-12-31,JE-3002,,Rounding test,102 · Bank of Montreal,100.00,
+,,,,,Rounding test,703 · Funeral Services Revenue,,99.99
+1007,Cheque,2024-12-31,CHQ-VOID,Voided cheque,Zero-dollar cheque,102 · Bank of Montreal,0.00,
+,,,,Voided cheque,Zero-dollar cheque,102 · Bank of Montreal,,0.00

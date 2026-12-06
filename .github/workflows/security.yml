@@ -41,10 +41,12 @@ jobs:
       # without a full install. Abandoned packages are reported but don't fail
       # the build — they're a maintenance signal, not a vulnerability.
       - name: Composer audit
+        working-directory: old
         run: composer audit --locked --abandoned=report
 
       # Fails the build on high or critical advisories in the npm tree.
       - name: npm audit
+        working-directory: old
         run: npm audit --audit-level=high
 
   # Secret scanning over the full git history. composer/npm audit cover advisories

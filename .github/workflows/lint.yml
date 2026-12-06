@@ -17,6 +17,9 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: old
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
@@ -33,6 +36,9 @@ jobs:
 
   static-analysis:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: old
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 

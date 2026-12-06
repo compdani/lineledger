@@ -1,0 +1,1793 @@
+{
+    "description": "QuickBooks Full History via a native Journal CSV export: multi-file replay, overlap dedupe, rounding tolerance, skipped zero-dollar rows, diagnostics and locked-company rejection.",
+    "evidence": {
+        "accounts": [
+            {
+                "code": "1000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Chequing",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1010",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Savings",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "102",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 1175000,
+                "ledger_debit_cents": 8515000,
+                "ledger_net_cents": 7340000,
+                "name": "Bank of Montreal",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 7340000,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1100",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Accounts Receivable",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "accounts_receivable",
+                "type": "asset"
+            },
+            {
+                "code": "1200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Undeposited Funds",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "undeposited_funds",
+                "type": "asset"
+            },
+            {
+                "code": "1300",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Prepaid Expenses",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1400",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Inventory Asset",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "inventory",
+                "type": "asset"
+            },
+            {
+                "code": "1500",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Office Equipment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1510",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Accumulated Depreciation",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "200",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 3500000,
+                "ledger_debit_cents": 3150000,
+                "ledger_net_cents": -350000,
+                "name": "Customer Receivables",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": -350000,
+                "subtype": "accounts_receivable",
+                "type": "asset"
+            },
+            {
+                "code": "2000",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Accounts Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "accounts_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Credit Card",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "credit_card",
+                "type": "liability"
+            },
+            {
+                "code": "2200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "GST/HST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "tax_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2210",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "PST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "tax_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2300",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employee Reimbursements Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2400",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CPP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2410",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "EI Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2420",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Income Tax Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2421",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Quebec Income Tax Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2422",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QPP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2423",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QPIP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2424",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QHSF Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2425",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CNESST Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2426",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Workers' Compensation Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2430",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Vacation Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2435",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Banked Time Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2440",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Net Pay Clearing",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2450",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "RRSP Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2460",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Garnishments Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2470",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employee Benefits Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2700",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Bank Loan",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "long_term_liability",
+                "type": "liability"
+            },
+            {
+                "code": "3000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Opening Balance Equity",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Owner Contributions",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3200",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Owner Draws",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3900",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Retained Earnings",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "retained_earnings",
+                "type": "equity"
+            },
+            {
+                "code": "4000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Sales",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Services",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4900",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Other Income",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "other_income",
+                "type": "income"
+            },
+            {
+                "code": "5000",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Cost of Goods Sold",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "cost_of_goods_sold",
+                "type": "expense"
+            },
+            {
+                "code": "516",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 150000,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -150000,
+                "name": "GST Collected",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 150000,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "6000",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Advertising",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6010",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Bank Charges",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6020",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Insurance",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6030",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Meals & Entertainment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6040",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Office Supplies",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6050",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Professional Fees",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6060",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Rent",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6070",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Software & Subscriptions",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6080",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Telephone & Internet",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6090",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Travel",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6100",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Utilities",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6200",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Wages & Salaries Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6210",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer CPP/QPP Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6220",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer EI Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6221",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer QPIP Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6230",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Vacation Pay Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6240",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "QHSF Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6250",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "CNESST Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6260",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer Benefit Contributions Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6270",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Employer RPP Contributions Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6280",
+                "is_active": true,
+                "is_system": true,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Workers' Compensation Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "680",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 5000000,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -5000000,
+                "name": "Opening Bal Equity",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 5000000,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "6900",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": 0,
+                "name": "Miscellaneous Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 0,
+                "subtype": "other_expense",
+                "type": "expense"
+            },
+            {
+                "code": "703",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 3014999,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -3014999,
+                "name": "Funeral Services Revenue",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "stored_balance_cents": 3014999,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "841",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 325000,
+                "ledger_net_cents": 325000,
+                "name": "Repairs & Maintenance",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 325000,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "869",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 0,
+                "ledger_debit_cents": 850000,
+                "ledger_net_cents": 850000,
+                "name": "Salary - Funeral Operations",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": 850000,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "9001",
+                "is_active": true,
+                "is_system": false,
+                "ledger_credit_cents": 1,
+                "ledger_debit_cents": 0,
+                "ledger_net_cents": -1,
+                "name": "Conversion Rounding Variance",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "stored_balance_cents": -1,
+                "subtype": "other_expense",
+                "type": "expense"
+            }
+        ],
+        "aging": {
+            "as_of": "2025-12-31",
+            "payable": {
+                "rows": [],
+                "totals": {
+                    "b1_30": 0,
+                    "b31_60": 0,
+                    "b61_90": 0,
+                    "b90_plus": 0,
+                    "current": 0,
+                    "total": 0
+                }
+            },
+            "receivable": {
+                "rows": [
+                    {
+                        "b1_30_cents": 0,
+                        "b31_60_cents": 0,
+                        "b61_90_cents": 0,
+                        "b90_plus_cents": 0,
+                        "current_cents": -350000,
+                        "name": "(Unattributed AR — no customer)",
+                        "total_cents": -350000
+                    }
+                ],
+                "totals": {
+                    "b1_30": 0,
+                    "b31_60": 0,
+                    "b61_90": 0,
+                    "b90_plus": 0,
+                    "current": -350000,
+                    "total": -350000
+                }
+            }
+        },
+        "applications": {
+            "bill_payment_applications": [],
+            "receipt_applications": []
+        },
+        "assets": [],
+        "cash_basis": {
+            "2024": {
+                "period_end": "2024-12-31",
+                "period_start": "2024-01-01",
+                "rows": [
+                    {
+                        "account_code": "703",
+                        "account_name": "Funeral Services Revenue",
+                        "amount_cents": 1009999,
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "841",
+                        "account_name": "Repairs & Maintenance",
+                        "amount_cents": 125000,
+                        "type": "expense"
+                    },
+                    {
+                        "account_code": "869",
+                        "account_name": "Salary - Funeral Operations",
+                        "amount_cents": 400000,
+                        "type": "expense"
+                    },
+                    {
+                        "account_code": "9001",
+                        "account_name": "Conversion Rounding Variance",
+                        "amount_cents": -1,
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "expense_cents": 524999,
+                    "income_cents": 1009999,
+                    "net_income_cents": 485000
+                }
+            },
+            "2025": {
+                "period_end": "2025-12-31",
+                "period_start": "2025-01-01",
+                "rows": [
+                    {
+                        "account_code": "703",
+                        "account_name": "Funeral Services Revenue",
+                        "amount_cents": 2005000,
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "841",
+                        "account_name": "Repairs & Maintenance",
+                        "amount_cents": 200000,
+                        "type": "expense"
+                    },
+                    {
+                        "account_code": "869",
+                        "account_name": "Salary - Funeral Operations",
+                        "amount_cents": 450000,
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "expense_cents": 650000,
+                    "income_cents": 2005000,
+                    "net_income_cents": 1355000
+                }
+            }
+        },
+        "company": {
+            "address_country": "CA",
+            "currency_code": "CAD",
+            "fiscal_year_start_month": 1,
+            "locale": "en",
+            "lock_date": "2025-12-31",
+            "name": "Oracle CSV History Co.",
+            "organization_type": null
+        },
+        "contacts": [],
+        "documents": {
+            "bill_payments": [],
+            "bills": [],
+            "customer_receipts": [],
+            "invoices": []
+        },
+        "imports": [
+            {
+                "result": {
+                    "created_records": 11,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 11,
+                    "summary": {
+                        "ap_balance_cents": 0,
+                        "ar_balance_cents": -350000,
+                        "committed": 11,
+                        "date_max": "2025-06-30",
+                        "date_min": "2024-01-02",
+                        "documents_created": 0,
+                        "lines": 26,
+                        "rounding_adjusted": 1,
+                        "skipped_duplicate": 2,
+                        "skipped_zero": 1,
+                        "transactions": 14,
+                        "unbalanced": 0,
+                        "unmatched_names": 8,
+                        "unresolved_account_names": [],
+                        "unresolved_accounts": 0,
+                        "would_create_accounts": 0
+                    }
+                },
+                "step": "main_replay"
+            },
+            {
+                "result": {
+                    "created_records": 0,
+                    "dry_run": false,
+                    "errors": [],
+                    "ok": true,
+                    "preview_rows": 0,
+                    "summary": {
+                        "ap_balance_cents": 0,
+                        "ar_balance_cents": 0,
+                        "committed": 0,
+                        "date_max": "2025-06-30",
+                        "date_min": "2024-01-02",
+                        "documents_created": 0,
+                        "lines": 2,
+                        "rounding_adjusted": 0,
+                        "skipped_duplicate": 13,
+                        "skipped_zero": 1,
+                        "transactions": 14,
+                        "unbalanced": 0,
+                        "unmatched_names": 0,
+                        "unresolved_account_names": [],
+                        "unresolved_accounts": 0,
+                        "would_create_accounts": 0
+                    }
+                },
+                "step": "duplicate_replay"
+            },
+            {
+                "result": {
+                    "created_records": 1,
+                    "dry_run": false,
+                    "errors": [
+                        {
+                            "message": "Account '999 · Ghost Account' not found. Import it in the Chart of Accounts step, or enable auto-create.",
+                            "row": 2
+                        },
+                        {
+                            "message": "Transaction does not balance: debits 100.00 vs credits 40.00.",
+                            "row": 3
+                        }
+                    ],
+                    "ok": false,
+                    "preview_rows": 1,
+                    "summary": {
+                        "ap_balance_cents": 0,
+                        "ar_balance_cents": 0,
+                        "committed": 1,
+                        "date_max": "2025-05-03",
+                        "date_min": "2025-05-01",
+                        "documents_created": 0,
+                        "lines": 5,
+                        "rounding_adjusted": 0,
+                        "skipped_duplicate": 0,
+                        "skipped_zero": 0,
+                        "transactions": 3,
+                        "unbalanced": 1,
+                        "unmatched_names": 0,
+                        "unresolved_account_names": [
+                            "999 · Ghost Account"
+                        ],
+                        "unresolved_accounts": 1,
+                        "would_create_accounts": 0
+                    }
+                },
+                "step": "diagnostics_auto_create_off"
+            },
+            {
+                "result": {
+                    "created_records": 0,
+                    "dry_run": false,
+                    "errors": [
+                        {
+                            "message": "Company is locked at 2025-12-31. Full transaction history can only be replayed into an unlocked company.",
+                            "row": 0
+                        }
+                    ],
+                    "ok": false,
+                    "preview_rows": 0,
+                    "summary": []
+                },
+                "step": "locked_company_rejection"
+            }
+        ],
+        "inventory": {
+            "items": [],
+            "stock_adjustments": [],
+            "stock_layers": [],
+            "stock_movements": []
+        },
+        "journal": {
+            "entries": [
+                {
+                    "entry_date": "2024-01-02",
+                    "entry_no": "JE-000001",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 5000000,
+                            "line_order": 0,
+                            "memo": "Opening balance"
+                        },
+                        {
+                            "account_code": "680",
+                            "account_name": "Opening Bal Equity",
+                            "contact": null,
+                            "credit_cents": 5000000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Opening balance"
+                        }
+                    ],
+                    "memo": "Deposit Riverside Café — Opening balance",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2024-01-15",
+                    "entry_no": "JE-000002",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "200",
+                            "account_name": "Customer Receivables",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 1050000,
+                            "line_order": 0,
+                            "memo": "January services"
+                        },
+                        {
+                            "account_code": "703",
+                            "account_name": "Funeral Services Revenue",
+                            "contact": null,
+                            "credit_cents": 1000000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "January services"
+                        },
+                        {
+                            "account_code": "516",
+                            "account_name": "GST Collected",
+                            "contact": null,
+                            "credit_cents": 50000,
+                            "debit_cents": 0,
+                            "line_order": 2,
+                            "memo": "January services"
+                        }
+                    ],
+                    "memo": "Invoice #INV-1001 Riverside Café — January services",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2024-02-01",
+                    "entry_no": "JE-000003",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 1050000,
+                            "line_order": 0,
+                            "memo": "Receipt"
+                        },
+                        {
+                            "account_code": "200",
+                            "account_name": "Customer Receivables",
+                            "contact": null,
+                            "credit_cents": 1050000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Receipt"
+                        }
+                    ],
+                    "memo": "Payment Riverside Café — Receipt",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2024-03-01",
+                    "entry_no": "JE-000004",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "869",
+                            "account_name": "Salary - Funeral Operations",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 400000,
+                            "line_order": 0,
+                            "memo": "Payroll"
+                        },
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 400000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Payroll"
+                        }
+                    ],
+                    "memo": "Cheque #CHQ-2001 Receiver General — Payroll",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2024-12-31",
+                    "entry_no": "JE-000005",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "841",
+                            "account_name": "Repairs & Maintenance",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 125000,
+                            "line_order": 0,
+                            "memo": "Year-end repairs"
+                        },
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 125000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Year-end repairs"
+                        }
+                    ],
+                    "memo": "Journal #JE-3001 — Year-end repairs",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2024-12-31",
+                    "entry_no": "JE-000006",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 10000,
+                            "line_order": 0,
+                            "memo": "Rounding test"
+                        },
+                        {
+                            "account_code": "703",
+                            "account_name": "Funeral Services Revenue",
+                            "contact": null,
+                            "credit_cents": 9999,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Rounding test"
+                        },
+                        {
+                            "account_code": "9001",
+                            "account_name": "Conversion Rounding Variance",
+                            "contact": null,
+                            "credit_cents": 1,
+                            "debit_cents": 0,
+                            "line_order": 2,
+                            "memo": "Conversion rounding variance"
+                        }
+                    ],
+                    "memo": "Journal #JE-3002 — Rounding test",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2025-01-20",
+                    "entry_no": "JE-000007",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "200",
+                            "account_name": "Customer Receivables",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 2100000,
+                            "line_order": 0,
+                            "memo": "Winter services"
+                        },
+                        {
+                            "account_code": "703",
+                            "account_name": "Funeral Services Revenue",
+                            "contact": null,
+                            "credit_cents": 2000000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Winter services"
+                        },
+                        {
+                            "account_code": "516",
+                            "account_name": "GST Collected",
+                            "contact": null,
+                            "credit_cents": 100000,
+                            "debit_cents": 0,
+                            "line_order": 2,
+                            "memo": "Winter services"
+                        }
+                    ],
+                    "memo": "Invoice #INV-2001 Northwind Studio — Winter services",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2025-02-15",
+                    "entry_no": "JE-000008",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 2100000,
+                            "line_order": 0,
+                            "memo": "Receipt"
+                        },
+                        {
+                            "account_code": "200",
+                            "account_name": "Customer Receivables",
+                            "contact": null,
+                            "credit_cents": 2100000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Receipt"
+                        }
+                    ],
+                    "memo": "Payment Northwind Studio — Receipt",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2025-03-15",
+                    "entry_no": "JE-000009",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "869",
+                            "account_name": "Salary - Funeral Operations",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 450000,
+                            "line_order": 0,
+                            "memo": "Payroll"
+                        },
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 450000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Payroll"
+                        }
+                    ],
+                    "memo": "Cheque #CHQ-2002 Receiver General — Payroll",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2025-04-01",
+                    "entry_no": "JE-000011",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 350000,
+                            "line_order": 0,
+                            "memo": "Deposit"
+                        },
+                        {
+                            "account_code": "200",
+                            "account_name": "Customer Receivables",
+                            "contact": null,
+                            "credit_cents": 350000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Deposit"
+                        }
+                    ],
+                    "memo": "Deposit #DEP-3001 Northwind Studio — Deposit",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2025-05-01",
+                    "entry_no": "JE-000012",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 5000,
+                            "line_order": 0,
+                            "memo": "Valid diagnostic entry"
+                        },
+                        {
+                            "account_code": "703",
+                            "account_name": "Funeral Services Revenue",
+                            "contact": null,
+                            "credit_cents": 5000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Valid diagnostic entry"
+                        }
+                    ],
+                    "memo": "Journal #JE-DIAG-1 — Valid diagnostic entry",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                },
+                {
+                    "entry_date": "2025-06-30",
+                    "entry_no": "JE-000010",
+                    "is_posted": true,
+                    "lines": [
+                        {
+                            "account_code": "841",
+                            "account_name": "Repairs & Maintenance",
+                            "contact": null,
+                            "credit_cents": 0,
+                            "debit_cents": 200000,
+                            "line_order": 0,
+                            "memo": "Mid-year repairs"
+                        },
+                        {
+                            "account_code": "102",
+                            "account_name": "Bank of Montreal",
+                            "contact": null,
+                            "credit_cents": 200000,
+                            "debit_cents": 0,
+                            "line_order": 1,
+                            "memo": "Mid-year repairs"
+                        }
+                    ],
+                    "memo": "Journal #JE-4001 — Mid-year repairs",
+                    "source_external_id_length": 64,
+                    "source_external_id_present": true,
+                    "source_type": "qbd_import"
+                }
+            ],
+            "totals": {
+                "balanced": true,
+                "credit_cents": 12840000,
+                "debit_cents": 12840000,
+                "entries": 12,
+                "lines": 27
+            }
+        },
+        "migration_run": {
+            "auto_create_accounts": true,
+            "conversion_date": "2025-12-31",
+            "current_step": 6,
+            "history_start_date": null,
+            "link_contact_names": true,
+            "mode": "full_history",
+            "reconstruct_documents": false,
+            "status": "in_progress"
+        },
+        "row_counts": {
+            "accounts": 67,
+            "assets": 0,
+            "bill_lines": 0,
+            "bill_payments": 0,
+            "bills": 0,
+            "contacts": 0,
+            "customer_receipts": 0,
+            "data_migration_runs": 1,
+            "invoice_lines": 0,
+            "invoices": 0,
+            "items": 0,
+            "journal_entries": 12,
+            "journal_lines": 27,
+            "stock_adjustments": 0,
+            "stock_layers": 0,
+            "stock_movements": 0
+        },
+        "source_format": "csv",
+        "trial_balance": {
+            "2024-12-31": {
+                "as_of": "2024-12-31",
+                "rows": [
+                    {
+                        "account_code": "102",
+                        "account_name": "Bank of Montreal",
+                        "balance_cents": 5535000,
+                        "normal_balance": "debit",
+                        "subtype": "bank",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "516",
+                        "account_name": "GST Collected",
+                        "balance_cents": 50000,
+                        "normal_balance": "credit",
+                        "subtype": "current_liability",
+                        "type": "liability"
+                    },
+                    {
+                        "account_code": "680",
+                        "account_name": "Opening Bal Equity",
+                        "balance_cents": 5000000,
+                        "normal_balance": "credit",
+                        "subtype": "equity",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "703",
+                        "account_name": "Funeral Services Revenue",
+                        "balance_cents": 1009999,
+                        "normal_balance": "credit",
+                        "subtype": "income",
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "841",
+                        "account_name": "Repairs & Maintenance",
+                        "balance_cents": 125000,
+                        "normal_balance": "debit",
+                        "subtype": "expense",
+                        "type": "expense"
+                    },
+                    {
+                        "account_code": "869",
+                        "account_name": "Salary - Funeral Operations",
+                        "balance_cents": 400000,
+                        "normal_balance": "debit",
+                        "subtype": "expense",
+                        "type": "expense"
+                    },
+                    {
+                        "account_code": "9001",
+                        "account_name": "Conversion Rounding Variance",
+                        "balance_cents": -1,
+                        "normal_balance": "debit",
+                        "subtype": "other_expense",
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "balanced": true,
+                    "by_type_cents": {
+                        "asset": 5535000,
+                        "equity": 5000000,
+                        "expense": 524999,
+                        "income": 1009999,
+                        "liability": 50000
+                    },
+                    "net_income_cents": 485000,
+                    "raw_credit_cents": 7635000,
+                    "raw_debit_cents": 7635000
+                }
+            },
+            "2025-12-31": {
+                "as_of": "2025-12-31",
+                "rows": [
+                    {
+                        "account_code": "102",
+                        "account_name": "Bank of Montreal",
+                        "balance_cents": 7340000,
+                        "normal_balance": "debit",
+                        "subtype": "bank",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "200",
+                        "account_name": "Customer Receivables",
+                        "balance_cents": -350000,
+                        "normal_balance": "debit",
+                        "subtype": "accounts_receivable",
+                        "type": "asset"
+                    },
+                    {
+                        "account_code": "3900",
+                        "account_name": "Retained Earnings",
+                        "balance_cents": 485000,
+                        "normal_balance": "credit",
+                        "subtype": "retained_earnings",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "516",
+                        "account_name": "GST Collected",
+                        "balance_cents": 150000,
+                        "normal_balance": "credit",
+                        "subtype": "current_liability",
+                        "type": "liability"
+                    },
+                    {
+                        "account_code": "680",
+                        "account_name": "Opening Bal Equity",
+                        "balance_cents": 5000000,
+                        "normal_balance": "credit",
+                        "subtype": "equity",
+                        "type": "equity"
+                    },
+                    {
+                        "account_code": "703",
+                        "account_name": "Funeral Services Revenue",
+                        "balance_cents": 2005000,
+                        "normal_balance": "credit",
+                        "subtype": "income",
+                        "type": "income"
+                    },
+                    {
+                        "account_code": "841",
+                        "account_name": "Repairs & Maintenance",
+                        "balance_cents": 200000,
+                        "normal_balance": "debit",
+                        "subtype": "expense",
+                        "type": "expense"
+                    },
+                    {
+                        "account_code": "869",
+                        "account_name": "Salary - Funeral Operations",
+                        "balance_cents": 450000,
+                        "normal_balance": "debit",
+                        "subtype": "expense",
+                        "type": "expense"
+                    }
+                ],
+                "totals": {
+                    "balanced": true,
+                    "by_type_cents": {
+                        "asset": 6990000,
+                        "equity": 5485000,
+                        "expense": 650000,
+                        "income": 2005000,
+                        "liability": 150000
+                    },
+                    "net_income_cents": 1355000,
+                    "raw_credit_cents": 12840000,
+                    "raw_debit_cents": 12840000
+                }
+            }
+        }
+    },
+    "fixtures": [
+        {
+            "bytes": 324,
+            "path": "quickbooks/full-history-journal-csv/account-listing.csv",
+            "sha256": "94f64f1754b32f76c35bd3e93169d44d1e23101c6b4abcee4920205439a67622"
+        },
+        {
+            "bytes": 1288,
+            "path": "quickbooks/full-history-journal-csv/journal-2024.csv",
+            "sha256": "f985dd6505370e96309ba705becb10f56a5b667170e6d387adf1c866fd14beaa"
+        },
+        {
+            "bytes": 829,
+            "path": "quickbooks/full-history-journal-csv/journal-2025.csv",
+            "sha256": "49a92e0279b4e30635cd1e161db2135eab6ebde2f1a322cb2e4629757ea38846"
+        },
+        {
+            "bytes": 587,
+            "path": "quickbooks/full-history-journal-csv/journal-diagnostics.csv",
+            "sha256": "3d4b1bc849948de6612b9de9c3498a4124eb21479d643152d378b0d3a132aac9"
+        },
+        {
+            "bytes": 203,
+            "path": "quickbooks/full-history-journal-csv/journal-locked.csv",
+            "sha256": "91400d676855edd8a14e5b7919d31e7ed82cee2ee276435a4ba6fd15911d4085"
+        },
+        {
+            "bytes": 679,
+            "path": "quickbooks/full-history-journal-csv/journal-overlap.csv",
+            "sha256": "78a384163569c36a2196789932e987d6f50433134393cfae423dfc5a271e0517"
+        }
+    ],
+    "format_version": 1,
+    "oracle": "quickbooks-full-history-journal-csv"
+}

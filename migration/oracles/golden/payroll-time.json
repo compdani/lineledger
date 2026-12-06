@@ -1,0 +1,144 @@
+{
+    "source": "App\\Enums\\PayFrequency and pages::payroll.pay-runs.form computePeriod()",
+    "next_period_end": [
+        {
+            "frequency": "weekly",
+            "period_end": "2025-01-08",
+            "next_period_end": "2025-01-15"
+        },
+        {
+            "frequency": "weekly",
+            "period_end": "2024-12-28",
+            "next_period_end": "2025-01-04"
+        },
+        {
+            "frequency": "biweekly",
+            "period_end": "2025-01-10",
+            "next_period_end": "2025-01-24"
+        },
+        {
+            "frequency": "semi_monthly",
+            "period_end": "2025-01-15",
+            "next_period_end": "2025-01-31"
+        },
+        {
+            "frequency": "semi_monthly",
+            "period_end": "2025-01-31",
+            "next_period_end": "2025-03-15"
+        },
+        {
+            "frequency": "semi_monthly",
+            "period_end": "2025-02-15",
+            "next_period_end": "2025-02-28"
+        },
+        {
+            "frequency": "semi_monthly",
+            "period_end": "2025-02-28",
+            "next_period_end": "2025-03-15"
+        },
+        {
+            "frequency": "monthly",
+            "period_end": "2025-01-31",
+            "next_period_end": "2025-02-28"
+        },
+        {
+            "frequency": "monthly",
+            "period_end": "2024-02-29",
+            "next_period_end": "2024-03-31"
+        },
+        {
+            "frequency": "monthly",
+            "period_end": "2025-12-31",
+            "next_period_end": "2026-01-31"
+        }
+    ],
+    "period_start": [
+        {
+            "frequency": "weekly",
+            "period_end": "2025-01-15",
+            "period_start": "2025-01-09"
+        },
+        {
+            "frequency": "biweekly",
+            "period_end": "2025-01-15",
+            "period_start": "2025-01-02"
+        },
+        {
+            "frequency": "semi_monthly",
+            "period_end": "2025-01-15",
+            "period_start": "2025-01-01"
+        },
+        {
+            "frequency": "semi_monthly",
+            "period_end": "2025-01-31",
+            "period_start": "2025-01-16"
+        },
+        {
+            "frequency": "monthly",
+            "period_end": "2025-02-28",
+            "period_start": "2025-02-01"
+        }
+    ],
+    "next_open_period": [
+        {
+            "frequency": "weekly",
+            "anchor_period_end_date": "2025-01-08",
+            "last_run_period_end": null,
+            "today": "2025-06-04",
+            "default_pay_offset_days": 0,
+            "period_start": "2025-05-29",
+            "period_end": "2025-06-04",
+            "pay_date": "2025-06-04"
+        },
+        {
+            "frequency": "biweekly",
+            "anchor_period_end_date": "2025-01-01",
+            "last_run_period_end": null,
+            "today": "2025-01-01",
+            "default_pay_offset_days": 5,
+            "period_start": "2024-12-19",
+            "period_end": "2025-01-01",
+            "pay_date": "2025-01-06"
+        },
+        {
+            "frequency": "biweekly",
+            "anchor_period_end_date": "2025-01-01",
+            "last_run_period_end": "2025-06-14",
+            "today": "2025-06-15",
+            "default_pay_offset_days": 5,
+            "period_start": "2025-06-15",
+            "period_end": "2025-06-28",
+            "pay_date": "2025-07-03"
+        },
+        {
+            "frequency": "monthly",
+            "anchor_period_end_date": "2025-01-15",
+            "last_run_period_end": null,
+            "today": "2025-06-04",
+            "default_pay_offset_days": 5,
+            "period_start": "2025-06-01",
+            "period_end": "2025-06-30",
+            "pay_date": "2025-07-05"
+        },
+        {
+            "frequency": "semi_monthly",
+            "anchor_period_end_date": "2025-01-15",
+            "last_run_period_end": null,
+            "today": "2025-01-20",
+            "default_pay_offset_days": 0,
+            "period_start": "2025-01-16",
+            "period_end": "2025-01-31",
+            "pay_date": "2025-01-31"
+        },
+        {
+            "frequency": "monthly",
+            "anchor_period_end_date": "2025-01-31",
+            "last_run_period_end": null,
+            "today": "2025-02-01",
+            "default_pay_offset_days": 0,
+            "period_start": "2025-02-01",
+            "period_end": "2025-02-28",
+            "pay_date": "2025-02-28"
+        }
+    ]
+}

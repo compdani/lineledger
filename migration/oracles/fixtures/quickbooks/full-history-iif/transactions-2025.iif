@@ -1,0 +1,16 @@
+!TRNS	TRNSID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!SPL	SPLID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!ENDTRNS
+TRNS	IIF-2001	Invoice	2025-01-25	Trade Receivables	Lakeside Interiors	12600.00	INV-5002	January retainer
+SPL	IIF-2001	Invoice	2025-01-25	Consulting Revenue	Lakeside Interiors	-12000.00	INV-5002	January retainer
+SPL	IIF-2001	Invoice	2025-01-25	GST/HST Payable	Lakeside Interiors	-600.00	INV-5002	January retainer
+ENDTRNS
+TRNS	IIF-2002	Payment	2025-02-20	Coastal Bank	Lakeside Interiors	12600.00		Receipt
+SPL	IIF-2002	Payment	2025-02-20	Trade Receivables	Lakeside Interiors	-12600.00		Receipt
+ENDTRNS
+TRNS	IIF-2003	Cheque	2025-03-20	Payroll Expense	Receiver General	4600.00	CHQ-6003	Payroll
+SPL	IIF-2003	Cheque	2025-03-20	Coastal Bank	Receiver General	-4600.00	CHQ-6003	Payroll
+ENDTRNS
+TRNS	IIF-2004	Journal	2025-06-30	Equipment Rental	Summit Tool Rental	900.00	JE-7002	Equipment rental
+SPL	IIF-2004	Journal	2025-06-30	Coastal Bank	Summit Tool Rental	-900.00	JE-7002	Equipment rental
+ENDTRNS

@@ -1,0 +1,140 @@
+# LineLedger canonical origin and operator boundary (example).
+#
+# Example only: replace the public host, the operator VPN egress ranges, and
+# the upstream before use. This file is validated by
+# internal/ops/caddyfile_test.go with `caddy adapt --validate`.
+#
+# PocketBase listens on loopback only. Caddy terminates TLS for the single
+# canonical origin below. No wildcard site block is defined, and strict SNI
+# checks reject requests whose Host does not match the negotiated name.
+#
+# Validate with:
+#   caddy adapt --config deploy/pocketbase/Caddyfile --adapter caddyfile --validate
+{
+	admin off
+
+	servers {
+		strict_sni_host on
+	}
+}
+
+{$LINELEDGER_PUBLIC_HOST:ledger.example.com} {
+	encode zstd gzip
+
+	@quickbooks-upload path /api/lineledger/companies/*/import-from-quickbooks/uploads /api/lineledger/companies/*/import-from-quickbooks/general-ledger/preview /api/lineledger/companies/*/import-from-quickbooks/general-ledger/commit
+	request_body @quickbooks-upload {
+		max_size 221MB
+	}
+	@other-upload not path /api/lineledger/companies/*/import-from-quickbooks/uploads /api/lineledger/companies/*/import-from-quickbooks/general-ledger/preview /api/lineledger/companies/*/import-from-quickbooks/general-ledger/commit
+	request_body @other-upload {
+		max_size 25MB
+	}
+
+	# Operator-only native surfaces. The native PocketBase SuperuserIPs
+	# allowlist configured by `lineledger ops bootstrap` remains authoritative
+	# for every other superuser-only API route (for example collection
+	# management under /api/collections).
+	@operator {
+		path /_ /_/* /api/settings /api/settings/* /api/logs /api/logs/* /api/backups /api/backups/* /api/crons /api/crons/* /api/sql /api/sql/* /api/collections/_superusers /api/collections/_superusers/*
+	}
+	handle @operator {
+		# Replace with the operator VPN egress ranges. Do not expose these
+		# surfaces to the public internet.
+		@notOperatorNetwork not remote_ip 203.0.113.0/24 2001:db8:ffff::/48
+		respond @notOperatorNetwork 404
+
+		header {
+			# Only add includeSubDomains when every subdomain is HTTPS-only.
+			Strict-Transport-Security "max-age=31536000; includeSubDomains"
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "DENY"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+			# PocketBase's stock CORS policy is wildcard. The browser-facing
+			# application is same-origin; remove cross-origin grants. Native
+			# server-to-server API clients are unaffected by CORS.
+			-Access-Control-Allow-Origin
+			-Access-Control-Allow-Credentials
+			-Access-Control-Allow-Methods
+			-Access-Control-Allow-Headers
+			-Access-Control-Expose-Headers
+			-Access-Control-Max-Age
+			-Server
+		}
+
+		reverse_proxy {$LINELEDGER_UPSTREAM:127.0.0.1:8090} {
+			# Overwrite the header instead of appending to it. PocketBase is
+			# configured to trust exactly this header, so a client must not be
+			# able to choose its own apparent address.
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	handle {
+		header {
+			# Only add includeSubDomains when every subdomain is HTTPS-only.
+			Strict-Transport-Security "max-age=31536000; includeSubDomains"
+			X-Content-Type-Options "nosniff"
+			X-Frame-Options "DENY"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+			# PocketBase's stock CORS policy is wildcard. The browser-facing
+			# application is same-origin; remove cross-origin grants. Native
+			# server-to-server API clients are unaffected by CORS.
+			-Access-Control-Allow-Origin
+			-Access-Control-Allow-Credentials
+			-Access-Control-Allow-Methods
+			-Access-Control-Allow-Headers
+			-Access-Control-Expose-Headers
+			-Access-Control-Max-Age
+
+			# The Go server sets the policy of the SPA shell, because it adds
+			# Cloudflare's origins when Turnstile is configured. Every other
+			# response gets this one ("?" sets it only when absent). Keep
+			# script-src free of 'unsafe-inline' and 'unsafe-eval'. The operator
+			# Dashboard is deliberately outside this policy.
+			?Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+			-Server
+		}
+
+		reverse_proxy {$LINELEDGER_UPSTREAM:127.0.0.1:8090} {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+
+	# Do not write credentials, bearer tokens, cookies, OTP/MFA identifiers, or
+	# file-download tokens to access logs.
+	log {
+		output file {$LINELEDGER_CADDY_LOG:/var/log/caddy/lineledger-access.log} {
+			roll_size 50MiB
+			roll_keep 10
+		}
+		format filter {
+			wrap json
+			fields {
+				request>headers>Authorization delete
+				request>headers>Proxy-Authorization delete
+				request>headers>Cookie delete
+				request>headers>Referer delete
+				request>headers>X-Api-Key delete
+				request>headers>X-Auth-Token delete
+				request>headers>Stripe-Signature delete
+				request>uri query {
+					replace token REDACTED
+					replace otpId REDACTED
+					replace mfaId REDACTED
+					replace password REDACTED
+					replace key REDACTED
+					replace secret REDACTED
+					replace access_token REDACTED
+					replace refresh_token REDACTED
+					replace code REDACTED
+					replace state REDACTED
+					replace error_description REDACTED
+				}
+			}
+		}
+	}
+}

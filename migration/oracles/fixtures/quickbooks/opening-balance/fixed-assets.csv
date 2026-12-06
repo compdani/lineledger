@@ -1,0 +1,2 @@
+asset_no,name,category_name,asset_account_code,accum_depreciation_account_code,depreciation_expense_account_code,acquired_date,in_service_date,cost,salvage_value,useful_life_months,accumulated_depreciation_to_date,serial_number,location,description
+FA-100,Delivery Van,Vehicles,1500,1510,6900,2024-04-01,2024-04-01,28000.00,4000.00,60,7000.00,VIN-ORACLE-100,Main yard,Synthetic delivery van

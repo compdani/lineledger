@@ -1,0 +1,872 @@
+{
+ "documents": [
+  "/documents"
+ ],
+ "documents-attached": [
+  "/documents/attached?page=1&per_page=25"
+ ],
+ "documents-folder": [
+  "/documents/folders/1"
+ ],
+ "inbox": [
+  "/inbox"
+ ],
+ "inbox-item": [
+  "/inbox/1"
+ ],
+ "insights": [
+  "/insights?page=1"
+ ],
+ "staff-home": [
+  "/dashboard",
+  "/insights/today"
+ ],
+ "settings-backup": [
+  "/backups"
+ ],
+ "settings-company": [
+  "/settings"
+ ],
+ "settings-currencies": [
+  "/currencies"
+ ],
+ "settings-invoices": [
+  "/invoice-settings"
+ ],
+ "settings-inventory": [
+  "/settings/inventory",
+  "/settings/inventory?picker=accounts"
+ ],
+ "settings-other-names": [
+  "/other-names"
+ ],
+ "settings-payroll": [
+  "/payroll-settings"
+ ],
+ "settings-lists": [
+  "/features",
+  "/reference-lists/payment-terms"
+ ],
+ "settings-membership-levels": [
+  "/membership-levels",
+  "/membership-levels/options"
+ ],
+ "form-styles": [
+  "/form-styles"
+ ],
+ "combined-income-statement": [],
+ "combined-balance-sheet": [],
+ "combined-cash-flow": [],
+ "combined-trial-balance": [],
+ "combined-income-statement-sections": [],
+ "combined-balance-sheet-sections": [],
+ "combined-cash-flow-sections": [],
+ "customer-statement-page": [
+  "/contacts/1",
+  "/customer-document-settings",
+  "/customers/1/statement?range=all&kind=ar&type=open-invoices"
+ ],
+ "customers": [
+  "/contacts?role=customer&active=true&page=1&per_page=25&sort=name&dir=asc"
+ ],
+ "vendors": [
+  "/contacts?role=vendor&active=true&page=1&per_page=25&sort=name&dir=asc"
+ ],
+ "employees": [
+  "/contacts?role=employee&active=true&page=1&per_page=25&sort=name&dir=asc"
+ ],
+ "contacts": [
+  "/contacts?active=true&page=1&per_page=25&sort=name&dir=asc"
+ ],
+ "opening-balances-": [
+  "/opening-balances"
+ ],
+ "opening-balances-trial-balance": [
+  "/opening-balances/trial-balance"
+ ],
+ "opening-balances-receivables": [
+  "/opening-balances/receivables"
+ ],
+ "opening-balances-payables": [
+  "/opening-balances/payables"
+ ],
+ "opening-balances-cheques": [
+  "/opening-balances/cheques"
+ ],
+ "opening-balances-deposits": [
+  "/opening-balances/deposits"
+ ],
+ "quickbooks-import": [
+  "/import-from-quickbooks/run"
+ ],
+ "banking": [
+  "/cheques",
+  "/deposits",
+  "/form-options/banking/accounts"
+ ],
+ "banking-review": [
+  "/bank-rules/options",
+  "/bank-statement-review",
+  "/bank-statement-review/transfer-pairs",
+  "/form-options/banking/accounts"
+ ],
+ "banking-register": [
+  "/banking/register/accounts",
+  "/cheques",
+  "/deposits"
+ ],
+ "banking-transfers": [
+  "/form-options/transfers/accounts",
+  "/transfers"
+ ],
+ "banking-transfers-create": [
+  "/form-options/transfers/accounts",
+  "/transfers"
+ ],
+ "banking-transfers-show": [
+  "/form-options/transfers/accounts?editing_id=1",
+  "/transfers",
+  "/transfers/1"
+ ],
+ "banking-transfers-edit": [
+  "/form-options/transfers/accounts?editing_id=1",
+  "/transfers",
+  "/transfers/1"
+ ],
+ "cheques": [
+  "/cheques?page=1&per_page=25",
+  "/form-options/cheques/accounts",
+  "/form-options/cheques/classifications",
+  "/form-options/cheques/contacts",
+  "/form-options/cheques/locations",
+  "/form-options/cheques/tax-codes"
+ ],
+ "cheques-create": [
+  "/form-options/cheques/accounts",
+  "/form-options/cheques/classifications",
+  "/form-options/cheques/contacts",
+  "/form-options/cheques/locations",
+  "/form-options/cheques/tax-codes"
+ ],
+ "cheques-show": [
+  "/attachments?document_type=cheque&document_id=1",
+  "/cheques/1",
+  "/form-options/cheques/accounts?editing_id=1",
+  "/form-options/cheques/classifications?editing_id=1",
+  "/form-options/cheques/contacts?editing_id=1",
+  "/form-options/cheques/locations?editing_id=1",
+  "/form-options/cheques/tax-codes?editing_id=1"
+ ],
+ "cheques-edit": [
+  "/attachments?document_type=cheque&document_id=1",
+  "/cheques/1",
+  "/form-options/cheques/accounts?editing_id=1",
+  "/form-options/cheques/classifications?editing_id=1",
+  "/form-options/cheques/contacts?editing_id=1",
+  "/form-options/cheques/locations?editing_id=1",
+  "/form-options/cheques/tax-codes?editing_id=1"
+ ],
+ "deposits": [
+  "/deposits?page=1&per_page=25",
+  "/form-options/deposits/accounts",
+  "/form-options/deposits/classifications",
+  "/form-options/deposits/contacts",
+  "/form-options/deposits/locations"
+ ],
+ "deposits-create": [
+  "/deposits/undeposited-receipts",
+  "/form-options/deposits/accounts",
+  "/form-options/deposits/classifications",
+  "/form-options/deposits/contacts",
+  "/form-options/deposits/locations"
+ ],
+ "deposits-show": [
+  "/attachments?document_type=deposit&document_id=1",
+  "/deposits/1",
+  "/form-options/deposits/accounts?editing_id=1",
+  "/form-options/deposits/classifications?editing_id=1",
+  "/form-options/deposits/contacts?editing_id=1",
+  "/form-options/deposits/locations?editing_id=1"
+ ],
+ "deposits-edit": [
+  "/deposits/1",
+  "/form-options/deposits/accounts?editing_id=1",
+  "/form-options/deposits/classifications?editing_id=1",
+  "/form-options/deposits/contacts?editing_id=1",
+  "/form-options/deposits/locations?editing_id=1"
+ ],
+ "banking-reconcile": [
+  "/bank-reconciliations"
+ ],
+ "banking-reconciliation-show": [
+  "/bank-reconciliations/1"
+ ],
+ "banking-rules": [
+  "/bank-rules",
+  "/bank-rules/options"
+ ],
+ "banking-statement-imports": [
+  "/bank-rules/options"
+ ],
+ "banking-statement-import": [
+  "/bank-rules/options"
+ ],
+ "inventory": [
+  "/form-options/inventory/accounts",
+  "/item-categories?limit=100",
+  "/items?limit=100",
+  "/items?page=1",
+  "/reports/inventory-valuation?as_of=2026-05-04",
+  "/stock-adjustments?page=1"
+ ],
+ "inventory-adjustments": [
+  "/form-options/inventory/accounts",
+  "/item-categories?limit=100",
+  "/items?limit=100",
+  "/items?page=1",
+  "/reports/inventory-valuation?as_of=2026-05-04",
+  "/stock-adjustments?page=1"
+ ],
+ "inventory-item-history": [
+  "/inventory/items/1/history?page=1",
+  "/items/1"
+ ],
+ "accounting-accounts": [
+  "/accounts",
+  "/form-options/chart-of-accounts/tax-codes"
+ ],
+ "accounting-journals": [
+  "/accounts?inactive=1",
+  "/form-options/journal/classifications",
+  "/form-options/journal/contacts",
+  "/form-options/journal/funds",
+  "/form-options/journal/locations",
+  "/form-options/journal/tax-codes",
+  "/journal-entries?page=1&per_page=25",
+  "/journal-entry-templates"
+ ],
+ "journal-entry-templates": [
+  "/journal-entry-templates"
+ ],
+ "journal-entry-templates-create": [
+  "/accounts?inactive=1",
+  "/form-options/journal/classifications",
+  "/form-options/journal/funds",
+  "/form-options/journal/locations"
+ ],
+ "journal-entry-templates-edit": [
+  "/accounts?inactive=1",
+  "/form-options/journal/classifications",
+  "/form-options/journal/funds",
+  "/form-options/journal/locations",
+  "/journal-entry-templates/1"
+ ],
+ "recurring-journal": [
+  "/recurring-journal-entries"
+ ],
+ "recurring-journal-create": [
+  "/accounts?inactive=1",
+  "/form-options/journal/classifications",
+  "/form-options/journal/contacts",
+  "/form-options/journal/funds",
+  "/form-options/journal/locations",
+  "/journal-entry-templates"
+ ],
+ "recurring-journal-edit": [
+  "/accounts?inactive=1",
+  "/form-options/journal/classifications",
+  "/form-options/journal/contacts",
+  "/form-options/journal/funds",
+  "/form-options/journal/locations",
+  "/journal-entry-templates",
+  "/recurring-journal-entries/1"
+ ],
+ "recurring-journal-show": [
+  "/accounts?inactive=1",
+  "/form-options/journal/contacts",
+  "/recurring-journal-entries/1",
+  "/recurring-journal-entries/1/generated"
+ ],
+ "recurring": [
+  "/recurring-documents?page=1"
+ ],
+ "recurring-create": [
+  "/recurring-documents/options?kind=invoice"
+ ],
+ "recurring-edit": [
+  "/recurring-documents/invoice/1"
+ ],
+ "recurring-show": [
+  "/recurring-documents/invoice/1",
+  "/recurring-documents/invoice/1/generated",
+  "/recurring-documents/options?kind=invoice&editing_id=1"
+ ],
+ "accounting-assets": [
+  "/accounts?inactive=1",
+  "/asset-categories",
+  "/assets/depreciation-drafts",
+  "/assets?sort=asset_no&dir=asc&page=1&per_page=25"
+ ],
+ "accounting-assets-create": [
+  "/accounts?inactive=1",
+  "/asset-categories",
+  "/assets/depreciation-drafts",
+  "/assets?sort=asset_no&dir=asc&page=1&per_page=25"
+ ],
+ "accounting-assets-show": [
+  "/accounts?inactive=1",
+  "/asset-categories",
+  "/assets/1",
+  "/assets/depreciation-drafts",
+  "/assets?sort=asset_no&dir=asc&page=1&per_page=25",
+  "/attachments?document_type=asset&document_id=1"
+ ],
+ "accounting-assets-edit": [
+  "/accounts?inactive=1",
+  "/asset-categories",
+  "/assets/1",
+  "/assets/depreciation-drafts",
+  "/assets?sort=asset_no&dir=asc&page=1&per_page=25"
+ ],
+ "payroll": [
+  "/payroll/overview"
+ ],
+ "payroll-employees": [
+  "/form-options/payroll-employees/contacts",
+  "/payroll/profiles"
+ ],
+ "payroll-employee-setup": [
+  "/form-options/payroll-employees/contacts",
+  "/payroll/profile-options",
+  "/payroll/profiles/1",
+  "/payroll/profiles/1/recurring-items"
+ ],
+ "payroll-schedules": [
+  "/payroll/schedules"
+ ],
+ "time-entries": [
+  "/payroll/time-entries",
+  "/payroll/time-entry-options",
+  "/payroll/time-entry-pay-codes"
+ ],
+ "time-off-policies": [
+  "/payroll/time-off-policies"
+ ],
+ "time-off-requests": [
+  "/payroll/time-entry-options",
+  "/payroll/time-off-policies",
+  "/payroll/time-off-requests"
+ ],
+ "payroll-staff-calendar": [
+  "/payroll/time-entry-options",
+  "/payroll/time-off-policies",
+  "/payroll/time-off-requests?status=approved%2Cpending%2Cmanager_approved&from=2026-04-26&to=2026-06-06"
+ ],
+ "pay-runs": [
+  "/form-options/pay-runs/contacts",
+  "/payroll/cheques",
+  "/payroll/pay-runs?page=1&per_page=25"
+ ],
+ "pay-runs-create": [
+  "/form-options/pay-runs/accounts",
+  "/form-options/pay-runs/contacts",
+  "/payroll/pay-run-earning-types",
+  "/payroll/profiles",
+  "/payroll/schedules"
+ ],
+ "pay-runs-show": [
+  "/form-options/pay-runs/accounts?editing_id=1",
+  "/form-options/pay-runs/contacts?editing_id=1",
+  "/payroll/cheques",
+  "/payroll/pay-runs/1"
+ ],
+ "pay-runs-edit": [
+  "/form-options/pay-runs/accounts?editing_id=1",
+  "/form-options/pay-runs/contacts?editing_id=1",
+  "/payroll/pay-run-earning-types",
+  "/payroll/pay-runs/1",
+  "/payroll/schedules"
+ ],
+ "tax-returns": [
+  "/tax-agencies",
+  "/tax-codes",
+  "/tax-returns/options",
+  "/tax-returns?page=1&per_page=25"
+ ],
+ "tax-returns-create": [
+  "/tax-returns/options"
+ ],
+ "tax-returns-show": [
+  "/tax-returns/1",
+  "/tax-returns/options"
+ ],
+ "tax-returns-edit": [
+  "/tax-returns/1",
+  "/tax-returns/options"
+ ],
+ "tax-returns-payment-create": [
+  "/tax-returns/1",
+  "/tax-returns/options"
+ ],
+ "tax-returns-payment-show": [
+  "/tax-returns/1",
+  "/tax-returns/1/payments/1",
+  "/tax-returns/options"
+ ],
+ "reminders": [
+  "/reminders?show_opted_out=false"
+ ],
+ "sales-invoices": [
+  "/invoices?page=1&per_page=25"
+ ],
+ "sales-invoices-create": [
+  "/customer-document-settings",
+  "/invoices/options"
+ ],
+ "sales-invoices-show": [
+  "/attachments?document_type=invoice&document_id=1",
+  "/customer-document-settings",
+  "/invoices/1",
+  "/invoices/options"
+ ],
+ "sales-invoices-edit": [
+  "/customer-document-settings",
+  "/invoices/1",
+  "/invoices/options"
+ ],
+ "receipts": [
+  "/customer-receipts?page=1&per_page=25"
+ ],
+ "receipts-create": [
+  "/customer-receipts/options",
+  "/invoices?status=partial",
+  "/invoices?status=posted"
+ ],
+ "receipts-show": [
+  "/customer-receipts/1",
+  "/customer-receipts/options"
+ ],
+ "receipts-edit": [
+  "/customer-receipts/1",
+  "/customer-receipts/options",
+  "/invoices?status=partial",
+  "/invoices?status=posted"
+ ],
+ "sales-receipts": [
+  "/sales-receipts?page=1&per_page=25"
+ ],
+ "sales-receipts-create": [
+  "/sales-receipts/options"
+ ],
+ "sales-receipts-show": [
+  "/attachments?document_type=sales_receipt&document_id=1",
+  "/sales-receipts/1"
+ ],
+ "sales-receipts-edit": [
+  "/sales-receipts/1",
+  "/sales-receipts/options"
+ ],
+ "sales-orders": [
+  "/form-options/sales-orders/accounts",
+  "/form-options/sales-orders/classifications",
+  "/form-options/sales-orders/contacts",
+  "/form-options/sales-orders/items",
+  "/form-options/sales-orders/locations",
+  "/form-options/sales-orders/payment-terms",
+  "/form-options/sales-orders/tax-codes",
+  "/sales-orders?page=1&per_page=25"
+ ],
+ "sales-orders-create": [
+  "/form-options/sales-orders/accounts",
+  "/form-options/sales-orders/classifications",
+  "/form-options/sales-orders/contacts",
+  "/form-options/sales-orders/items",
+  "/form-options/sales-orders/locations",
+  "/form-options/sales-orders/payment-terms",
+  "/form-options/sales-orders/tax-codes"
+ ],
+ "sales-orders-show": [
+  "/form-options/sales-orders/accounts?editing_id=1",
+  "/form-options/sales-orders/classifications?editing_id=1",
+  "/form-options/sales-orders/contacts?editing_id=1",
+  "/form-options/sales-orders/items?editing_id=1",
+  "/form-options/sales-orders/locations?editing_id=1",
+  "/form-options/sales-orders/payment-terms?editing_id=1",
+  "/form-options/sales-orders/tax-codes?editing_id=1",
+  "/sales-orders/1"
+ ],
+ "sales-orders-edit": [
+  "/form-options/sales-orders/accounts?editing_id=1",
+  "/form-options/sales-orders/classifications?editing_id=1",
+  "/form-options/sales-orders/contacts?editing_id=1",
+  "/form-options/sales-orders/items?editing_id=1",
+  "/form-options/sales-orders/locations?editing_id=1",
+  "/form-options/sales-orders/payment-terms?editing_id=1",
+  "/form-options/sales-orders/tax-codes?editing_id=1",
+  "/sales-orders/1"
+ ],
+ "credit-memos": [
+  "/credit-memos?page=1&per_page=25"
+ ],
+ "credit-memos-create": [
+  "/credit-memos/options",
+  "/customer-document-settings"
+ ],
+ "credit-memos-show": [
+  "/attachments?document_type=credit_memo&document_id=1",
+  "/credit-memos/1",
+  "/credit-memos/options",
+  "/customer-document-settings"
+ ],
+ "credit-memos-edit": [
+  "/credit-memos/1",
+  "/credit-memos/options",
+  "/customer-document-settings"
+ ],
+ "donations": [
+  "/donations/options",
+  "/donations?page=1"
+ ],
+ "donations-create": [
+  "/donations/options"
+ ],
+ "donations-show": [
+  "/donations/1",
+  "/donations/options"
+ ],
+ "donations-edit": [
+  "/donations/1",
+  "/donations/options"
+ ],
+ "grants": [
+  "/grants/options",
+  "/grants?page=1"
+ ],
+ "grants-create": [
+  "/grants/options"
+ ],
+ "grants-show": [
+  "/grants/1",
+  "/grants/options"
+ ],
+ "grants-edit": [
+  "/grants/1",
+  "/grants/options"
+ ],
+ "members": [
+  "/membership-members/options",
+  "/membership-members?page=1"
+ ],
+ "members-create": [
+  "/membership-members/options"
+ ],
+ "members-show": [
+  "/membership-members/1",
+  "/membership-members/options"
+ ],
+ "members-edit": [
+  "/membership-members/1",
+  "/membership-members/options"
+ ],
+ "estimates": [
+  "/estimates?page=1&per_page=25",
+  "/form-options/estimates/accounts",
+  "/form-options/estimates/classifications",
+  "/form-options/estimates/contacts",
+  "/form-options/estimates/items",
+  "/form-options/estimates/locations",
+  "/form-options/estimates/payment-terms",
+  "/form-options/estimates/tax-codes"
+ ],
+ "estimates-create": [
+  "/form-options/estimates/accounts",
+  "/form-options/estimates/classifications",
+  "/form-options/estimates/contacts",
+  "/form-options/estimates/items",
+  "/form-options/estimates/locations",
+  "/form-options/estimates/payment-terms",
+  "/form-options/estimates/tax-codes"
+ ],
+ "estimates-show": [
+  "/attachments?document_type=estimate&document_id=1",
+  "/estimates/1",
+  "/form-options/estimates/accounts?editing_id=1",
+  "/form-options/estimates/classifications?editing_id=1",
+  "/form-options/estimates/contacts?editing_id=1",
+  "/form-options/estimates/items?editing_id=1",
+  "/form-options/estimates/locations?editing_id=1",
+  "/form-options/estimates/payment-terms?editing_id=1",
+  "/form-options/estimates/tax-codes?editing_id=1"
+ ],
+ "estimates-edit": [
+  "/estimates/1",
+  "/form-options/estimates/accounts?editing_id=1",
+  "/form-options/estimates/classifications?editing_id=1",
+  "/form-options/estimates/contacts?editing_id=1",
+  "/form-options/estimates/items?editing_id=1",
+  "/form-options/estimates/locations?editing_id=1",
+  "/form-options/estimates/payment-terms?editing_id=1",
+  "/form-options/estimates/tax-codes?editing_id=1"
+ ],
+ "purchases-bills": [
+  "/bills/options",
+  "/bills/options?picker=accounts",
+  "/bills/options?picker=classifications",
+  "/bills/options?picker=contacts",
+  "/bills/options?picker=items",
+  "/bills/options?picker=locations",
+  "/bills/options?picker=payment-terms",
+  "/bills/options?picker=tax-codes",
+  "/bills?page=1&per_page=25"
+ ],
+ "purchases-bills-show": [
+  "/attachments?document_type=bill&document_id=1",
+  "/bills/1",
+  "/bills/options",
+  "/bills/options?picker=accounts&editing_id=1",
+  "/bills/options?picker=classifications&editing_id=1",
+  "/bills/options?picker=contacts&editing_id=1",
+  "/bills/options?picker=items&editing_id=1",
+  "/bills/options?picker=locations&editing_id=1",
+  "/bills/options?picker=payment-terms&editing_id=1",
+  "/bills/options?picker=tax-codes&editing_id=1"
+ ],
+ "purchases-bills-create": [
+  "/bills/options",
+  "/bills/options?picker=accounts",
+  "/bills/options?picker=classifications",
+  "/bills/options?picker=contacts",
+  "/bills/options?picker=items",
+  "/bills/options?picker=locations",
+  "/bills/options?picker=payment-terms",
+  "/bills/options?picker=tax-codes"
+ ],
+ "purchases-bills-edit": [
+  "/bills/1",
+  "/bills/options",
+  "/bills/options?picker=accounts&editing_id=1",
+  "/bills/options?picker=contacts&editing_id=1"
+ ],
+ "purchases-bill-payments": [
+  "/bill-payments?page=1&per_page=25"
+ ],
+ "purchases-bill-payments-create": [
+  "/bill-payments/options?role=vendor"
+ ],
+ "purchases-bill-payments-batch": [
+  "/bill-payments/options?role=vendor"
+ ],
+ "purchases-bill-payments-show": [
+  "/bill-payments/options?role=vendor"
+ ],
+ "purchases-bill-payments-edit": [
+  "/bill-payments/options?role=vendor"
+ ],
+ "purchase-orders": [
+  "/form-options/purchase-orders/accounts",
+  "/form-options/purchase-orders/classifications",
+  "/form-options/purchase-orders/contacts",
+  "/form-options/purchase-orders/items",
+  "/form-options/purchase-orders/locations",
+  "/form-options/purchase-orders/payment-terms",
+  "/form-options/purchase-orders/tax-codes",
+  "/purchase-orders?page=1&per_page=25"
+ ],
+ "purchase-orders-create": [
+  "/form-options/purchase-orders/accounts",
+  "/form-options/purchase-orders/classifications",
+  "/form-options/purchase-orders/contacts",
+  "/form-options/purchase-orders/items",
+  "/form-options/purchase-orders/locations",
+  "/form-options/purchase-orders/payment-terms",
+  "/form-options/purchase-orders/tax-codes",
+  "/purchase-orders?page=1&per_page=25"
+ ],
+ "purchase-orders-show": [
+  "/attachments?document_type=purchase_order&document_id=1",
+  "/form-options/purchase-orders/accounts?editing_id=1",
+  "/form-options/purchase-orders/classifications?editing_id=1",
+  "/form-options/purchase-orders/contacts?editing_id=1",
+  "/form-options/purchase-orders/items?editing_id=1",
+  "/form-options/purchase-orders/locations?editing_id=1",
+  "/form-options/purchase-orders/payment-terms?editing_id=1",
+  "/form-options/purchase-orders/tax-codes?editing_id=1",
+  "/purchase-orders/1",
+  "/purchase-orders?page=1&per_page=25"
+ ],
+ "purchase-orders-edit": [
+  "/form-options/purchase-orders/accounts?editing_id=1",
+  "/form-options/purchase-orders/classifications?editing_id=1",
+  "/form-options/purchase-orders/contacts?editing_id=1",
+  "/form-options/purchase-orders/items?editing_id=1",
+  "/form-options/purchase-orders/locations?editing_id=1",
+  "/form-options/purchase-orders/payment-terms?editing_id=1",
+  "/form-options/purchase-orders/tax-codes?editing_id=1",
+  "/purchase-orders/1",
+  "/purchase-orders?page=1&per_page=25"
+ ],
+ "reimbursements": [
+  "/reimbursements?page=1&per_page=25"
+ ],
+ "reimbursements-create": [
+  "/reimbursements/options"
+ ],
+ "reimbursements-show": [
+  "/attachments?document_type=bill&document_id=1",
+  "/reimbursements/1",
+  "/reimbursements/options"
+ ],
+ "reimbursements-edit": [
+  "/reimbursements/1",
+  "/reimbursements/options"
+ ],
+ "vendor-credits": [
+  "/form-options/vendor-credits/accounts",
+  "/form-options/vendor-credits/classifications",
+  "/form-options/vendor-credits/contacts",
+  "/form-options/vendor-credits/items",
+  "/form-options/vendor-credits/locations",
+  "/form-options/vendor-credits/tax-codes",
+  "/vendor-credits?page=1&per_page=25"
+ ],
+ "vendor-credits-create": [
+  "/form-options/vendor-credits/accounts",
+  "/form-options/vendor-credits/classifications",
+  "/form-options/vendor-credits/contacts",
+  "/form-options/vendor-credits/items",
+  "/form-options/vendor-credits/locations",
+  "/form-options/vendor-credits/tax-codes",
+  "/vendor-credits?page=1&per_page=25"
+ ],
+ "vendor-credits-show": [
+  "/attachments?document_type=vendor_credit&document_id=1",
+  "/form-options/vendor-credits/accounts?editing_id=1",
+  "/form-options/vendor-credits/classifications?editing_id=1",
+  "/form-options/vendor-credits/contacts?editing_id=1",
+  "/form-options/vendor-credits/items?editing_id=1",
+  "/form-options/vendor-credits/locations?editing_id=1",
+  "/form-options/vendor-credits/tax-codes?editing_id=1",
+  "/vendor-credits/1",
+  "/vendor-credits?page=1&per_page=25"
+ ],
+ "vendor-credits-edit": [
+  "/form-options/vendor-credits/accounts?editing_id=1",
+  "/form-options/vendor-credits/classifications?editing_id=1",
+  "/form-options/vendor-credits/contacts?editing_id=1",
+  "/form-options/vendor-credits/items?editing_id=1",
+  "/form-options/vendor-credits/locations?editing_id=1",
+  "/form-options/vendor-credits/tax-codes?editing_id=1",
+  "/vendor-credits/1",
+  "/vendor-credits?page=1&per_page=25"
+ ],
+ "invoice-templates": [
+  "/invoice-templates",
+  "/invoices/options"
+ ],
+ "invoice-templates-create": [
+  "/invoices/options"
+ ],
+ "invoice-templates-edit": [
+  "/invoice-templates/1",
+  "/invoices/options"
+ ],
+ "expenses-create": [
+  "/expenses/options",
+  "/expenses/options?picker=classifications",
+  "/expenses/options?picker=locations"
+ ],
+ "expenses-edit": [
+  "/expenses/1",
+  "/expenses/options?expense_id=1",
+  "/expenses/options?picker=classifications",
+  "/expenses/options?picker=locations"
+ ],
+ "expenses-show": [
+  "/expenses/1",
+  "/expenses/options?expense_id=1",
+  "/expenses/options?picker=classifications",
+  "/expenses/options?picker=locations"
+ ],
+ "expenses": [
+  "/expenses/options",
+  "/expenses/options?picker=classifications",
+  "/expenses/options?picker=locations",
+  "/expenses?page=1&per_page=25"
+ ],
+ "budgets": [
+  "/budgets",
+  "/budgets/options",
+  "/budgets/options?picker=accounts",
+  "/budgets/options?picker=classifications",
+  "/budgets/options?picker=locations"
+ ],
+ "budgets-create": [
+  "/budgets",
+  "/budgets/options",
+  "/budgets/options?picker=accounts",
+  "/budgets/options?picker=classifications",
+  "/budgets/options?picker=locations"
+ ],
+ "budgets-edit": [
+  "/budgets",
+  "/budgets/1",
+  "/budgets/options",
+  "/budgets/options?picker=accounts",
+  "/budgets/options?picker=classifications",
+  "/budgets/options?picker=locations"
+ ],
+ "reports": [
+  "/reports",
+  "/reports/favorites"
+ ],
+ "reports-memorized": [
+  "/reports",
+  "/reports/email-schedules",
+  "/reports/favorites",
+  "/reports/memorized",
+  "/reports/memorized-groups"
+ ],
+ "reports-management": [
+  "/reports",
+  "/reports/management"
+ ],
+ "report-sections-income": [
+  "/reports/income-statement/sections",
+  "/reports/income-statement/sections?picker=accounts"
+ ],
+ "report-sections-balance": [
+  "/reports/balance-sheet/sections",
+  "/reports/balance-sheet/sections?picker=accounts"
+ ],
+ "report-sections-cash": [
+  "/reports/cash-flow/sections",
+  "/reports/cash-flow/sections?picker=accounts"
+ ],
+ "reports-aging": [
+  "/reports/aging?kind=receivable&as_of=2026-05-04"
+ ],
+ "reports-statements": [
+  "/reports/profit-and-loss?from=2026-01-01&to=2026-05-04"
+ ],
+ "reports-trial-balance": [
+  "/reports/view/reports.trial-balance/definition"
+ ],
+ "report-print": [
+  "/reports/print/1"
+ ],
+ "report-sales-rep-detail": [
+  "/reports/view/reports.sales-by-rep-detail/definition"
+ ],
+ "report-contact-statement": [
+  "/reports/view/reports.contact-statement/definition"
+ ],
+ "report-stock-history": [
+  "/reports/view/reports.inventory-movement/definition"
+ ],
+ "report-payroll-register": [
+  "/reports/view/payroll.reports.register/definition"
+ ],
+ "report-viewer": [
+  "/reports/view/reports.1/definition"
+ ]
+}

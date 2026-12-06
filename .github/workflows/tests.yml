@@ -20,6 +20,10 @@ jobs:
     strategy:
       matrix:
         php-version: ['8.5']
+    # The Laravel app lives in old/ and stays runnable as the parity reference.
+    defaults:
+      run:
+        working-directory: old
 
     steps:
       - name: Checkout code
@@ -51,6 +55,29 @@ jobs:
 
       - name: Generate Application Key
         run: php artisan key:generate
+
+      - name: Check migration route parity and schema contract
+        env:
+          APP_ENV: testing
+        run: |
+          python3 -m venv "$RUNNER_TEMP/parity-venv"
+          "$RUNNER_TEMP/parity-venv/bin/python" -m pip install --disable-pip-version-check 'pyyaml==6.0.2'
+          php artisan route:list --json > "$RUNNER_TEMP/lineledger-routes.json"
+          "$RUNNER_TEMP/parity-venv/bin/python" ../migration/check_parity_manifest.py --root .. --runtime-routes "$RUNNER_TEMP/lineledger-routes.json"
+          php ../migration/oracles/bin/schema-catalog.php > "$RUNNER_TEMP/lineledger-schema.json"
+          "$RUNNER_TEMP/parity-venv/bin/python" ../migration/check_schema_map.py --catalog "$RUNNER_TEMP/lineledger-schema.json"
+
+      - name: Report parity manifest status counts
+        run: |
+          "$RUNNER_TEMP/parity-venv/bin/python" ../migration/check_parity_manifest.py --root .. \
+            --manifest migration/parity-manifest.yaml \
+            | tee "$RUNNER_TEMP/parity-summary.txt"
+          {
+            echo '### Parity manifest status counts'
+            echo '```'
+            grep -E '^(Rows:|Coverage:)' "$RUNNER_TEMP/parity-summary.txt" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build Assets
         run: npm run build

@@ -1,0 +1,2 @@
+customer_display_name,invoice_no,invoice_date,due_date,balance_remaining,memo
+"Acme Construction Ltd.",INV-1042,2026-06-15,2026-07-15,1250.00,"Carried over from QuickBooks"

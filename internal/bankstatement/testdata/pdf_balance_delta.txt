@@ -1,0 +1,8 @@
+For the period ending March 31, 2026
+                                                       Amounts debited     Amounts credited
+Date     Description                       from your account ($)  to your account ($)   Balance ($)
+Feb 28   Opening balance                                                                1,000.00
+Mar 09   INTERAC e-Transfer Sent, 140610 21.25      446.25                              553.75
+Mar 20   Payroll Deposit                                          2,000.00              2,553.75
+Mar 31   Plan Fee                                       6.00                            2,547.75
+Mar 31   Closing totals                             452.25        2,000.00

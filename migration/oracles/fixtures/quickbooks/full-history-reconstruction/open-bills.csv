@@ -1,0 +1,3 @@
+vendor_display_name,bill_no,vendor_reference,bill_date,due_date,balance_remaining,memo
+Copperline Fabrication,BILL-OPEN-601,PO-601,2025-11-05,2025-12-05,640.00,Synthetic opening bill
+Summit Paper Co.,BILL-OPEN-602,PO-602,2025-12-10,2026-01-10,260.00,Synthetic opening bill

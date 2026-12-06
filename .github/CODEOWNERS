@@ -7,23 +7,24 @@
 # CI/CD: a malicious workflow edit can exfiltrate secrets or poison the published image.
 /.github/                               @tyrelb
 /.github/workflows/                     @tyrelb
-/Dockerfile                             @tyrelb
+/old/Dockerfile                             @tyrelb
 /.dockerignore                          @tyrelb
-/docker/                                @tyrelb
+/old/.dockerignore                      @tyrelb
+/old/docker/                                @tyrelb
 
 # Request boundary, auth, and multi-tenant isolation.
-/bootstrap/app.php                      @tyrelb
-/app/Http/Middleware/                   @tyrelb
-/app/Scopes/                            @tyrelb
-/app/Concerns/BelongsToCompany.php      @tyrelb
-/app/Concerns/HasCompanies.php          @tyrelb
-/app/Policies/                          @tyrelb
+/old/bootstrap/app.php                      @tyrelb
+/old/app/Http/Middleware/                   @tyrelb
+/old/app/Scopes/                            @tyrelb
+/old/app/Concerns/BelongsToCompany.php      @tyrelb
+/old/app/Concerns/HasCompanies.php          @tyrelb
+/old/app/Policies/                          @tyrelb
 
 # Posting pipeline, audit chain, and security services.
-/app/Services/Posting/                  @tyrelb
-/app/Services/Audit/                    @tyrelb
-/app/Services/Security/                 @tyrelb
+/old/app/Services/Posting/                  @tyrelb
+/old/app/Services/Audit/                    @tyrelb
+/old/app/Services/Security/                 @tyrelb
 
 # Webhook receivers (unauthenticated inbound surface).
-/app/Http/Controllers/Stripe/           @tyrelb
-/app/Http/Controllers/Inbound/          @tyrelb
+/old/app/Http/Controllers/Stripe/           @tyrelb
+/old/app/Http/Controllers/Inbound/          @tyrelb

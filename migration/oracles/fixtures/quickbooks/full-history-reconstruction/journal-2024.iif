@@ -1,0 +1,44 @@
+!TRNS	TRNSID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!SPL	SPLID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!ENDTRNS
+TRNS	4001	Invoice	2024-01-10	7003 · Trade Receivables	Cedar Ridge Studio	1000.00	INV-2401	January consulting
+SPL	4001			7010 · Consulting Revenue	Cedar Ridge Studio	-900.00		January consulting
+SPL	4001			7005 · GST/HST Payable	Cedar Ridge Studio	-100.00		January consulting
+ENDTRNS
+TRNS	4002	Invoice	2024-01-15	7003 · Trade Receivables	Cedar Ridge Studio	500.00	INV-2402	January product sale
+SPL	4002			7011 · Product Revenue	Cedar Ridge Studio	-500.00		January product sale
+ENDTRNS
+TRNS	4003	Payment	2024-02-01	7002 · Undeposited Funds	Cedar Ridge Studio	700.00	PMT-8801	Receipt into undeposited funds
+SPL	4003			7003 · Trade Receivables	Cedar Ridge Studio	-700.00		Receipt into undeposited funds
+ENDTRNS
+TRNS	4004	Invoice	2024-02-10	7003 · Trade Receivables	Lantern Bay Co-op	800.00	INV-2403	February consulting
+SPL	4004			7010 · Consulting Revenue	Lantern Bay Co-op	-800.00		February consulting
+ENDTRNS
+TRNS	4005	Payment	2024-03-01	7002 · Undeposited Funds	Lantern Bay Co-op	500.00	PMT-8802	Receipt into undeposited funds
+SPL	4005			7003 · Trade Receivables	Lantern Bay Co-op	-500.00		Receipt into undeposited funds
+ENDTRNS
+TRNS	4006	Deposit	2024-03-15	7001 · Operating Bank	Cedar Ridge Studio	1200.00	DEP-2401	Customer receipts deposited
+SPL	4006			7002 · Undeposited Funds	Cedar Ridge Studio	-700.00		Customer receipts deposited
+SPL	4006			7002 · Undeposited Funds	Lantern Bay Co-op	-500.00		Customer receipts deposited
+ENDTRNS
+TRNS	4007	Bill	2024-03-05	7021 · Office Expense	Summit Paper Co.	300.00	BILL-2401	Paper order
+SPL	4007			7004 · Trade Payables	Summit Paper Co.	-300.00		Paper order
+ENDTRNS
+TRNS	4008	Bill	2024-03-20	7021 · Office Expense	Summit Paper Co.	200.00	BILL-2402	Office supplies
+SPL	4008			7004 · Trade Payables	Summit Paper Co.	-200.00		Office supplies
+ENDTRNS
+TRNS	4009	Bill Pmt -Check	2024-04-01	7004 · Trade Payables	Summit Paper Co.	400.00	4401	April payment
+SPL	4009			7001 · Operating Bank	Summit Paper Co.	-400.00		April payment
+ENDTRNS
+TRNS	4010	Bill	2024-04-10	7022 · Equipment Rental	Quarry Lane Freight	600.00	BILL-2403	Equipment delivery
+SPL	4010			7004 · Trade Payables	Quarry Lane Freight	-600.00		Equipment delivery
+ENDTRNS
+TRNS	4011	Bill Pmt -Check	2024-05-01	7004 · Trade Payables	Quarry Lane Freight	200.00	4402	Partial payment
+SPL	4011			7001 · Operating Bank	Quarry Lane Freight	-200.00		Partial payment
+ENDTRNS
+TRNS	4012	Cheque	2024-05-15	7020 · Subcontract Expense	Receiver General	125.83	9001	Payroll remittance
+SPL	4012			7001 · Operating Bank	Receiver General	-125.83		Payroll remittance
+ENDTRNS
+TRNS	4013	Credit Memo	2024-06-01	7010 · Consulting Revenue	Cedar Ridge Studio	100.00	CM-2401	Service credit
+SPL	4013			7003 · Trade Receivables	Cedar Ridge Studio	-100.00		Service credit
+ENDTRNS

@@ -60,8 +60,10 @@ hello@lineledger.ca.
 LineLedger is self-hosted software; there is no official hosted service.
 
 **Supported versions:** security fixes are issued for the **latest release** only.
-The current release is listed in [CHANGELOG.md](CHANGELOG.md); if you're self-hosting
+The current upstream Laravel release is listed in [CHANGELOG.md](old/CHANGELOG.md); if you're self-hosting
 an older version, upgrade before reporting a bug that may already be fixed.
+Juniper Tally on PocketBase is a migration candidate. Identify the commit and
+runtime in a private report so the applicable code can be found.
 
 **Out of scope:**
 

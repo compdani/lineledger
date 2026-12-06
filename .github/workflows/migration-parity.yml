@@ -1,0 +1,177 @@
+name: migration-parity
+
+on:
+  push:
+    branches:
+      - main
+      - next
+    paths:
+      - '.github/workflows/migration-parity.yml'
+      - 'migration/**'
+      - 'internal/**'
+      - 'cmd/**'
+      - 'migrations/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'web/**'
+      - 'api/**'
+      - 'old/tests/**'
+      - 'docs/pocketbase-migration-plan.md'
+      - 'docs/laravel-php-functionality-inventory.md'
+      - 'old/routes/web.php'
+      - 'old/routes/settings.php'
+      - 'old/routes/admin.php'
+      - 'old/routes/docs.php'
+      - 'old/routes/api.php'
+      - 'old/routes/ai.php'
+      - 'old/routes/console.php'
+      - 'old/app/Mcp/**'
+      - 'old/app/Console/Commands/**'
+      - 'old/app/Jobs/**'
+      - 'old/app/Models/**'
+      - 'old/database/migrations/**'
+      - 'old/resources/api/openapi.yaml'
+  pull_request:
+    branches:
+      - main
+      - next
+    paths:
+      - '.github/workflows/migration-parity.yml'
+      - 'migration/**'
+      - 'internal/**'
+      - 'cmd/**'
+      - 'migrations/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'web/**'
+      - 'api/**'
+      - 'old/tests/**'
+      - 'docs/pocketbase-migration-plan.md'
+      - 'docs/laravel-php-functionality-inventory.md'
+      - 'old/routes/web.php'
+      - 'old/routes/settings.php'
+      - 'old/routes/admin.php'
+      - 'old/routes/docs.php'
+      - 'old/routes/api.php'
+      - 'old/routes/ai.php'
+      - 'old/routes/console.php'
+      - 'old/app/Mcp/**'
+      - 'old/app/Console/Commands/**'
+      - 'old/app/Jobs/**'
+      - 'old/app/Models/**'
+      - 'old/database/migrations/**'
+      - 'old/resources/api/openapi.yaml'
+  workflow_dispatch:
+    inputs:
+      release_mode:
+        description: 'Require proof for every release-blocking row (release gate)'
+        required: false
+        type: boolean
+        default: false
+
+# Least privilege: the checker only reads the tree.
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each shard carries the race detector, so coverage is unchanged.
+        # ledger and the HTTP posting suite are the slowest binaries; apiv1
+        # boots one migrated fixture per case; everything else shares the last
+        # runner. A migrated data directory is built once per test binary and
+        # copied per case, so a shard does not pay the migration cost per test.
+        shard: [ledger, http, api, rest]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+      - name: Verify Go backend
+        run: |
+          case "${{ matrix.shard }}" in
+            ledger)
+              packages="./internal/ledger"
+              unformatted=$(gofmt -l api cmd internal migrations)
+              if [ -n "$unformatted" ]; then
+                printf '%s\n' "$unformatted"
+                exit 1
+              fi
+              go vet ./...
+              ;;
+            http)
+              packages="./internal/web/..."
+              ;;
+            api)
+              packages="./internal/apiv1"
+              ;;
+            rest)
+              packages=$(go list ./... | grep -v -e '^github.com/compdani/lineledger/internal/ledger$' \
+                -e '^github.com/compdani/lineledger/internal/web' \
+                -e '^github.com/compdani/lineledger/internal/apiv1$')
+              ;;
+          esac
+          go test -race -timeout=35m $packages -count=1
+
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./cmd/lineledger
+
+  manifest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Create checker environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/parity-venv"
+          "$RUNNER_TEMP/parity-venv/bin/python" -m pip install --disable-pip-version-check 'pyyaml==6.0.2'
+
+      - name: Validate Phase 0 manifest and source coverage
+        run: |
+          "$RUNNER_TEMP/parity-venv/bin/python" migration/check_parity_manifest.py \
+            --manifest migration/parity-manifest.yaml
+
+      - name: Validate Phase 2 schema map
+        run: |
+          "$RUNNER_TEMP/parity-venv/bin/python" migration/check_schema_map.py
+
+      # Phase 0 deliberately does not require future Go test files. This gate
+      # only runs for an explicit release request, and then requires
+      # every release-blocking row to be verified with an existing passing test,
+      # evidence, and available fixtures.
+      - name: Validate release proof gate
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_mode }}
+        run: |
+          "$RUNNER_TEMP/parity-venv/bin/python" migration/check_parity_manifest.py \
+            --manifest migration/parity-manifest.yaml \
+            --release

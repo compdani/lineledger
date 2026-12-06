@@ -1,0 +1,3 @@
+sku,name,description,type,item_category,is_inventory,income_account_code,expense_account_code,inventory_asset_account_code,cogs_account_code,default_price,default_tax_code,reorder_point
+WIDGET-001,Widget,"Standard widget",inventory,Hardware,yes,4000,,1400,5000,49.99,TAX,10
+SVC-CONSULT,"Consulting hour","Hourly consulting",service,Services,no,4100,,,,150.00,,

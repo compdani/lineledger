@@ -1,0 +1,13 @@
+!TRNS	TRNSID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!SPL	SPLID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!ENDTRNS
+TRNS	IIF-1002	Invoice	2024-02-10	Trade Receivables	Harbour Design Co.	12600.00	INV-5001	February retainer
+SPL	IIF-1002	Invoice	2024-02-10	Consulting Revenue	Harbour Design Co.	-12000.00	INV-5001	February retainer
+SPL	IIF-1002	Invoice	2024-02-10	GST/HST Payable	Harbour Design Co.	-600.00	INV-5001	February retainer
+ENDTRNS
+TRNS	IIF-2002	Payment	2025-02-20	Coastal Bank	Lakeside Interiors	12600.00		Receipt
+SPL	IIF-2002	Payment	2025-02-20	Trade Receivables	Lakeside Interiors	-12600.00		Receipt
+ENDTRNS
+TRNS	IIF-3001	Deposit	2025-04-05	Coastal Bank	Lakeside Interiors	4000.00	DEP-8001	Deposit
+SPL	IIF-3001	Deposit	2025-04-05	Trade Receivables	Lakeside Interiors	-4000.00	DEP-8001	Deposit
+ENDTRNS

@@ -5,7 +5,7 @@ version: 2
 # security update arrives as a reviewable, auditable change on the record.
 updates:
   - package-ecosystem: composer
-    directory: /
+    directory: /old
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
@@ -17,7 +17,7 @@ updates:
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
-    directory: /
+    directory: /old
     schedule:
       interval: weekly
     open-pull-requests-limit: 10

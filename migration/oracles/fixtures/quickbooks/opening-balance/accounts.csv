@@ -1,0 +1,9 @@
+,,Account,,Type,,Balance Total,,Description,,Accnt. #,,Tax Line
+,,8801 · Operating Account,,Bank,,12,000.00,,Synthetic operating account,,8801,,<Unassigned>
+,,8802 · Trade Receivables,,Accounts Receivable,,1,950.00,,Synthetic customer control,,8802,,<Unassigned>
+,,8803 · Trade Payables,,Accounts Payable,,1,325.00,,Synthetic vendor control,,8803,,<Unassigned>
+,,8804 · Undeposited Funds,,Other Current Asset,,0.00,,Synthetic merchant settlements,,8804,,<Unassigned>
+,,8805 · HST Payable,,Other Current Liability,,0.00,,Synthetic tax control,,8805,,<Unassigned>
+,,8810 · Merchant Fees,,Expense,,300.00,,Synthetic card processing,,8810,,<Unassigned>
+,,8810 · Merchant Fees:8811 · Processing Fees,,Expense,,0.00,,Synthetic nested processing,,8811,,<Unassigned>
+,,Reconciliation Discrepancies,,Expense,,,,Synthetic bank rec differences,,,<Unassigned>

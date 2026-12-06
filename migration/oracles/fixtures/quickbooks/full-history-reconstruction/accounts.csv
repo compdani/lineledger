@@ -1,0 +1,12 @@
+code,name,subtype,parent_code,description
+7001,Operating Bank,bank,,Synthetic operating account
+7002,Undeposited Funds,undeposited_funds,,Synthetic merchant clearing
+7003,Trade Receivables,accounts_receivable,,Synthetic customer control
+7004,Trade Payables,accounts_payable,,Synthetic vendor control
+7005,GST/HST Payable,tax_payable,,Synthetic tax control
+7010,Consulting Revenue,income,,Synthetic consulting revenue
+7011,Product Revenue,income,,Synthetic product revenue
+7020,Subcontract Expense,expense,,Synthetic subcontract cost
+7021,Office Expense,expense,,Synthetic office cost
+7022,Equipment Rental,expense,,Synthetic equipment rental
+7090,QB Opening Balance Equity,equity,,Synthetic opening balance equity

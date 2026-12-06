@@ -1,0 +1,54 @@
+# Review of the page interiors, first pass
+
+- Three lanes built three pickers; two remain (`UiCombo.vue`, `UiOptionCombo.vue`), both ranking with `comboSearch.ts`. Merge them into one.
+- Pressing Enter after erasing the typed text chose the first option; fixed.
+- Register balances were not tested for credit accounts or drafts, nor journal totals for several debits; tests added.
+
+Breaks no test notices yet (handlers were read and are wired):
+
+- BillsView.vue  @close="duplicateWarning = false"
+- BillsView.vue  @create="formNewVendor = $event"
+- BillsView.vue  @update:model-value="line.tax_overrides = prunePurchaseOverrides(line).tax_overrides"
+- BillsView.vue  @close="pendingVoid = null"
+- BillsView.vue  @close="closePayment"
+- BillsView.vue  @update:model-value="applyPaymentVendorDefaults"
+- BillsView.vue  @click="close(); reconcile(bill.id)"
+- BillPaymentsView.vue  @click="close(); voidPayment(detail)"
+- ContactsView.vue  @close="closeForm"
+- ContactsView.vue  @close="portalContact = null"
+- ContactsView.vue  @close="closeMerge"
+- CreditMemosView.vue  @close="refunding = false"
+- ExpensesView.vue  @update:model-value="onPayeeChange"
+- ExpensesView.vue  @create="newPayeeName = $event"
+- ExpensesView.vue  @close="pendingDelete = false"
+- ExpensesView.vue  @close="pendingVoid = false"
+- ExpensesView.vue  @close="pendingWarning = null"
+- GrantsView.vue  @close="recognizing = false"
+- InvoicesView.vue  @close="paying = false"
+- InvoicesView.vue  @close="refunding = false"
+- InvoicesView.vue  @close="sendOpen = false"
+- InvoiceTemplatesView.vue  @change="chooseItem(line)"
+- OtherNamesView.vue  @close="closeForm"
+- PayRunsView.vue  @close="closePosting"
+- PayRunsView.vue  @close="closeCheques"
+- PurchaseOrdersView.vue  @create="formNewVendor = $event"
+- ReceiptsView.vue  @close="refunding = false"
+- ReimbursementsView.vue  @update:model-value="line.tax_overrides = prunePurchaseOverrides(line).tax_overrides"
+- ReimbursementsView.vue  @close="paying = false"
+- SalesReceiptsView.vue  @close="confirming = null"
+- VendorCreditsView.vue  @create="formNewVendor = $event"
+- InventoryView.vue  @close="closeAdjustmentForm"
+- InventoryView.vue  @close="closePost"
+- TimeEntriesView.vue  @close="showForm = false"
+- CustomerStatementView.vue  @close="columnsOpen = false"
+- CustomerStatementView.vue  @close="emailOpen = false"
+- comboSearch.ts /^\d/.test(terms[0]!) &&
+- comboSearch.ts own.some((word) => word.startsWith(term))
+- UiOptionCombo.vue event.stopPropagation()
+- UiCombo.vue event.stopPropagation()
+- UiCombo.vue if (!choice || choice.option?.disabled) return
+- UiCombo.vue emit('create', name)
+- UiCombo.vue % enabled.length
+- UiCombo.vue input.value?.focus() }
+- UiRowActions.vue event.stopPropagation()
+- UiRowActions.vue @focusout="focusOut"

@@ -1,0 +1,5 @@
+,Active Status,Customer,Company,First Name,Last Name,Main Phone,Main Email,Invoice to 1,Invoice to 2,Invoice to 3,Tax Country,Business Number
+,Active,Maple Ridge Bakery,Maple Ridge Bakery,,,403-555-0100,orders@mapleridge.example,88 Cedar Street,Vancouver BC,,Canada,BN-1001
+,Active,Nordic Fixtures Inc.,Nordic Fixtures Inc.,,,204-555-0102,accounts@nordic.example,14 Granite Way,Calgary AB,,Canada,BN-1002
+,Active,Atlas Equipment Rental,Atlas Equipment Rental,,,204-555-0199,,75 King Edward Street,Winnipeg MB,,Canada,BN-1003
+,Inactive,Legacy Hardware,Legacy Hardware,,,902-555-0110,,2 Retired Road,Halifax NS,,Canada,BN-1004

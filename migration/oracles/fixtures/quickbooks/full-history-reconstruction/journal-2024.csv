@@ -1,0 +1,33 @@
+QuickBooks Desktop
+Journal
+January 1-December 31, 2024
+Accrual Basis
+Trans #,Type,Date,Num,Name,Memo,Account,Debit,Credit
+4001,Invoice,2024-01-10,INV-2401,Cedar Ridge Studio,January consulting,7003 · Trade Receivables,1000.00,
+,,,,Cedar Ridge Studio,January consulting,7010 · Consulting Revenue,,900.00
+,,,,Cedar Ridge Studio,January consulting,7005 · GST/HST Payable,,100.00
+4002,Invoice,2024-01-15,INV-2402,Cedar Ridge Studio,January product sale,7003 · Trade Receivables,500.00,
+,,,,Cedar Ridge Studio,January product sale,7011 · Product Revenue,,500.00
+4003,Payment,2024-02-01,PMT-8801,Cedar Ridge Studio,Receipt into undeposited funds,7002 · Undeposited Funds,700.00,
+,,,,Cedar Ridge Studio,Receipt into undeposited funds,7003 · Trade Receivables,,700.00
+4004,Invoice,2024-02-10,INV-2403,Lantern Bay Co-op,February consulting,7003 · Trade Receivables,800.00,
+,,,,Lantern Bay Co-op,February consulting,7010 · Consulting Revenue,,800.00
+4005,Payment,2024-03-01,PMT-8802,Lantern Bay Co-op,Receipt into undeposited funds,7002 · Undeposited Funds,500.00,
+,,,,Lantern Bay Co-op,Receipt into undeposited funds,7003 · Trade Receivables,,500.00
+4006,Deposit,2024-03-15,DEP-2401,Cedar Ridge Studio,Customer receipts deposited,7001 · Operating Bank,1200.00,
+,,,,Cedar Ridge Studio,Customer receipts deposited,7002 · Undeposited Funds,,700.00
+,,,,Lantern Bay Co-op,Customer receipts deposited,7002 · Undeposited Funds,,500.00
+4007,Bill,2024-03-05,BILL-2401,Summit Paper Co.,Paper order,7021 · Office Expense,300.00,
+,,,,Summit Paper Co.,Paper order,7004 · Trade Payables,,300.00
+4008,Bill,2024-03-20,BILL-2402,Summit Paper Co.,Office supplies,7021 · Office Expense,200.00,
+,,,,Summit Paper Co.,Office supplies,7004 · Trade Payables,,200.00
+4009,Bill Pmt -Check,2024-04-01,4401,Summit Paper Co.,April payment,7004 · Trade Payables,400.00,
+,,,,Summit Paper Co.,April payment,7001 · Operating Bank,,400.00
+4010,Bill,2024-04-10,BILL-2403,Quarry Lane Freight,Equipment delivery,7022 · Equipment Rental,600.00,
+,,,,Quarry Lane Freight,Equipment delivery,7004 · Trade Payables,,600.00
+4011,Bill Pmt -Check,2024-05-01,4402,Quarry Lane Freight,Partial payment,7004 · Trade Payables,200.00,
+,,,,Quarry Lane Freight,Partial payment,7001 · Operating Bank,,200.00
+4012,Cheque,2024-05-15,9001,Receiver General,Payroll remittance,7020 · Subcontract Expense,125.83,
+,,,,Receiver General,Payroll remittance,7001 · Operating Bank,,125.83
+4013,Credit Memo,2024-06-01,CM-2401,Cedar Ridge Studio,Service credit,7010 · Consulting Revenue,100.00,
+,,,,Cedar Ridge Studio,Service credit,7003 · Trade Receivables,,100.00

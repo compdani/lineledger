@@ -1,0 +1,445 @@
+{
+    "description": "The chart of accounts, payment terms, payment methods, sales-tax agency and codes, inventory defaults and in-scope jurisdiction capabilities seeded by CreateCompany for a US company.",
+    "evidence": {
+        "accounts": [
+            {
+                "code": "1000",
+                "description": null,
+                "is_system": false,
+                "name": "Checking",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1010",
+                "description": null,
+                "is_system": false,
+                "name": "Savings",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "bank",
+                "type": "asset"
+            },
+            {
+                "code": "1100",
+                "description": null,
+                "is_system": true,
+                "name": "Accounts Receivable",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "accounts_receivable",
+                "type": "asset"
+            },
+            {
+                "code": "1200",
+                "description": null,
+                "is_system": true,
+                "name": "Undeposited Funds",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "undeposited_funds",
+                "type": "asset"
+            },
+            {
+                "code": "1300",
+                "description": null,
+                "is_system": false,
+                "name": "Prepaid Expenses",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "current_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1400",
+                "description": null,
+                "is_system": true,
+                "name": "Inventory Asset",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "inventory",
+                "type": "asset"
+            },
+            {
+                "code": "1500",
+                "description": null,
+                "is_system": false,
+                "name": "Office Equipment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "1510",
+                "description": null,
+                "is_system": false,
+                "name": "Accumulated Depreciation",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "fixed_asset",
+                "type": "asset"
+            },
+            {
+                "code": "2000",
+                "description": null,
+                "is_system": true,
+                "name": "Accounts Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "accounts_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2100",
+                "description": null,
+                "is_system": false,
+                "name": "Credit Card",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "credit_card",
+                "type": "liability"
+            },
+            {
+                "code": "2200",
+                "description": null,
+                "is_system": true,
+                "name": "Sales Tax Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "tax_payable",
+                "type": "liability"
+            },
+            {
+                "code": "2300",
+                "description": null,
+                "is_system": true,
+                "name": "Employee Reimbursements Payable",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "current_liability",
+                "type": "liability"
+            },
+            {
+                "code": "2700",
+                "description": "Principal owing on bank loans. For loan payments, split principal to this account and interest to an interest expense account.",
+                "is_system": false,
+                "name": "Bank Loan",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "long_term_liability",
+                "type": "liability"
+            },
+            {
+                "code": "3000",
+                "description": null,
+                "is_system": false,
+                "name": "Opening Balance Equity",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3100",
+                "description": null,
+                "is_system": false,
+                "name": "Owner Contributions",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3200",
+                "description": null,
+                "is_system": false,
+                "name": "Owner Draws",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "equity",
+                "type": "equity"
+            },
+            {
+                "code": "3900",
+                "description": null,
+                "is_system": true,
+                "name": "Retained Earnings",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "retained_earnings",
+                "type": "equity"
+            },
+            {
+                "code": "4000",
+                "description": null,
+                "is_system": false,
+                "name": "Sales",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4100",
+                "description": null,
+                "is_system": false,
+                "name": "Services",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "income",
+                "type": "income"
+            },
+            {
+                "code": "4900",
+                "description": null,
+                "is_system": false,
+                "name": "Other Income",
+                "normal_balance": "credit",
+                "parent_code": null,
+                "subtype": "other_income",
+                "type": "income"
+            },
+            {
+                "code": "5000",
+                "description": null,
+                "is_system": true,
+                "name": "Cost of Goods Sold",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "cost_of_goods_sold",
+                "type": "expense"
+            },
+            {
+                "code": "6000",
+                "description": null,
+                "is_system": false,
+                "name": "Advertising",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6010",
+                "description": null,
+                "is_system": false,
+                "name": "Bank Charges",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6020",
+                "description": null,
+                "is_system": false,
+                "name": "Insurance",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6030",
+                "description": null,
+                "is_system": false,
+                "name": "Meals & Entertainment",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6040",
+                "description": null,
+                "is_system": false,
+                "name": "Office Supplies",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6050",
+                "description": null,
+                "is_system": false,
+                "name": "Professional Fees",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6060",
+                "description": null,
+                "is_system": false,
+                "name": "Rent",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6070",
+                "description": null,
+                "is_system": false,
+                "name": "Software & Subscriptions",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6080",
+                "description": null,
+                "is_system": false,
+                "name": "Telephone & Internet",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6090",
+                "description": null,
+                "is_system": false,
+                "name": "Travel",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6100",
+                "description": null,
+                "is_system": false,
+                "name": "Utilities",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "expense",
+                "type": "expense"
+            },
+            {
+                "code": "6900",
+                "description": null,
+                "is_system": false,
+                "name": "Miscellaneous Expense",
+                "normal_balance": "debit",
+                "parent_code": null,
+                "subtype": "other_expense",
+                "type": "expense"
+            }
+        ],
+        "capabilities": {
+            "form_1099": true,
+            "vendor_1099_tracking": true
+        },
+        "company": {
+            "address_country": "US",
+            "address_region": "WA",
+            "currency_code": "USD",
+            "fiscal_year_start_month": 1,
+            "is_personal": false,
+            "name": "Cedar Ridge Trading",
+            "onboarding": {
+                "completed": [],
+                "dismissed": false,
+                "enabled": true
+            },
+            "slug": "cedar-ridge-trading",
+            "timezone": "America/Los_Angeles"
+        },
+        "inventory_defaults": {
+            "cogs_account_code": "5000",
+            "inventory_asset_account_code": "1400"
+        },
+        "payment_methods": [
+            {
+                "is_active": true,
+                "is_card": false,
+                "is_cheque": false,
+                "name": "Cash"
+            },
+            {
+                "is_active": true,
+                "is_card": false,
+                "is_cheque": true,
+                "name": "Check"
+            },
+            {
+                "is_active": true,
+                "is_card": false,
+                "is_cheque": false,
+                "name": "ACH"
+            },
+            {
+                "is_active": true,
+                "is_card": false,
+                "is_cheque": false,
+                "name": "Wire"
+            },
+            {
+                "is_active": true,
+                "is_card": true,
+                "is_cheque": false,
+                "name": "Credit card"
+            }
+        ],
+        "payment_terms": [
+            {
+                "days": 0,
+                "is_active": true,
+                "name": "Due on receipt"
+            },
+            {
+                "days": 15,
+                "is_active": true,
+                "name": "Net 15"
+            },
+            {
+                "days": 30,
+                "is_active": true,
+                "name": "Net 30"
+            },
+            {
+                "days": 60,
+                "is_active": true,
+                "name": "Net 60"
+            }
+        ],
+        "tax_agencies": [
+            {
+                "is_active": true,
+                "name": "State Department of Revenue",
+                "payable_account_code": "2200",
+                "registration_number": null
+            }
+        ],
+        "tax_codes": [
+            {
+                "agency": "State Department of Revenue",
+                "applies_to": "both",
+                "code": "TAX",
+                "is_active": true,
+                "is_recoverable": false,
+                "name": "Sales Tax",
+                "rate_basis_points": 0
+            },
+            {
+                "agency": "State Department of Revenue",
+                "applies_to": "both",
+                "code": "EX",
+                "is_active": true,
+                "is_recoverable": false,
+                "name": "Exempt",
+                "rate_basis_points": 0
+            }
+        ]
+    },
+    "fixtures": [],
+    "format_version": 1,
+    "oracle": "company-defaults-us"
+}

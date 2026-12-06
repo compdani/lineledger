@@ -1,0 +1,368 @@
+version: 1
+coverage: wizard_steps_and_release_cases
+modes: [opening_balance, full_history]
+
+wizard_steps:
+  opening_balance: [setup, chart_of_accounts, confirm_control_accounts, customers, vendors, items, open_invoices, open_bills, inventory_opening_balance, fixed_assets, trial_balance, review]
+  full_history: [setup, chart_of_accounts, confirm_control_accounts, customers, vendors, general_ledger, open_invoices, open_bills, review]
+
+# The Laravel behavior is the release target. A row stays planned until there
+# is evidence for its Go behavior and, where relevant, the wizard flow.
+reference:
+  importer: app/Services/Migration/Importers/ChartOfAccountsImporter.php
+  label_parser: app/Services/Migration/QuickBooksAccountLabel.php
+  subtype_map: app/Enums/AccountSubtype.php
+  mode_steps: app/Enums/DataMigrationMode.php
+  tests: tests/Feature/Migration/ImportersTest.php
+  fixtures:
+    native: migration/oracles/fixtures/quickbooks/opening-balance/accounts.csv
+    template: migration/oracles/fixtures/quickbooks/full-history-reconstruction/accounts.csv
+    type_hints: migration/oracles/fixtures/quickbooks/full-history-journal-csv/account-listing.csv
+
+cases:
+  - id: chart.template
+    expected: Read code, name, and subtype with optional parent code and description.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestParseChartTemplate
+  - id: chart.native_listing
+    expected: Locate Account and Type after any preamble and ignore padding columns.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestParseChartAccountListingPreamblePaddingAndBOM
+  - id: chart.encoding
+    expected: Remove leading UTF-8 BOM characters and decode Windows-1252 in non-UTF-8 cells.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestParseChartWindows1252AndBOM
+  - id: chart.header_error
+    expected: Return a file-level diagnostic when neither header layout is found.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestParseChartHeaderErrors
+  - id: chart.native_code
+    expected: Prefer the recognized account-number columns before taking the number from the leaf label.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestParseChartQuickBooksNumberColumnAliases
+  - id: chart.native_hierarchy
+    expected: Carry the leaf name, full display path, parent display path, and any embedded parent number.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestParseChartOracleFixtures
+  - id: chart.subtypes
+    expected: Use the Laravel QuickBooks type map and recognize Undeposited Funds by name.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestSubtypeMappings
+  - id: chart.row_diagnostics
+    expected: Ignore blank or skipped rows, preserve normalized row numbering, and report missing fields and unknown template subtypes.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/chart_test.go#TestParseChartDiagnostics
+  - id: chart.type_hints
+    expected: Index recognized account types by case-normalized code, leaf name, and full path for Journal CSV replay.
+    stage: replay
+    status: verified
+    go_test: internal/quickbooks/type_hints_test.go#TestParseTypeHintsOracleAccountListing
+  - id: chart.existing_codes
+    expected: Skip an existing account code without changing the seeded chart and register its native path for later children.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartSyntheticFixtures
+  - id: chart.numberless_codes
+    expected: Generate a code from the first 20 characters of the name and suffix collisions without taking explicit codes elsewhere in the file.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartCodeReservationCaseCollisionsAndSoftDeleted
+  - id: chart.numberless_reimport
+    expected: Identify an imported numberless account by full path across repeat and reordered exports while keeping seeded same-name accounts separate.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartNumberlessHierarchyReimportAndSeededSeparation
+  - id: chart.duplicate_code
+    expected: Diagnose a repeated file code against its first normalized row before writing.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartDiagnosticsAndPartialCommit
+  - id: chart.parent_resolution
+    expected: Resolve template parent codes and native parent paths with an embedded-number fallback.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartNumberedParentsAndFallback
+  - id: chart.parent_errors
+    expected: Distinguish missing, later, invalid, self, and different-type parents while accepting unrelated valid rows.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartDiagnosticsAndPartialCommit
+  - id: chart.preview
+    expected: Return ordered create and existing-skip rows without writing and allow valid earlier preview parents.
+    stage: preview
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartSyntheticFixtures
+  - id: chart.commit
+    expected: Add valid accounts to the company's chart in one transaction with derived normal balance and created IDs.
+    stage: commit
+    status: verified
+    go_test: internal/web/postingtest/quickbooks_chart_test.go#TestQuickBooksChartRoutesPreviewCommitAndAuthorize
+  - id: chart.wizard_and_standalone
+    expected: Use the same preview and commit behavior in both wizard modes and the standalone chart workspace.
+    stage: browser
+    status: verified
+    go_test: internal/web/postingtest/quickbooks_chart_test.go#TestQuickBooksChartRoutesPreviewCommitAndAuthorize
+    web_test: web/src/views/ChartOfAccountsView.test.ts
+
+  - id: wizard.entry_and_resume
+    expected: Open both modes from company setup and the standalone route, default to opening balances, and resume after page reload or Finish later.
+    stage: browser
+    status: verified
+    go_test: internal/web/postingtest/quickbooks_wizard_test.go#TestQuickBooksWizardAndIsolatedUploadsRoutes
+    web_test: web/src/views/QuickBooksImportView.test.ts
+  - id: wizard.mode_change_and_skips
+    expected: Allow changes before progress beyond setup, keep optional skips, and reopen earlier completed steps without losing results.
+    stage: browser
+    status: verified
+    go_test: internal/ledger/quickbooks_wizard_test.go#TestQuickBooksWizardLifecycleModeSwitchBindingRollbackAndLocks
+    web_test: web/src/views/QuickBooksImportView.test.ts
+  - id: wizard.templates
+    expected: Serve all ten original template filenames, headers, and example rows through staff tenant and Settings authorization.
+    stage: download
+    status: verified
+    go_test: internal/web/postingtest/journal_test.go#TestJournalRoutesUseNativeAuthAndCommitPosting
+  - id: wizard.isolated_uploads
+    expected: Protect staged source files and diagnostics and authorize every upload, read, and status request under the current company.
+    stage: upload
+    status: verified
+    go_test: internal/web/postingtest/quickbooks_wizard_test.go#TestQuickBooksWizardAndIsolatedUploadsRoutes
+  - id: wizard.commit_binding
+    expected: Bind company, mode, step revision, file fingerprint, and import options. Replay a committed request with the original outcome.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_wizard_test.go#TestQuickBooksWizardLifecycleModeSwitchBindingRollbackAndLocks
+  - id: wizard.fatal_rollback
+    expected: Roll back the whole step on fatal persistence errors, leave it open for correction, and report actual outcomes.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartRollbackOnFatalPersistenceFailure
+  - id: wizard.partial_success
+    expected: Commit recoverable valid rows and report rejected rows, actual committed counts, and skips.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_chart_test.go#TestQuickBooksChartDiagnosticsAndPartialCommit
+  - id: wizard.opening_abandon
+    expected: End the opening balance run and keep already committed steps.
+    stage: rollback
+    status: verified
+    go_test: internal/ledger/quickbooks_wizard_test.go#TestQuickBooksWizardLifecycleModeSwitchBindingRollbackAndLocks
+  - id: wizard.history_abandon
+    expected: Fence the worker, remove only replay-owned journals and reconstructed records, rebuild affected caches, preserve other work, and audit repeat-safe cleanup.
+    stage: rollback
+    status: verified
+    go_test: internal/ledger/quickbooks_reconstruct_test.go#TestQuickBooksFullHistorySeparateOpenItemsAndRollbackPreservation
+
+  - id: opening.setup
+    expected: Default to the latest fiscal year-end and allow a conversion date plus separate original date choices for invoices and bills.
+    stage: browser
+    status: verified
+    go_test: internal/ledger/quickbooks_wizard_test.go#TestQuickBooksWizardLifecycleModeSwitchBindingRollbackAndLocks
+    web_test: web/src/views/QuickBooksImportView.test.ts
+  - id: opening.trial_balance_template
+    expected: Read account_code, debit, and credit, excluding zero lines and reporting unknown or unsupported control accounts.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/trial_balance_test.go#TestParseTrialBalanceFixture
+  - id: opening.trial_balance_post
+    expected: Post one conversion-dated journal, preserve the signed Opening Balance Equity plug, and expose the difference for review.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_trial_balance_test.go#TestQuickBooksTrialBalanceMatchesOpeningBalanceOracle
+  - id: opening.review_and_lock
+    expected: Link trial balance and AR/AP aging as of conversion, finalize the opening run, and lock through the conversion date.
+    stage: commit
+    status: verified
+    go_test: internal/web/postingtest/quickbooks_subledgers_test.go#TestQuickBooksSubledgerRoutesOpeningPipelineAuthAndDuplicateRollback
+    web_test: web/src/views/QuickBooksImportView.test.ts
+
+  - id: control_accounts.defaults_and_remap
+    expected: Preserve default or selected AR, AP, undeposited, tax, reimbursement, inventory, cost of goods sold, retained earnings, and opening equity roles.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_control_accounts_test.go#TestQuickBooksControlAccountsMappingAndRetyping
+  - id: control_accounts.retyping_and_references
+    expected: Protect role uniqueness, update relevant account types and dependent defaults, and preserve repeat-safe mapping.
+    stage: commit
+    status: verified
+    go_test: internal/web/postingtest/quickbooks_control_accounts_test.go#TestQuickBooksControlAccountsRoutes
+
+  - id: contacts.customer_formats
+    expected: Read the customer template and native Customer List with its name, billing, shipping, padding, preamble, and encoding rules.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/contacts_test.go#TestParseCustomersOracleFixtures
+  - id: contacts.vendor_formats
+    expected: Read the vendor template and native Vendor List with its name, billing, padding, preamble, and encoding rules.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/contacts_test.go#TestParseVendorsOracleFixtures
+  - id: contacts.roles_and_duplicates
+    expected: Match by source display name and add the customer or vendor role to an existing contact where Laravel supports it.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+
+  - id: items.template
+    expected: Preserve product and service values, optional SKU, stock flags, account codes, item category, and other template fields.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/items_test.go#TestParseItemsOpeningBalanceFixture
+  - id: items.links_and_duplicates
+    expected: Resolve tenant item links and report existing skips and invalid rows without creating duplicates.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+
+  - id: open_invoices.formats_and_identity
+    expected: Accept template and native Open Invoices report, preserving Type, Open Balance, reference, name, and date mapping.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/open_documents_test.go#TestParseOpenInvoicesOracleFixtures
+  - id: open_invoices.credits_and_contacts
+    expected: Net native credits oldest first per customer and create customers where supported. Require existing customers for templates.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+  - id: open_invoices.ledger_and_dates
+    expected: Post the resulting AR and opening equity entries on the selected original or conversion dates with reference and due date retention.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+  - id: open_invoices.duplicate_failure
+    expected: Preserve fatal duplicate invoice behavior and report no committed records after rollback.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpenDocumentsDuplicateRollback
+
+  - id: open_bills.template_and_identity
+    expected: Preserve vendor, bill number, vendor reference, outstanding balance, and date fields in the original template.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/open_documents_test.go#TestParseOpenBillsOracleFixtures
+  - id: open_bills.ledger_and_dates
+    expected: Require the vendor and post only to AP and opening equity on the selected original or conversion dates.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+  - id: open_bills.duplicate_failure
+    expected: Preserve fatal duplicate bill behavior and report no committed records after rollback.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpenDocumentsDuplicateRollback
+
+  - id: inventory.opening_quantities
+    expected: Resolve inventory items by SKU, validate quantity and cost, and atomically post stock adjustments with the opening balance reason.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+
+  - id: fixed_assets.opening_register
+    expected: Validate asset, category, depreciation fields, dates, and accounts, then atomically create the register and opening equity postings.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+
+  - id: history.setup_options
+    expected: Preserve history start date, auto-create off, link names on, reconstruction off, and finish lock off as defaults.
+    stage: browser
+    status: verified
+    go_test: internal/ledger/quickbooks_wizard_test.go#TestQuickBooksWizardLifecycleModeSwitchBindingRollbackAndLocks
+    web_test: web/src/views/QuickBooksImportView.test.ts
+  - id: history.journal_csv_layouts
+    expected: Recognize native Journal CSV aliases, preamble, padding, BOM, Windows-1252, split rows, and separate or signed amounts.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/journal_csv_test.go#TestJournalCSVPreambleAliasesQuotedAndGrouping
+  - id: history.journal_csv_grouping
+    expected: Group lines by transaction number or Type and Date block starts and preserve source date, name, memo, and reference.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/journal_csv_test.go#TestJournalCSVReconstructionFixtures
+  - id: history.account_grouped_export_error
+    expected: Report why an account-grouped General Ledger report cannot be replayed as a Journal export.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/journal_csv_test.go#TestJournalCSVRejectsWrongExports
+  - id: history.iif_blocks_and_types
+    expected: Read native IIF account type declarations and TRNS, SPL, and ENDTRNS transaction blocks.
+    stage: parse
+    status: verified
+    go_test: internal/quickbooks/iif_test.go#TestIIFReaderFixtures
+  - id: history.file_size_and_preview
+    expected: Accept multiple bounded CSV or IIF files and an optional account type listing. Preview the first file and label the preview scope.
+    stage: preview
+    status: verified
+    go_test: internal/ledger/quickbooks_replay_test.go#TestQuickBooksReplayJournalCSVMatchesGoldenOracle
+  - id: history.chronological_merge
+    expected: Merge transactions chronologically across overlapping files and deduplicate with the existing company-scoped fingerprint.
+    stage: replay
+    status: verified
+    go_test: internal/ledger/quickbooks_replay_test.go#TestQuickBooksReplayJournalCSVMatchesGoldenOracle
+  - id: history.account_and_name_resolution
+    expected: Resolve full account paths and numeric labels, honor auto-create and type hints, and report unmatched names during best-effort contact linking.
+    stage: replay
+    status: verified
+    go_test: internal/ledger/quickbooks_replay_test.go#TestQuickBooksReplayIIFMatchesGoldenOracle
+  - id: history.rounding_and_zero
+    expected: Skip zero-dollar groups, post imbalances up to two cents to Conversion Rounding Variance, and reject larger differences.
+    stage: replay
+    status: verified
+    go_test: internal/ledger/quickbooks_replay_test.go#TestQuickBooksReplayJournalCSVMatchesGoldenOracle
+  - id: history.queued_retry
+    expected: Run the replay in the one durable worker pool, persist transactional progress, resume after a real lease expiry, and prevent duplicate posting when replay or a worker retries.
+    stage: replay
+    status: verified
+    go_test: internal/ledger/quickbooks_worker_test.go#TestQuickBooksLargeImportProductionScaleAndInterruptedRetry
+  - id: history.queued_cancel
+    expected: Keep a queued replay from running, stop a running one before its next commit, leave the run and staged files restartable, and never leave a job running.
+    stage: replay
+    status: verified
+    go_test: internal/ledger/quickbooks_worker_test.go#TestQuickBooksRunningReplayCancelLeavesResumableState
+  - id: history.status_and_lock
+    expected: Keep valid partial commits, fail zero-success attempts with errors, accept clean duplicate-only replay, and reject replay into locked books.
+    stage: replay
+    status: verified
+    go_test: internal/ledger/quickbooks_replay_test.go#TestQuickBooksReplayIIFMatchesGoldenOracle
+  - id: history.reconstructed_documents
+    expected: Reconstruct supported sales, purchase, receipt, payment, deposit, and cheque documents and link existing journals without reposting.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_reconstruct_test.go#TestQuickBooksFullHistoryReconstructionMatchesBothGoldenOracles
+  - id: history.reconstruction_fallback
+    expected: Keep plain journals for unsupported or failed reconstruction and preserve document-number disambiguation.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_reconstruct_test.go#TestQuickBooksFullHistoryReconstructionMatchesBothGoldenOracles
+  - id: history.fifo_and_backfill
+    expected: Apply reconstructed receipts and payments oldest first and backfill missing AR/AP contacts without overwriting existing links.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_reconstruct_test.go#TestQuickBooksFullHistoryReconstructionMatchesBothGoldenOracles
+  - id: history.separate_open_items
+    expected: Keep separate invoice and bill steps, identify overlapping source documents, and expose resulting control differences.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_reconstruct_test.go#TestQuickBooksFullHistorySeparateOpenItemsAndRollbackPreservation
+  - id: history.review_and_lock
+    expected: Compare ledger controls to open items, preserve the default open books setting, and optionally lock at the history start date.
+    stage: commit
+    status: verified
+    go_test: internal/ledger/quickbooks_reconstruct_test.go#TestQuickBooksFullHistorySeparateOpenItemsAndRollbackPreservation
+
+  - id: reconciliation.source_oracles
+    expected: Compare Go with Laravel for both modes, native Journal CSV and IIF, overlap cases, diagnostics, and interrupted replay.
+    stage: release
+    status: verified
+    go_test: internal/ledger/quickbooks_subledgers_test.go#TestQuickBooksOpeningBalanceFullPipelineMatchesGoldenOracle
+  - id: reconciliation.first_company_rehearsal
+    expected: Reconcile trial balance, movements, controls and aging, banking, inventory, and assets against the actual company exports before launch.
+    stage: release
+    status: planned

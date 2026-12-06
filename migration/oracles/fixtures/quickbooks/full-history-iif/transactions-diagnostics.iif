@@ -1,0 +1,12 @@
+!TRNS	TRNSID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!SPL	SPLID	TRNSTYPE	DATE	ACCNT	NAME	AMOUNT	DOCNUM	MEMO
+!ENDTRNS
+TRNS	IIF-9001	Journal	2025-05-01	Coastal Bank		50.00	JE-DIAG-1	Valid diagnostic entry
+SPL	IIF-9001	Journal	2025-05-01	Consulting Revenue		-50.00	JE-DIAG-1	Valid diagnostic entry
+ENDTRNS
+TRNS	IIF-9002	Journal	2025-05-02	Coastal Bank		75.00	JE-DIAG-2	Unknown account diagnostic
+SPL	IIF-9002	Journal	2025-05-02	Ghost Account		-75.00	JE-DIAG-2	Unknown account diagnostic
+ENDTRNS
+TRNS	IIF-9003	Journal	2025-05-03	Coastal Bank		100.00	JE-DIAG-3	Large imbalance diagnostic
+SPL	IIF-9003	Journal	2025-05-03	Consulting Revenue		-40.00	JE-DIAG-3	Large imbalance diagnostic
+ENDTRNS

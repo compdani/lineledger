@@ -11,7 +11,7 @@ description = "Known placeholders and test-mode fixtures"
 
 paths = [
   '''\.env\.example$''',
-  '''docker/\.env\.example$''',
+  '''old/docker/\.env\.example$''',
 ]
 
 regexes = [

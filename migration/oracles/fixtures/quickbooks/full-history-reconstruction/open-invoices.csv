@@ -1,0 +1,15 @@
+QuickBooks Desktop
+Open Invoices
+As of Dec 31, 2025
+,Type,Date,Num,P. O. #,Terms,Due Date,Aging,Open Balance
+Northwind Retail,,,,,,,,
+,Invoice,2025-11-01,INV-OPEN-501,,,2025-12-01,,"750.00"
+,Payment,2025-11-15,,,,,,"-250.00"
+Total Northwind Retail,,,,,,,,
+Harbourline Consulting,,,,,,,,
+,Invoice,2025-10-01,INV-OPEN-502,,,2025-11-01,,"300.00"
+,Payment,2025-10-20,,,,,,"-300.00"
+Total Harbourline Consulting,,,,,,,,
+Juniper Works,,,,,,,,
+,Invoice,2025-12-05,INV-OPEN-503,,,2026-01-05,,"420.00"
+Total Juniper Works,,,,,,,,

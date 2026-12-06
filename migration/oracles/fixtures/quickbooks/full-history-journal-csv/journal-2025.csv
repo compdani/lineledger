@@ -1,0 +1,14 @@
+QuickBooks Desktop
+Journal
+January 1-December 31, 2025
+Accrual Basis
+Trans #,Type,Date,Num,Name,Memo,Account,Debit,Credit
+2001,Invoice,2025-01-20,INV-2001,Northwind Studio,Winter services,200 · Customer Receivables,21000.00,
+,,,,Northwind Studio,Winter services,703 · Funeral Services Revenue,,20000.00
+,,,,Northwind Studio,Winter services,516 · GST Collected,,1000.00
+2002,Payment,2025-02-15,,Northwind Studio,Receipt,102 · Bank of Montreal,21000.00,
+,,,,Northwind Studio,Receipt,200 · Customer Receivables,,21000.00
+2003,Cheque,2025-03-15,CHQ-2002,Receiver General,Payroll,869 · Salary - Funeral Operations,4500.00,
+,,,,Receiver General,Payroll,102 · Bank of Montreal,,4500.00
+2004,Journal,2025-06-30,JE-4001,,Mid-year repairs,841 · Repairs & Maintenance,2000.00,
+,,,,,Mid-year repairs,102 · Bank of Montreal,,2000.00

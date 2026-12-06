@@ -1,0 +1,4 @@
+Date;Narrative;Cheque No;Amount;Running Balance
+15/01/2026;Fournisseur Alpha;1042;-1.234,56;8.765,44
+20/01/2026;Paiement Client;;2.500,00;11.265,44
+22/01/2026;Frais Bancaires;;(15,25);11.250,19

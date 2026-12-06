@@ -1,0 +1,68 @@
+# Candidate single-instance Juniper Tally deployment.
+#
+# From the repository root:
+#   docker compose -f deploy/pocketbase/compose.yaml up -d --build
+#
+# This sample publishes HTTP on loopback. The deployment guide describes
+# direct PocketBase HTTPS and an optional reverse proxy.
+#
+# This file deliberately does not set LINELEDGER_ENV, SMTP credentials,
+# LINELEDGER_PB_SETTINGS_KEY, or any other secret, and it never runs
+# `ops bootstrap` or creates a superuser. Provision the operator account and
+# native settings explicitly after the volume exists.
+#
+# A fresh, empty volume makes PocketBase print its normal first-superuser
+# installer URL. Keep the loopback publication above until the initial
+# operator account and native access policy are configured.
+
+name: juniper-tally
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/pocketbase/Dockerfile
+      args:
+        VERSION: ${JUNIPER_TALLY_VERSION:-dev}
+        SOURCE_URL: ${JUNIPER_TALLY_SOURCE_URL:-https://github.com/compdani/lineledger}
+    image: ${JUNIPER_TALLY_IMAGE:-juniper-tally:local}
+    restart: unless-stopped
+
+    # Loopback by default for a host-level reverse proxy. Change the host side
+    # only if the proxy runs in another container/network namespace.
+    ports:
+      - "127.0.0.1:${JUNIPER_TALLY_PORT:-8090}:8090"
+
+    # One writable PocketBase instance per installation. The named volume is
+    # created with the image's 10001:10001 ownership. If you replace it with a
+    # host bind mount, chown the host directory to 10001:10001 first.
+    volumes:
+      - pb-data:/pb/pb_data
+
+    # No credentials or bootstrap environment belongs here. TZ is cosmetic.
+    environment:
+      TZ: ${TZ:-UTC}
+
+    # Keep the root filesystem immutable. PocketBase writes only to the data
+    # volume, and /tmp is a small ephemeral mount for incidental scratch files.
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+    stop_grace_period: 30s
+
+    # Keep in sync with the Dockerfile HEALTHCHECK. The endpoint fails closed
+    # until the database, migrations, and data version are ready.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "5", "-O", "/dev/null", "http://127.0.0.1:8090/api/lineledger/health/ready"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+volumes:
+  pb-data:

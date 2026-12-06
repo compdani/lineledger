@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?OFX OFXHEADER="200" VERSION="220" SECURITY="NONE" OLDFILEUID="NONE" NEWFILEUID="NONE"?>
+<OFX>
+  <BANKMSGSRSV1>
+    <STMTTRNRS>
+      <TRNUID>1001</TRNUID>
+      <STMTRS>
+        <CURDEF>USD</CURDEF>
+        <BANKACCTFROM>
+          <BANKID>021000021</BANKID>
+          <ACCTID>000987654321</ACCTID>
+          <ACCTTYPE>SAVINGS</ACCTTYPE>
+        </BANKACCTFROM>
+        <BANKTRANLIST>
+          <DTSTART>20260201000000[-5:EST]</DTSTART>
+          <STMTTRN>
+            <TRNTYPE>CHECK</TRNTYPE>
+            <DTPOSTED>20260204153000.000[-5:EST]</DTPOSTED>
+            <TRNAMT>-425.75</TRNAMT>
+            <FITID>XML-FIT-01</FITID>
+            <CHECKNUM>1088</CHECKNUM>
+            <NAME>
+              AT&amp;T Mobility
+            </NAME>
+            <MEMO>Monthly Plan &amp; Data</MEMO>
+          </STMTTRN>
+          <STMTTRN>
+            <TRNTYPE>INT</TRNTYPE>
+            <DTPOSTED>20260228</DTPOSTED>
+            <TRNAMT>12.35</TRNAMT>
+            <FITID>XML-FIT-02</FITID>
+            <NAME>INTEREST EARNED</NAME>
+          </STMTTRN>
+        </BANKTRANLIST>
+        <LEDGERBAL>
+          <BALAMT>4586.60</BALAMT>
+          <DTASOF>20260228180000[-5:EST]</DTASOF>
+        </LEDGERBAL>
+        <AVAILBAL>
+          <BALAMT>4500.00</BALAMT>
+          <DTASOF>20260228180000[-5:EST]</DTASOF>
+        </AVAILBAL>
+      </STMTRS>
+    </STMTTRNRS>
+  </BANKMSGSRSV1>
+</OFX>

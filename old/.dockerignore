@@ -1,0 +1,73 @@
+.git
+.github
+.claude
+.idea
+.vscode
+
+# Never bake secrets or local state into the image. The bare patterns are
+# anchored to the context root; the ** variants also catch nested env files
+# (e.g. docker/.env, which the documented local-build path populates with real
+# APP_KEY / DB_ROOT_PASSWORD / MAIL_PASSWORD). Example templates stay in.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Built or installed inside the image
+node_modules
+vendor
+web/node_modules
+web/dist
+pb_data
+**/pb_data
+public/build
+public/storage
+public/hot
+
+# Local framework caches — regenerated inside the image/container
+bootstrap/cache/*
+!bootstrap/cache/.gitignore
+
+# Runtime data — the storage/ directory skeleton (with .gitignore
+# placeholders) stays in the context so the image ships the tree
+# that seeds the named volume on first use.
+storage/app/private/*
+!storage/app/private/.gitignore
+storage/app/public/*
+!storage/app/public/.gitignore
+storage/app/proof/*
+storage/app/restores/*
+storage/app/slip-templates/*
+storage/logs/*
+!storage/logs/.gitignore
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+storage/oauth-*.key
+storage/pail
+
+database/database.sqlite
+
+tests
+phpunit.xml
+phpstan.neon
+phpstan-baseline.neon
+pint.json
+
+# Only two files under docker/ are part of the image (see the Dockerfile COPY
+# lines). Everything else there is host-side tooling — and docker/backups/ is
+# where docker/backup.sh and the backup profile write database dumps and a
+# copy of .env, which must never be baked into a locally built image.
+docker/*
+!docker/php.ini
+!docker/entrypoint.sh
+# Dev image (docker/Dockerfile.dev, root docker-compose.yml).
+!docker/php.dev.ini
+!docker/dev-entrypoint.sh
+
+*.md
+!README.md
+!NOTICE.md
